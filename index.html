@@ -14,14 +14,14 @@
 <title>Escrevente TJSP: questões</title>
 <meta name="claude:search" content="Banco de questões para o concurso de Escrevente Técnico Judiciário do TJSP: 886 questões das provas oficiais da VUNESP de 2010 a 2025 com gabarito oficial e páginas originais, mais questões inéditas comentadas. Permite treinar por matéria e ano, refazer provas completas cronometradas com folha de respostas, revisar erros e acompanhar o desempenho. Visual de caderno de prova com gabarito de bolinhas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool, calm and exact, like sitting a real exam
-   IDEA the VUNESP exam booklet plus the optical answer sheet (folha de respostas) with A–E bubbles
-   PICTURE the question card itself, large, with bubbles you fill in blue pen; the answer sheet grid beside it in simulados
-   COLOUR pure white paper, black ink, ballpoint blue #1f47c9 for marks, correction red #d0281b; night #111316
-   TYPE Archivo (wide, heavy) for titles and numbers + Source Serif 4 for the question text
-   LAYOUT top bar with tabs; question card left, answer sheet/progress right on laptop; stacked card then sheet on phone */
+/* VOICE   upbeat study companion: confident, quick, never noisy
+   IDEA    a modern quiz app where every subject owns a vivid colour, like tabs in a colour-coded binder
+   PICTURE the question card itself, white and rounded, tinted by its subject colour
+   COLOUR  soft lavender-grey ground, electric indigo #3d5afe to violet #7c4dff, subject colours, green right, coral wrong
+   TYPE    Plus Jakarta Sans throughout, Source Serif 4 only for long base texts
+   LAYOUT  sticky top bar with segmented tabs and exam countdown; one centred column; bottom tab bar with icons on phones */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111316);--ink:light-dark(#121212,#ecebe7);--mute:light-dark(#5c5c5c,#a3a29d);--line:light-dark(#d9d9d6,#33363b);--soft:light-dark(#f3f3f0,#1a1d21);--pen:light-dark(#1f47c9,#7f9cff);--pen2:light-dark(#e6ecfb,#1d2742);--red:light-dark(#d0281b,#ff7468);--red2:light-dark(#fbe9e7,#3a1e1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -124,97 +124,159 @@ details.tx .crop{margin:10px 0 0}
 .dlg>div{background:var(--bg);border:1.5px solid var(--ink);padding:22px;max-width:420px}
 @media (prefers-reduced-motion:no-preference){.alt .bub{transition:background .15s,transform .15s}.alt.sel .bub,.alt.ok .bub{transform:scale(1.08)}}
 
-/* ---- minimal app layer ---- */
-body{font-size:16px}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(4vw,16px);align-items:center;min-height:60px;gap:4px 20px}
-h1{font-size:18px;font-stretch:110%;margin:0;letter-spacing:-.01em}
+/* ---- vibrant app layer ---- */
+:root{--bg:light-dark(#f4f5fb,#0c0f1d);--card:light-dark(#ffffff,#161a2e);--ink:light-dark(#141733,#eef0fb);--mute:light-dark(#6a6f8c,#9aa0bf);--line:light-dark(#e5e7f2,#272c48);--soft:light-dark(#eef0f8,#1e2340);--pen:light-dark(#3d5afe,#8095ff);--pen2:light-dark(#e9edff,#1f2750);--grad:linear-gradient(135deg,#3d5afe 0%,#7c4dff 100%);--ok:light-dark(#00a874,#2ee0a4);--ok2:light-dark(#e3f8f0,#10302a);--red:light-dark(#f2385a,#ff6b85);--red2:light-dark(#ffe9ee,#3a1a24);--shadow:0 1px 2px rgb(20 23 51/.05),0 10px 30px -8px rgb(20 23 51/.10)}
+body{font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg)}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border:0;padding:10px max(4vw,16px);display:flex;align-items:center;gap:10px 18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{border-radius:10px;box-shadow:0 4px 12px rgb(61 90 254/.35)}
+h1{font-size:17px;font-weight:600;margin:0;letter-spacing:-.01em;font-stretch:100%}
+h1 b{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:13px;color:var(--red)}.sub:empty{display:none}
-nav{gap:4px}
-nav button{border:0;margin:0;padding:8px 14px;min-height:40px;border-radius:999px;color:var(--mute);font-weight:600}
+nav{margin-left:auto;display:flex;gap:2px;background:var(--card);padding:4px;border-radius:999px;box-shadow:var(--shadow)}
+nav button{display:flex;align-items:center;gap:7px;border:0;margin:0;padding:8px 15px;min-height:40px;border-radius:999px;background:none;color:var(--mute);font-weight:600;font-size:14.5px;cursor:pointer;transition:color .15s,background .15s}
+nav button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button:hover{color:var(--ink)}
-nav button[aria-current=true]{background:var(--soft);color:var(--ink);border:0}
-main{padding:28px max(4vw,16px) 64px;max-width:1080px}
-.col{max-width:760px;margin:0 auto}
-.card{border:0;padding:0;background:none}
-.meta{font-size:13px;margin-bottom:18px}
-.tag{font-weight:600;font-size:12px;padding:3px 10px;background:var(--soft);color:var(--mute);border:0}
-.tag.ed{background:var(--red2);color:var(--red)}
+nav button[aria-current=true]{background:var(--grad);color:#fff;box-shadow:0 6px 16px -4px rgb(61 90 254/.55)}
+.cd{font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff3d71,#ff9100);padding:7px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px -6px rgb(255 61 113/.6)}
+.cd:empty{display:none}
+main{padding:24px max(4vw,16px) 72px;max-width:1120px}
+.col{max-width:780px;margin:0 auto}
+/* question card */
+.card{--sc:#3d5afe;background:var(--card);border:0;border-radius:28px;padding:clamp(20px,3.2vw,36px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--sc)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:20px}
+.subj{font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent);padding:5px 12px;border-radius:999px}
+.lawref{font-size:12.5px}
+.tag{font-weight:600;font-size:12px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--mute);border:0}
+.tag.ed{background:var(--grad);color:#fff}
 .tag.app{background:var(--soft);color:var(--mute);border:0}
-.num{font-size:28px}
-.enun{font-size:18.5px;margin-bottom:22px}
-.alts{gap:4px}
-.alt{border-radius:12px;border-width:1px}
-.bub{width:32px;height:32px;border:1.5px solid var(--line);font-size:14px;color:var(--mute)}
-.alt:not(.sel):not(.ok):not(.bad):not([disabled]):hover .bub{border-color:var(--ink);color:var(--ink)}
-.fb{border-left:0;border-radius:12px;padding:16px 18px;background:var(--pen2)}
-.fb.no{background:var(--red2)}
-.nav2{gap:8px;margin-top:24px}
-.btn{border:0;background:var(--soft);border-radius:999px;padding:10px 20px;font-weight:600}
-.btn:hover{filter:brightness(.97)}
-.btn.pri{background:var(--ink);color:var(--bg)}
-.btn:disabled{opacity:.35}
-.lnk{border:0;background:none;padding:8px 4px;min-height:40px;color:var(--pen);font-weight:600;cursor:pointer}
-.tbar{position:relative;min-height:44px;margin-bottom:14px}
-.tside{position:absolute;right:0;top:0;height:44px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
-.tside b{color:var(--ink)}
+.num{font-size:30px;font-weight:800;font-stretch:100%;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.enun{font-family:inherit;font-size:18px;line-height:1.6;font-weight:500;margin:0 0 22px;color:var(--ink)}
+.tx{background:var(--soft);border:0;border-radius:18px}
+.tx summary{font-size:14px}
+.tx .txt{font-size:16.5px}
+.alts{gap:10px}
+.alt{font-family:inherit;font-size:16.5px;font-weight:500;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 14px;min-height:56px;transition:border-color .15s,background .15s,transform .1s}
+.alt:hover{background:var(--card);border-color:var(--pen)}
+.alt:active{transform:scale(.99)}
+.bub{width:34px;height:34px;border-radius:12px;border:0;background:var(--soft);color:var(--mute);font:700 14px "Plus Jakarta Sans",sans-serif}
+.alt:not(.sel):not(.ok):not(.bad):not([disabled]):hover .bub{background:var(--pen2);color:var(--pen)}
+.alt.sel{border-color:var(--pen);background:var(--pen2)}
+.alt.sel .bub{background:var(--grad);color:#fff}
+.alt.ok{border-color:var(--ok);background:var(--ok2)}
+.alt.ok .bub{background:var(--ok);color:#fff}
+.alt.bad{border-color:var(--red);background:var(--red2)}
+.alt.bad .bub{background:var(--red);color:#fff}
+.alt[disabled]:hover{border-color:var(--line)}
+.alt.ok[disabled]:hover{border-color:var(--ok)}.alt.bad[disabled]:hover{border-color:var(--red)}
+.fb{border:0;border-radius:18px;padding:16px 18px;background:var(--ok2);font-size:15.5px;margin-top:18px}
+.fb b{color:var(--ok)}
+.fb.no{background:var(--red2)}.fb.no b{color:var(--red)}
+.warn{border:0;border-radius:14px;background:var(--red2)}
+.nav2{gap:10px;margin-top:24px}
+.btn{border:0;background:var(--soft);color:var(--ink);border-radius:999px;padding:11px 22px;min-height:46px;font-weight:700;font-size:15px;transition:transform .1s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 8px 20px -6px rgb(61 90 254/.6)}
+.btn.pen{background:linear-gradient(135deg,#ff3d71,#ff9100);color:#fff;box-shadow:0 8px 20px -6px rgb(255 61 113/.55)}
+.btn:disabled{opacity:.35;box-shadow:none}
+.lnk{border:0;background:none;padding:8px 4px;min-height:40px;color:var(--pen);font-weight:700;cursor:pointer}
+.orig{border-top:1px solid var(--line);margin-top:26px}
+.orig summary{font-weight:600;font-size:14px;color:var(--mute)}
+.crop,.pgs{border:1px solid var(--line);border-radius:16px}
+/* bars on top of treino/erros */
+.tbar{position:relative;min-height:44px;margin-bottom:16px}
+.tside{position:absolute;right:0;top:0;height:44px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.tside>span{background:var(--card);padding:7px 14px;border-radius:999px;box-shadow:var(--shadow)}
+.tside b{color:var(--ok)}
 .filt{margin:0}
-.filt>summary{font-size:14px;color:var(--mute);font-weight:600;list-style:none;display:inline-flex;gap:6px}
+.filt>summary{font-size:14px;color:var(--ink);font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:8px;background:var(--card);padding:0 16px;border-radius:999px;box-shadow:var(--shadow);min-height:40px}
 .filt>summary::-webkit-details-marker{display:none}
-.filt>summary::after{content:"▾";font-size:12px}
-.filt[open]>summary{color:var(--ink)}
-.filt[open]{padding-bottom:6px}
-.chip{border:0;background:var(--soft);min-height:36px;padding:6px 14px;font-weight:500}
-.lbl{display:block;width:100%;font-weight:600;margin:4px 0 0}
-.tx,.crop,.pgs{border:1px solid var(--line);border-radius:12px}
-.tx{background:var(--soft);border:0}
-.orig{border-top:1px solid var(--line);margin-top:28px}
-.orig summary{font-weight:500;font-size:14px;color:var(--mute)}
-.sheet{border:0;padding:0}
-aside h2,.sec h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;font-stretch:100%}
-.cell{border:0;background:var(--soft);border-radius:8px}
-.cell.on{box-shadow:inset 0 0 0 2px var(--ink)}
-.timer{font-size:28px}
-.hero{padding:24px 0 8px}
-.hero h2{font-size:clamp(32px,5vw,44px);font-weight:800;font-stretch:115%;letter-spacing:-.02em;margin:0 0 6px}
-.hero p{color:var(--mute);margin:0}
-.hist{margin-top:40px;max-width:560px}
-.hist h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;margin:0 0 10px}
-.stats{gap:10px;margin:0 0 28px}
-.stat{border:0;background:var(--soft);border-radius:14px;padding:16px}
-.stat .big{font-size:clamp(28px,3.4vw,36px)}
-.stat span{font-size:13px}
-.row .tr{height:8px;border-radius:99px}
-.weak{color:var(--mute);margin:0 0 20px}.weak b{color:var(--ink)}
-.empty{border:0;background:var(--soft);border-radius:14px;text-align:center}
-.dlg>div{border:0;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0/.25)}
-.apos{list-style:none;margin:0;padding:0}
-.apo{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.apo:first-child{padding-top:4px}
+.filt>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.filt[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.filt[open]{padding-bottom:8px}
+.filt .bar{margin:12px 0 4px}
+.lbl{display:block;width:100%;font-weight:700;font-size:12px;color:var(--mute);margin:4px 0 0}
+.chip{border:0;background:var(--card);box-shadow:var(--shadow);min-height:38px;padding:6px 15px;font-weight:600;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--grad);color:#fff}
+/* simulado */
+.hero{background:var(--grad);color:#fff;border-radius:32px;padding:clamp(28px,5vw,48px);position:relative;overflow:hidden;box-shadow:0 20px 40px -16px rgb(61 90 254/.6)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgb(255 255 255/.12)}
+.hero::before{width:280px;height:280px;right:-80px;top:-110px}
+.hero::after{width:170px;height:170px;right:-50px;bottom:-95px;background:rgb(255 61 113/.45)}
+.hero h2{font-size:clamp(34px,5vw,50px);font-weight:800;letter-spacing:-.03em;margin:0 0 8px;position:relative}
+.hero p{margin:0;opacity:.9;font-size:16.5px;max-width:30em;position:relative}
+.hero .nav2{position:relative;margin-top:26px}
+.hero .btn{background:rgb(255 255 255/.18);color:#fff}
+.hero .btn.pri{background:#fff;color:#3d5afe;box-shadow:0 8px 20px -6px rgb(0 0 0/.3)}
+.hist{margin-top:28px;background:var(--card);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow)}
+.hist h3{font-size:15px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+.sheet{background:var(--card);border:0;border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10px;letter-spacing:0;text-transform:none;font-stretch:100%}
+.timer{font-size:34px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cells{gap:6px}
+.cell{border:0;background:var(--soft);border-radius:10px;color:var(--mute)}
+.cell.on{box-shadow:inset 0 0 0 2px var(--pen);color:var(--ink)}
+.cell.m{background:var(--pen2);color:var(--pen)}.cell.m i{color:var(--pen)}
+.cell.r{background:var(--ok);color:#fff}
+.cell.w{background:var(--red);color:#fff}
+/* desempenho */
+.stats{grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:0 0 22px}
+.stat{border:0;border-radius:24px;padding:20px;color:#fff;box-shadow:0 14px 28px -14px rgb(20 23 51/.45)}
+.stat:nth-child(1){background:linear-gradient(135deg,#3d5afe,#7c4dff)}
+.stat:nth-child(2){background:linear-gradient(135deg,#ff3d71,#ff7a59)}
+.stat:nth-child(3){background:linear-gradient(135deg,#00b37e,#00d3a7)}
+.stat:nth-child(4){background:linear-gradient(135deg,#ff9100,#ffc400)}
+.stat .big{font-size:clamp(30px,3.6vw,40px);font-stretch:100%;color:#fff}
+.stat span{color:rgb(255 255 255/.85);font-size:13.5px;font-weight:600}
+#v-painel .rows{background:var(--card);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);gap:14px}
+.row{--sc:#3d5afe;font-size:14.5px;font-weight:600}
+.row>span:first-child{display:flex;align-items:center;gap:9px}
+.row>span:first-child::before{content:"";width:10px;height:10px;border-radius:4px;background:var(--sc);flex:none}
+.row .tr{height:10px;border-radius:99px;background:var(--soft)}
+.row .tr span{background:var(--sc);border-radius:99px}
+.row .tr span.lo{background:var(--sc);opacity:.55}
+.weak{background:var(--red2);color:var(--ink);padding:12px 16px;border-radius:16px;margin:0 0 18px;font-size:15px}.weak b{color:var(--red)}
+.empty{border:0;background:var(--card);border-radius:24px;box-shadow:var(--shadow);text-align:center;color:var(--mute)}
+.dlg>div{background:var(--card);border:0;border-radius:24px;box-shadow:0 24px 60px rgb(0 0 0/.3)}
+/* apostilas */
+.apos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+#v-plano .col{max-width:1040px}
+.apo{--sc:#3d5afe;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 16px 16px 16px;background:var(--card);border:0;border-radius:22px;box-shadow:var(--shadow);transition:transform .15s}
+.apo:hover{transform:translateY(-2px)}
+.apo .ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--sc),color-mix(in srgb,var(--sc) 60%,#fff));box-shadow:0 8px 18px -8px var(--sc)}
 .apo>div{flex:1;display:flex;flex-direction:column;gap:2px}
-.apo b{font-weight:600;font-size:17px}
+.apo b{font-weight:700;font-size:16.5px}
 .apo span{font-size:13px;color:var(--mute)}
-.apo .btn{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 18px;min-height:40px;display:inline-flex;align-items:center}
+.apo .btn{text-decoration:none;color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent);font-size:14px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center}
 .apo .dlmsg{flex-basis:100%;font-size:13px;color:var(--mute);margin:0}
-.apo{flex-wrap:wrap}
+@media(max-width:860px){header .cd{margin-left:auto}nav{margin-left:0}}
 @media(max-width:700px){
-  header{min-height:52px;backdrop-filter:none;background:var(--bg)}
-  nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;flex-wrap:nowrap;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
-  nav button{flex:1 1 0;padding:8px 0;font-size:12.5px;letter-spacing:-.01em;border-radius:10px;min-height:44px;white-space:nowrap}
-  main{padding:20px 16px 96px}
-  .enun{font-size:17.5px}
+  header{min-height:56px;backdrop-filter:none;background:var(--bg)}
+  .cd{margin-left:auto}
+  nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;justify-content:space-around;gap:0;padding:6px;border-radius:24px;z-index:6;box-shadow:0 10px 30px -6px rgb(20 23 51/.25)}
+  nav button{flex:1 1 0;flex-direction:column;gap:3px;padding:7px 0;font-size:10.5px;letter-spacing:-.02em;border-radius:18px;min-height:52px;white-space:nowrap}
+  nav button svg{width:21px;height:21px}
+  main{padding:14px 14px 120px}
+  .card{border-radius:24px}
+  .enun{font-size:17px}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero>*{position:relative;z-index:1}.hero::before,.hero::after{z-index:0}
 </style>
 </head>
 <body>
 <header>
-  <h1>Escrevente TJSP</h1><small id="sub" class="sub"></small>
+  <div class="brand"><img src="icons/icon-192.png" alt="" width="34" height="34"><h1>Escrevente <b>TJSP</b></h1></div><small id="sub" class="sub"></small>
   <nav aria-label="Seções">
-    <button data-v="treino" aria-current="true">Treinar</button>
-    <button data-v="sim">Simulado</button>
-    <button data-v="erros">Erros</button>
-    <button data-v="painel">Desempenho</button>
-    <button data-v="plano">Apostilas</button>
+    <button data-v="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Treinar</span></button>
+    <button data-v="sim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Simulado</span></button>
+    <button data-v="erros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Erros</span></button>
+    <button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Desempenho</span></button>
+    <button data-v="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Apostilas</span></button>
   </nav>
+  <span class="cd" id="cd"></span>
 </header>
 <main>
   <section class="view" id="v-treino">
@@ -239,23 +301,24 @@ aside h2,.sec h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;co
   <section class="view" id="v-painel" hidden></section>
   <section class="view" id="v-plano" hidden>
     <div class="col"><ul class="apos">
-      <li class="apo"><div><b>Língua Portuguesa</b><span>16 questões · 17 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/portugues.pdf" data-f="portugues.pdf" aria-label="Baixar Língua Portuguesa em PDF">PDF</a></li>
-      <li class="apo"><div><b>Direito Penal</b><span>Direito · 19 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/penal.pdf" data-f="penal.pdf" aria-label="Baixar Direito Penal em PDF">PDF</a></li>
-      <li class="apo"><div><b>Processo Penal</b><span>Direito · 42 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-penal.pdf" data-f="processo-penal.pdf" aria-label="Baixar Processo Penal em PDF">PDF</a></li>
-      <li class="apo"><div><b>Processo Civil</b><span>Direito · 81 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-civil.pdf" data-f="processo-civil.pdf" aria-label="Baixar Processo Civil em PDF">PDF</a></li>
-      <li class="apo"><div><b>Direito Constitucional</b><span>Direito · 34 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/constitucional.pdf" data-f="constitucional.pdf" aria-label="Baixar Direito Constitucional em PDF">PDF</a></li>
-      <li class="apo"><div><b>Direito Administrativo</b><span>Direito · 58 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/administrativo.pdf" data-f="administrativo.pdf" aria-label="Baixar Direito Administrativo em PDF">PDF</a></li>
-      <li class="apo"><div><b>Normas do TJSP</b><span>Direito · 126 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/legislacao-interna.pdf" data-f="legislacao-interna.pdf" aria-label="Baixar Normas do TJSP em PDF">PDF</a></li>
-      <li class="apo"><div><b>Atualidades</b><span>4 questões · 15 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/atualidades.pdf" data-f="atualidades.pdf" aria-label="Baixar Atualidades em PDF">PDF</a></li>
-      <li class="apo"><div><b>Matemática</b><span>4 questões · 10 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/matematica.pdf" data-f="matematica.pdf" aria-label="Baixar Matemática em PDF">PDF</a></li>
-      <li class="apo"><div><b>Raciocínio Lógico</b><span>7 questões · 9 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/raciocinio-logico.pdf" data-f="raciocinio-logico.pdf" aria-label="Baixar Raciocínio Lógico em PDF">PDF</a></li>
-      <li class="apo"><div><b>Informática</b><span>9 questões · 13 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/informatica.pdf" data-f="informatica.pdf" aria-label="Baixar Informática em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ff3d71"><i class="ico">Pt</i><div><b>Língua Portuguesa</b><span>16 questões · 17 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/portugues.pdf" data-f="portugues.pdf" aria-label="Baixar Língua Portuguesa em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#7c3aed"><i class="ico">DP</i><div><b>Direito Penal</b><span>Direito · 19 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/penal.pdf" data-f="penal.pdf" aria-label="Baixar Direito Penal em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#2f54eb"><i class="ico">PP</i><div><b>Processo Penal</b><span>Direito · 42 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-penal.pdf" data-f="processo-penal.pdf" aria-label="Baixar Processo Penal em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#0096f0"><i class="ico">PC</i><div><b>Processo Civil</b><span>Direito · 81 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-civil.pdf" data-f="processo-civil.pdf" aria-label="Baixar Processo Civil em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#00b37e"><i class="ico">CF</i><div><b>Direito Constitucional</b><span>Direito · 34 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/constitucional.pdf" data-f="constitucional.pdf" aria-label="Baixar Direito Constitucional em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ff9100"><i class="ico">Ad</i><div><b>Direito Administrativo</b><span>Direito · 58 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/administrativo.pdf" data-f="administrativo.pdf" aria-label="Baixar Direito Administrativo em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#e83e8c"><i class="ico">TJ</i><div><b>Normas do TJSP</b><span>Direito · 126 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/legislacao-interna.pdf" data-f="legislacao-interna.pdf" aria-label="Baixar Normas do TJSP em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ff6b35"><i class="ico">At</i><div><b>Atualidades</b><span>4 questões · 15 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/atualidades.pdf" data-f="atualidades.pdf" aria-label="Baixar Atualidades em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#00b8a3"><i class="ico">Mt</i><div><b>Matemática</b><span>4 questões · 10 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/matematica.pdf" data-f="matematica.pdf" aria-label="Baixar Matemática em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ffb300"><i class="ico">RL</i><div><b>Raciocínio Lógico</b><span>7 questões · 9 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/raciocinio-logico.pdf" data-f="raciocinio-logico.pdf" aria-label="Baixar Raciocínio Lógico em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#5b5bd6"><i class="ico">If</i><div><b>Informática</b><span>9 questões · 13 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/informatica.pdf" data-f="informatica.pdf" aria-label="Baixar Informática em PDF">PDF</a></li>
     </ul></div>
   </section>
 </main>
 <div class="dlg" id="dlg" hidden><div><p id="dlg-t"></p><div class="nav2"><button class="btn pri" id="dlg-y">Confirmar</button><button class="btn" id="dlg-n">Cancelar</button></div></div></div>
 <script>
 {
+const C={por:'#ff3d71',pen:'#7c3aed',pp:'#2f54eb',pc:'#0096f0',con:'#00b37e',adm:'#ff9100',nsc:'#e83e8c',atu:'#ff6b35',mat:'#00b8a3',inf:'#5b5bd6'};
 const S={por:'Língua Portuguesa',pen:'Direito Penal',pp:'Processo Penal',pc:'Processo Civil',con:'Direito Constitucional',adm:'Administrativo e leis especiais',nsc:'Normas da Corregedoria e legislação interna',atu:'Atualidades',mat:'Matemática e Raciocínio',inf:'Informática'};
 const TX='Texto: “A digitalização dos processos reduziu o tempo de tramitação em muitas varas, mas não eliminou os gargalos. Onde antes se empilhavam autos de papel, hoje se acumulam pendências em filas eletrônicas. A tecnologia, por si só, não decide; ela apenas desloca o problema para outro lugar, e quem continua a fazer a diferença é o servidor que conhece o procedimento.”\n\n';
 const Q=[
@@ -456,7 +519,7 @@ function cardHTML(s,kind){
   const last=s.pos===s.ids.length-1;
   let btns=`<button class="btn" data-act="prev" ${s.pos?'':'disabled'}>Anterior</button><button class="btn pri" data-act="next" ${last?'disabled':''}>Próxima</button>`;
   if(kind==='sim'&&!s.done)btns+=`<button class="btn pen" data-act="finish">Entregar prova</button>`;
-  return `<article class="card"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span>${esc(S[q[0]])}</span>${m?'':`<span>· ${esc(q[1])}</span>`}</div>
+  return `<article class="card" style="--sc:${C[q[0]]||'#3d5afe'}"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span class="subj">${esc(S[q[0]])}</span>${m?'':`<span class="lawref">${esc(q[1])}</span>`}</div>
   ${pre}${m&&m.c?'':`<p class="enun">${esc(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${fb}<div class="nav2">${btns}</div>${post}
   </article>`;
 }
@@ -495,8 +558,8 @@ function rSim(){
 }
 function resHTML(s){const r=scoreOf(s);
   return `<div class="card" style="margin-bottom:20px"><div class="stats" style="margin:0 0 16px"><div class="stat"><div class="big">${Math.round(r.c/r.n*100)}%</div><span>${r.c} acertos em ${r.n}</span></div><div class="stat"><div class="big">${fmt(s.end-s.t0)}</div><span>tempo total</span></div></div>
-  ${(()=>{const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);const ok=po>=8&&di>=15&&r.c>=35;return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n)).join('')}</div></div>`}
-function rowHTML(name,c,n){const p=n?Math.round(c/n*100):0;return `<div class="row"><span>${esc(name)}</span><span class="tr"><span class="${p<60?'lo':''}" style="width:${p}%"></span></span><b>${c}/${n} · ${p}%</b></div>`}
+  ${(()=>{const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);const ok=po>=8&&di>=15&&r.c>=35;return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
+function rowHTML(name,c,n,k){const p=n?Math.round(c/n*100):0;return `<div class="row" style="--sc:${C[k]||'#3d5afe'}"><span>${esc(name)}</span><span class="tr"><span class="${p<60?'lo':''}" style="width:${p}%"></span></span><b>${c}/${n} · ${p}%</b></div>`}
 function histHTML(){const h=ld('tjsp-hist-v1',[]);if(!h.length)return '<p class="hint">Nenhum ainda.</p>';
   return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%</b></div>`).join('')+'</div>'}
 function rErros(){
@@ -507,12 +570,12 @@ function rErros(){
 }
 function rPainel(){
   const ids=Object.keys(st).filter(i=>byId[i]);const n=ids.reduce((a,i)=>a+st[i].n,0),c=ids.reduce((a,i)=>a+st[i].c,0);
-  const rows=Object.entries(S).map(([k,v])=>{const qs=Q.filter(q=>q[0]===k);const seen=qs.filter(q=>st[q.id]);const nn=seen.reduce((a,q)=>a+st[q.id].n,0),cc=seen.reduce((a,q)=>a+st[q.id].c,0);return{v,seen:seen.length,tot:qs.length,nn,cc,p:nn?cc/nn:0}});
+  const rows=Object.entries(S).map(([k,v])=>{const sc=C[k];const qs=Q.filter(q=>q[0]===k);const seen=qs.filter(q=>st[q.id]);const nn=seen.reduce((a,q)=>a+st[q.id].n,0),cc=seen.reduce((a,q)=>a+st[q.id].c,0);return{v,sc,seen:seen.length,tot:qs.length,nn,cc,p:nn?cc/nn:0}});
   const weak=rows.filter(r=>r.nn>=3).sort((a,b)=>a.p-b.p)[0];
   $('v-painel').innerHTML=`<div class="sec">
   <div class="stats"><div class="stat"><div class="big">${n?Math.round(c/n*100):0}%</div><span>acerto geral</span></div><div class="stat"><div class="big">${ids.length}/${Q.length}</div><span>questões já vistas</span></div><div class="stat"><div class="big">${n}</div><span>respostas dadas</span></div><div class="stat"><div class="big">${Q.filter(q=>st[q.id]&&st[q.id].last===0).length}</div><span>erros pendentes</span></div></div>
   ${weak?`<p class="weak">Ponto fraco: <b>${esc(weak.v)}</b> · ${Math.round(weak.p*100)}%</p>`:''}
-  <div class="rows">${rows.map(r=>`<div class="row"><span>${esc(r.v)}</span><span class="tr"><span class="${r.p<.6?'lo':''}" style="width:${Math.round(r.p*100)}%"></span></span><b>${r.cc}/${r.nn}</b></div>`).join('')}</div>
+  <div class="rows">${rows.map(r=>`<div class="row" style="--sc:${r.sc}"><span>${esc(r.v)}</span><span class="tr"><span class="${r.p<.6?'lo':''}" style="width:${Math.round(r.p*100)}%"></span></span><b>${r.cc}/${r.nn}</b></div>`).join('')}</div>
   <div class="nav2"><button class="lnk" data-act="reset">Zerar histórico</button></div></div>`;
 }
 function render(){
@@ -602,5 +665,6 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a.dl');if(
  catch(err){const c=err&&err.code;msg(a,c==='declined'?'Download cancelado.':c==='rate_limited'?'Aguarde um instante e tente de novo.':c==='host_unavailable'?'Este app não salva arquivos. Abra no navegador ou no computador.':'Não foi possível baixar agora. Tente de novo.')}
 });})();
 </script>
+<script>{const d=document.getElementById('cd');if(d){const t=new Date(2027,2,14),n=new Date();n.setHours(0,0,0,0);const x=Math.round((t-n)/864e5);d.textContent=x>0?x+(x===1?' dia':' dias'):x===0?'É hoje!':'';d.title='Prova em 14/03/2027'}}</script>
 </body>
 </html>

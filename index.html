@@ -264,6 +264,8 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .hero>*{position:relative;z-index:1}.hero::before,.hero::after{z-index:0}
+.lac{display:inline-block;width:4.2em;border-bottom:1.5px solid currentColor;margin:0 .15em;vertical-align:baseline;height:1em;opacity:.75}
+.enun b,.txt b,.alt b{font-weight:800}
 </style>
 </head>
 <body>
@@ -479,6 +481,7 @@ const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
 let YEARS=[];const TXT={};
 const L='ABCDE';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const rich=s=>esc(s).replace(/\[(\/?)(b|i|u)\]/g,'<$1$2>').replace(/_{4,}/g,'<span class="lac"></span>').replace(/<\/span> ([,.;:!?)])/g,'</span>$1');
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -506,12 +509,12 @@ function cardHTML(s,kind){
   if(!s.ids.length)return `<div class="empty">${kind==='erros'?'Nenhum erro pendente. As questões que você errar aparecem aqui até você acertá-las.':'Selecione ao menos uma matéria.'}</div>`;
   const id=s.ids[s.pos],q=byId[id],a=s.ans[id],rev=kind!=='sim'?a!==undefined:s.done;
   const alts=q[3].map((t,i)=>{let c='';if(rev){if(i===q[4])c='ok';else if(i===a)c='bad'}else if(i===a)c='sel';
-    return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${esc(t)}</span>`}</button></li>`}).join('');
+    return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${rich(t)}</span>`}</button></li>`}).join('');
   let fb='',pre='',post='';
   const m=q.m;
   if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.</b> ${esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
   if(m){
-    if(m.tx!=null&&TXT[m.y]&&TXT[m.y][m.tx]){const t=TXT[m.y][m.tx];pre+=`<details class="tx" ${q[0]==='por'||t.c?'open':''}><summary>Texto-base: ${esc(t.h)}</summary>${t.c?`<div class="crop">${crops(t.c)}</div>`:`<div class="txt">${esc(t.t)}</div>`}</details>`}
+    if(m.tx!=null&&TXT[m.y]&&TXT[m.y][m.tx]){const t=TXT[m.y][m.tx];pre+=`<details class="tx" ${q[0]==='por'||t.c?'open':''}><summary>Texto-base: ${esc(t.h)}</summary>${t.c?`<div class="crop">${crops(t.c)}</div>`:`<div class="txt">${rich(t.t)}</div>`}</details>`}
     if(m.c)pre+=`<div class="crop">${crops(m.c)}</div>`;
     else if(m.fig)pre+=`<div class="figbox"><p>Esta questão tem figura, tabela, tirinha ou fórmula. Leia na página original:</p><div class="pgs">${imgs(q)}</div></div>`;
     else post=`<details class="orig"><summary>Ver página original da prova</summary><div class="pgs">${imgs(q)}</div></details>`;
@@ -520,7 +523,7 @@ function cardHTML(s,kind){
   let btns=`<button class="btn" data-act="prev" ${s.pos?'':'disabled'}>Anterior</button><button class="btn pri" data-act="next" ${last?'disabled':''}>Próxima</button>`;
   if(kind==='sim'&&!s.done)btns+=`<button class="btn pen" data-act="finish">Entregar prova</button>`;
   return `<article class="card" style="--sc:${C[q[0]]||'#3d5afe'}"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span class="subj">${esc(S[q[0]])}</span>${m?'':`<span class="lawref">${esc(q[1])}</span>`}</div>
-  ${pre}${m&&m.c?'':`<p class="enun">${esc(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${fb}<div class="nav2">${btns}</div>${post}
+  ${pre}${m&&m.c?'':`<p class="enun">${rich(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${fb}<div class="nav2">${btns}</div>${post}
   </article>`;
 }
 function sheetHTML(s,kind){

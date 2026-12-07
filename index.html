@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escrevente TJSP: questões</title>
+<meta name="claude:search" content="Banco de questões para o concurso de Escrevente Técnico Judiciário do TJSP: 886 questões das provas oficiais da VUNESP de 2010 a 2025 com gabarito oficial e páginas originais, mais questões inéditas comentadas. Permite treinar por matéria e ano, refazer provas completas cronometradas com folha de respostas, revisar erros e acompanhar o desempenho. Visual de caderno de prova com gabarito de bolinhas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, like sitting a real exam
+   IDEA the VUNESP exam booklet plus the optical answer sheet (folha de respostas) with A–E bubbles
+   PICTURE the question card itself, large, with bubbles you fill in blue pen; the answer sheet grid beside it in simulados
+   COLOUR pure white paper, black ink, ballpoint blue #1f47c9 for marks, correction red #d0281b; night #111316
+   TYPE Archivo (wide, heavy) for titles and numbers + Source Serif 4 for the question text
+   LAYOUT top bar with tabs; question card left, answer sheet/progress right on laptop; stacked card then sheet on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111316);--ink:light-dark(#121212,#ecebe7);--mute:light-dark(#5c5c5c,#a3a29d);--line:light-dark(#d9d9d6,#33363b);--soft:light-dark(#f3f3f0,#1a1d21);--pen:light-dark(#1f47c9,#7f9cff);--pen2:light-dark(#e6ecfb,#1d2742);--red:light-dark(#d0281b,#ff7468);--red2:light-dark(#fbe9e7,#3a1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--pen)}
+header{border-bottom:3px solid var(--ink);padding:14px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:end;gap:8px 28px}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:115%;margin:0 0 12px}
+h1 small{display:block;font-size:14px;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--mute);margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+nav button{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:600;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-3px}
+nav button[aria-current=true]{border-bottom-color:var(--pen);color:var(--pen)}
+nav button:focus-visible,.alt:focus-visible,.btn:focus-visible,.chip:focus-visible,.cell:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+main{padding:24px max(4vw,16px) 56px;max-width:1240px;margin:0 auto}
+.view[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{border:1.5px solid var(--ink);background:var(--bg);padding:clamp(18px,3vw,34px);position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:var(--mute);margin-bottom:14px}
+.num{font-size:clamp(30px,4vw,44px);font-weight:800;font-stretch:120%;color:var(--ink);line-height:1;letter-spacing:-.02em}
+.enun{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.6;margin:0 0 18px;white-space:pre-line;max-width:70ch}
+.alts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.alt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:1.5px solid transparent;border-radius:8px;padding:8px 10px;min-height:48px;cursor:pointer;font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.45}
+.alt:hover{background:var(--soft)}
+.bub{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 15px Archivo,sans-serif}
+.alt.sel .bub{background:var(--pen);border-color:var(--pen);color:#fff}
+.alt.ok{background:var(--pen2);border-color:var(--pen)}
+.alt.ok .bub{background:var(--pen);border-color:var(--pen);color:#fff}
+.alt.bad{background:var(--red2);border-color:var(--red)}
+.alt.bad .bub{background:var(--red);border-color:var(--red);color:#fff}
+.alt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:14px 16px;border-left:5px solid var(--pen);background:var(--soft);font-size:15.5px}
+.fb.no{border-left-color:var(--red)}
+.fb b{font-weight:800}
+.nav2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{border:1.5px solid var(--ink);background:var(--bg);padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer;border-radius:6px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pen{background:var(--pen);border-color:var(--pen);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:13px;color:var(--mute)}
+aside h2,.sec h2{font-size:20px;font-weight:800;font-stretch:112%;margin:0 0 10px;letter-spacing:-.01em}
+.sheet{border:1.5px solid var(--ink);padding:16px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.cell{border:1.5px solid var(--line);background:var(--bg);border-radius:6px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1.1;padding:2px}
+.cell i{font-style:normal;font-size:12px;color:var(--pen)}
+.cell.on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cell.m{background:var(--pen2);border-color:var(--pen)}
+.cell.r{background:var(--pen);color:#fff;border-color:var(--pen)}.cell.r i{color:#fff}
+.cell.w{background:var(--red);color:#fff;border-color:var(--red)}.cell.w i{color:#fff}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;font-stretch:120%;line-height:1;letter-spacing:-.03em}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--soft);border-radius:3px;overflow:hidden;position:relative}
+.row .tr span{position:absolute;inset:0 auto 0 0;background:var(--pen)}
+.row .tr span.lo{background:var(--red)}
+.row b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em}.row .tr{grid-column:1/-1;order:3}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:8px 0 26px}
+.stat{border-top:3px solid var(--ink);padding-top:8px}
+.stat .big{font-size:clamp(32px,4vw,44px)}
+.stat span{display:block;font-size:14px;color:var(--mute)}
+.sec{margin-bottom:34px}
+.sec p,.sec li{max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.box{border:1.5px solid var(--line);padding:16px 18px;border-radius:8px}
+.box h3{margin:0 0 6px;font-size:17px;font-weight:800}
+.box ul{margin:0;padding-left:18px;font-size:15px}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;font-size:22px}
+.setup{display:grid;gap:14px;max-width:640px}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:8px;color:var(--mute)}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:4px}
+.tx{margin:0 0 18px;border:1.5px solid var(--line);border-radius:8px;background:var(--soft)}
+.tx summary,.orig summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tx .txt{padding:0 16px 14px;font-family:"Source Serif 4",Georgia,serif;font-size:16.5px;line-height:1.6;max-height:420px;overflow:auto;white-space:pre-line}
+.orig{margin:16px 0 0;border-top:1.5px solid var(--line)}
+.pgs{display:grid;gap:10px;max-height:640px;overflow:auto;border:1.5px solid var(--line);border-radius:6px;background:#fff}
+.pgs img{width:100%;display:block}
+.figbox{margin:0 0 18px}
+.crop{margin:0 0 18px;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:14px}
+.crop img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.crop img+img{margin-top:10px}
+details.tx .crop{margin:10px 0 0}
+.alts.row{display:flex;flex-wrap:wrap;gap:8px}
+.alts.row li{flex:1 1 0;min-width:52px}
+.alts.row .alt{display:flex;justify-content:center;padding:6px}
+.figbox p{font-size:14px;color:var(--mute);margin:0 0 8px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.yrs{display:inline}.yrs summary{display:inline-block;cursor:pointer;font-size:14px;color:var(--mute,#555);margin:0 6px;text-decoration:underline}.yrs[open] summary{margin-right:10px}
+.tag.ed{background:var(--red);color:#fff}
+.tag.app{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.warn{margin-top:10px;font-size:14.5px;padding:10px 14px;border-left:5px solid var(--red);background:var(--red2)}
+.filt{margin-bottom:12px}
+.filt>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;font-size:15px}
+.dlg>div{background:var(--bg);border:1.5px solid var(--ink);padding:22px;max-width:420px}
+@media (prefers-reduced-motion:no-preference){.alt .bub{transition:background .15s,transform .15s}.alt.sel .bub,.alt.ok .bub{transform:scale(1.08)}}
+
+/* ---- minimal app layer ---- */
+body{font-size:16px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(4vw,16px);align-items:center;min-height:60px;gap:4px 20px}
+h1{font-size:18px;font-stretch:110%;margin:0;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--red)}.sub:empty{display:none}
+nav{gap:4px}
+nav button{border:0;margin:0;padding:8px 14px;min-height:40px;border-radius:999px;color:var(--mute);font-weight:600}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=true]{background:var(--soft);color:var(--ink);border:0}
+main{padding:28px max(4vw,16px) 64px;max-width:1080px}
+.col{max-width:760px;margin:0 auto}
+.card{border:0;padding:0;background:none}
+.meta{font-size:13px;margin-bottom:18px}
+.tag{font-weight:600;font-size:12px;padding:3px 10px;background:var(--soft);color:var(--mute);border:0}
+.tag.ed{background:var(--red2);color:var(--red)}
+.tag.app{background:var(--soft);color:var(--mute);border:0}
+.num{font-size:28px}
+.enun{font-size:18.5px;margin-bottom:22px}
+.alts{gap:4px}
+.alt{border-radius:12px;border-width:1px}
+.bub{width:32px;height:32px;border:1.5px solid var(--line);font-size:14px;color:var(--mute)}
+.alt:not(.sel):not(.ok):not(.bad):not([disabled]):hover .bub{border-color:var(--ink);color:var(--ink)}
+.fb{border-left:0;border-radius:12px;padding:16px 18px;background:var(--pen2)}
+.fb.no{background:var(--red2)}
+.nav2{gap:8px;margin-top:24px}
+.btn{border:0;background:var(--soft);border-radius:999px;padding:10px 20px;font-weight:600}
+.btn:hover{filter:brightness(.97)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35}
+.lnk{border:0;background:none;padding:8px 4px;min-height:40px;color:var(--pen);font-weight:600;cursor:pointer}
+.tbar{position:relative;min-height:44px;margin-bottom:14px}
+.tside{position:absolute;right:0;top:0;height:44px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.tside b{color:var(--ink)}
+.filt{margin:0}
+.filt>summary{font-size:14px;color:var(--mute);font-weight:600;list-style:none;display:inline-flex;gap:6px}
+.filt>summary::-webkit-details-marker{display:none}
+.filt>summary::after{content:"▾";font-size:12px}
+.filt[open]>summary{color:var(--ink)}
+.filt[open]{padding-bottom:6px}
+.chip{border:0;background:var(--soft);min-height:36px;padding:6px 14px;font-weight:500}
+.lbl{display:block;width:100%;font-weight:600;margin:4px 0 0}
+.tx,.crop,.pgs{border:1px solid var(--line);border-radius:12px}
+.tx{background:var(--soft);border:0}
+.orig{border-top:1px solid var(--line);margin-top:28px}
+.orig summary{font-weight:500;font-size:14px;color:var(--mute)}
+.sheet{border:0;padding:0}
+aside h2,.sec h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;font-stretch:100%}
+.cell{border:0;background:var(--soft);border-radius:8px}
+.cell.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.timer{font-size:28px}
+.hero{padding:24px 0 8px}
+.hero h2{font-size:clamp(32px,5vw,44px);font-weight:800;font-stretch:115%;letter-spacing:-.02em;margin:0 0 6px}
+.hero p{color:var(--mute);margin:0}
+.hist{margin-top:40px;max-width:560px}
+.hist h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;margin:0 0 10px}
+.stats{gap:10px;margin:0 0 28px}
+.stat{border:0;background:var(--soft);border-radius:14px;padding:16px}
+.stat .big{font-size:clamp(28px,3.4vw,36px)}
+.stat span{font-size:13px}
+.row .tr{height:8px;border-radius:99px}
+.weak{color:var(--mute);margin:0 0 20px}.weak b{color:var(--ink)}
+.empty{border:0;background:var(--soft);border-radius:14px;text-align:center}
+.dlg>div{border:0;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0/.25)}
+.apos{list-style:none;margin:0;padding:0}
+.apo{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.apo:first-child{padding-top:4px}
+.apo>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.apo b{font-weight:600;font-size:17px}
+.apo span{font-size:13px;color:var(--mute)}
+.apo .btn{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 18px;min-height:40px;display:inline-flex;align-items:center}
+.apo .dlmsg{flex-basis:100%;font-size:13px;color:var(--mute);margin:0}
+.apo{flex-wrap:wrap}
+@media(max-width:700px){
+  header{min-height:52px;backdrop-filter:none;background:var(--bg)}
+  nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;flex-wrap:nowrap;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+  nav button{flex:1 1 0;padding:8px 0;font-size:12.5px;letter-spacing:-.01em;border-radius:10px;min-height:44px;white-space:nowrap}
+  main{padding:20px 16px 96px}
+  .enun{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Escrevente TJSP</h1><small id="sub" class="sub"></small>
+  <nav aria-label="Seções">
+    <button data-v="treino" aria-current="true">Treinar</button>
+    <button data-v="sim">Simulado</button>
+    <button data-v="erros">Erros</button>
+    <button data-v="painel">Desempenho</button>
+    <button data-v="plano">Apostilas</button>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-treino">
+    <div class="col"><div class="tbar"><details class="filt" id="filt"><summary id="filt-s">Filtros</summary>
+    <div class="bar" id="src" role="group" aria-label="Fonte e ano"></div>
+    <div class="bar" id="chips" role="group" aria-label="Matérias"></div></details>
+    <div class="tside" id="t-side"></div></div>
+      <div id="t-card"></div>
+    </div>
+  </section>
+  <section class="view" id="v-sim" hidden>
+    <div class="grid">
+      <div id="s-card"></div>
+      <aside id="s-side"></aside>
+    </div>
+  </section>
+  <section class="view" id="v-erros" hidden>
+    <div class="col"><div class="tbar"><div class="tside" id="e-side"></div></div>
+      <div id="e-card"></div>
+    </div>
+  </section>
+  <section class="view" id="v-painel" hidden></section>
+  <section class="view" id="v-plano" hidden>
+    <div class="col"><ul class="apos">
+      <li class="apo"><div><b>Língua Portuguesa</b><span>16 questões · 17 págs.</span></div><a class="btn dl" href="pdf/portugues.pdf" data-f="portugues.pdf" aria-label="Baixar Língua Portuguesa em PDF">PDF</a></li>
+      <li class="apo"><div><b>Direito Penal</b><span>Direito · 19 págs.</span></div><a class="btn dl" href="pdf/penal.pdf" data-f="penal.pdf" aria-label="Baixar Direito Penal em PDF">PDF</a></li>
+      <li class="apo"><div><b>Processo Penal</b><span>Direito · 42 págs.</span></div><a class="btn dl" href="pdf/processo-penal.pdf" data-f="processo-penal.pdf" aria-label="Baixar Processo Penal em PDF">PDF</a></li>
+      <li class="apo"><div><b>Processo Civil</b><span>Direito · 81 págs.</span></div><a class="btn dl" href="pdf/processo-civil.pdf" data-f="processo-civil.pdf" aria-label="Baixar Processo Civil em PDF">PDF</a></li>
+      <li class="apo"><div><b>Direito Constitucional</b><span>Direito · 34 págs.</span></div><a class="btn dl" href="pdf/constitucional.pdf" data-f="constitucional.pdf" aria-label="Baixar Direito Constitucional em PDF">PDF</a></li>
+      <li class="apo"><div><b>Direito Administrativo</b><span>Direito · 58 págs.</span></div><a class="btn dl" href="pdf/administrativo.pdf" data-f="administrativo.pdf" aria-label="Baixar Direito Administrativo em PDF">PDF</a></li>
+      <li class="apo"><div><b>Normas do TJSP</b><span>Direito · 126 págs.</span></div><a class="btn dl" href="pdf/legislacao-interna.pdf" data-f="legislacao-interna.pdf" aria-label="Baixar Normas do TJSP em PDF">PDF</a></li>
+      <li class="apo"><div><b>Atualidades</b><span>4 questões · 15 págs.</span></div><a class="btn dl" href="pdf/atualidades.pdf" data-f="atualidades.pdf" aria-label="Baixar Atualidades em PDF">PDF</a></li>
+      <li class="apo"><div><b>Matemática</b><span>4 questões · 10 págs.</span></div><a class="btn dl" href="pdf/matematica.pdf" data-f="matematica.pdf" aria-label="Baixar Matemática em PDF">PDF</a></li>
+      <li class="apo"><div><b>Raciocínio Lógico</b><span>7 questões · 9 págs.</span></div><a class="btn dl" href="pdf/raciocinio-logico.pdf" data-f="raciocinio-logico.pdf" aria-label="Baixar Raciocínio Lógico em PDF">PDF</a></li>
+      <li class="apo"><div><b>Informática</b><span>9 questões · 13 págs.</span></div><a class="btn dl" href="pdf/informatica.pdf" data-f="informatica.pdf" aria-label="Baixar Informática em PDF">PDF</a></li>
+    </ul></div>
+  </section>
+</main>
+<div class="dlg" id="dlg" hidden><div><p id="dlg-t"></p><div class="nav2"><button class="btn pri" id="dlg-y">Confirmar</button><button class="btn" id="dlg-n">Cancelar</button></div></div></div>
+<script>
+{
+const S={por:'Língua Portuguesa',pen:'Direito Penal',pp:'Processo Penal',pc:'Processo Civil',con:'Direito Constitucional',adm:'Administrativo e leis especiais',nsc:'Normas da Corregedoria e legislação interna',atu:'Atualidades',mat:'Matemática e Raciocínio',inf:'Informática'};
+const TX='Texto: “A digitalização dos processos reduziu o tempo de tramitação em muitas varas, mas não eliminou os gargalos. Onde antes se empilhavam autos de papel, hoje se acumulam pendências em filas eletrônicas. A tecnologia, por si só, não decide; ela apenas desloca o problema para outro lugar, e quem continua a fazer a diferença é o servidor que conhece o procedimento.”\n\n';
+const Q=[
+['por','Crase','Assinale a alternativa em que o acento indicativo de crase está empregado corretamente.',['Fui à pé até o fórum.','Entreguei o relatório à ela.','O prazo vai de 10 à 20 de março.','Chegamos à cidade às 8 horas.','O escrevente começou à digitar a ata.'],3,'“Chegar a” + “a cidade” = à; hora determinada = às. Não há crase antes de palavra masculina (pé), pronome pessoal (ela), em “de... a” sem artigo, nem antes de verbo (digitar).'],
+['por','Colocação pronominal','Assinale a alternativa correta quanto à colocação pronominal, segundo a norma-padrão.',['Me entregaram os autos ontem à tarde.','Não devolveram-me os documentos.','Os servidores que dedicam-se ao estudo progridem.','Em tratando-se de prazo, não há tolerância.','Nunca se viu tamanha demora no cartório.'],4,'Advérbio de negação (nunca, não) e pronome relativo (que) atraem o pronome: próclise. Não se inicia frase com pronome oblíquo. A forma correta é “em se tratando”.'],
+['por','Concordância verbal','Assinale a alternativa em conformidade com a norma-padrão de concordância verbal.',['Fazem cinco anos que trabalho no fórum.','Houveram muitos recursos contra a decisão.','Existem muitos processos aguardando despacho.','Devem haver soluções para o acúmulo de serviço.','Aluga-se salas comerciais próximas ao fórum.'],2,'“Existir” é pessoal e concorda com o sujeito (processos). “Fazer” indicando tempo e “haver” no sentido de existir são impessoais (faz, houve, deve haver). Com “se” apassivador, o verbo concorda: alugam-se salas.'],
+['por','Regência','Assinale a alternativa correta quanto à regência verbal.',['Prefiro estudar Direito do que Matemática.','O candidato aspira ao cargo de escrevente.','Assisti o julgamento pela televisão.','Os servidores devem obedecer o regimento.','Esqueci do prazo para o recurso.'],1,'Aspirar (desejar) pede “a”. Preferir algo A algo (sem “do que”); assistir (ver) pede “a”: assisti ao julgamento; obedecer ao regimento; esqueci o prazo ou esqueci-me do prazo.'],
+['por','Pontuação','Assinale a alternativa pontuada de acordo com a norma-padrão.',['O juiz, proferiu a sentença ao final da audiência.','Os autos que, estavam conclusos, foram devolvidos.','A testemunha declarou, que não viu o acidente.','Ontem à tarde, o juiz proferiu a sentença.','Precisamos de: papel, toner e envelopes.'],3,'A vírgula após adjunto adverbial deslocado é correta. Não se separa sujeito do verbo, verbo do complemento, nem se usa dois-pontos entre a preposição e seu complemento.'],
+['por','Pronome relativo','Assinale a alternativa que preenche corretamente a lacuna: “Este é o processo ___ autos me referi na reunião.”',['cujos os','a cujos','que os','cujo','de cujos'],1,'Quem se refere, refere-se A algo: “a cujos autos”. “Cujo” concorda com o termo seguinte (autos) e nunca é seguido de artigo.'],
+['por','Vozes verbais','Ao passar para a voz passiva a frase “O juiz expediu o mandado de citação”, obtém-se:',['O mandado de citação foi expedido pelo juiz.','O juiz tinha expedido o mandado de citação.','Expediu-se, pelo juiz, os mandados.','O mandado de citação era expedido pelo juiz.','O juiz fez expedir o mandado de citação.'],0,'O tempo verbal deve ser mantido: “expediu” (pretérito perfeito) vira “foi expedido”. “Era expedido” mudaria para o imperfeito.'],
+['por','Conjunções','Em “Conquanto o prazo fosse curto, a equipe concluiu o trabalho”, a conjunção destacada expressa:',['causa','condição','concessão','consequência','finalidade'],2,'“Conquanto” equivale a “embora”, “ainda que”: ideia de concessão.'],
+['por','Sinonímia','Em “O tribunal ratificou a decisão de primeira instância”, o verbo “ratificou” pode ser substituído, sem alteração de sentido, por:',['corrigiu','confirmou','anulou','reformou','suspendeu'],1,'Ratificar = confirmar. Não confundir com retificar = corrigir.'],
+['por','Ortografia','Assinale a alternativa em que todas as palavras estão grafadas corretamente.',['excessão, paralizar, privilégio','exceção, paralisar, privilégio','exceção, paralizar, previlégio','excessão, paralisar, previlégio','exceção, paralisar, previlégio'],1,'Grafias corretas: exceção, paralisar (de paralisia), privilégio.'],
+['por','Acentuação','De acordo com o Acordo Ortográfico em vigor, está corretamente grafada a sequência:',['idéia, heróico, vôo','ideia, heroico, voo','idéia, heroico, voo','ideia, heróico, vôo','ideia, heroico, vôo'],1,'O Acordo eliminou o acento dos ditongos abertos “ei” e “oi” em paroxítonas (ideia, heroico) e dos hiatos “oo” (voo).'],
+['por','Concordância nominal','Assinale a alternativa correta quanto à concordância nominal.',['Ela ficou meia preocupada com o prazo.','É proibida entrada de pessoas estranhas.','Seguem anexas as cópias dos documentos.','Haviam bastante pessoas na fila.','As certidões seguem anexo ao ofício.'],2,'“Anexo” é adjetivo e concorda: anexas as cópias. “Meio” advérbio é invariável (meio preocupada). Sem artigo, “é proibido entrada”. “Havia bastantes pessoas”.'],
+['por','Porque / por que','Assinale a alternativa correta quanto ao emprego de porque, por que, porquê e por quê.',['Não sei porque ele faltou à audiência.','Ninguém explicou o por quê do atraso.','Ele faltou por que estava doente.','Não sei por que ele faltou à audiência.','Você faltou porquê?'],3,'Em interrogativa indireta (= por qual motivo), separado e sem acento: por que. Substantivo: o porquê. Explicação/causa: porque. Fim de frase interrogativa: por quê.'],
+['por','Mau / mal','Assinale a alternativa em que “mau” e “mal” estão corretamente empregados.',['O réu agiu de má-fé e com mal comportamento.','O servidor estava de mau humor e agiu mal.','Ele se saiu mau na prova.','Foi um mal negócio.','Mau chegou, já saiu.'],1,'Mau é adjetivo, oposto de bom (mau humor, mau negócio, mau comportamento). Mal é advérbio, oposto de bem (agiu mal, saiu-se mal), ou conjunção temporal (mal chegou).'],
+['por','Verbos','Assinale a alternativa em que a forma verbal está de acordo com a norma-padrão.',['Se eu ver o oficial, entrego o mandado.','Se a parte propor acordo, o juiz homologará.','Se o juiz manter a decisão, haverá recurso.','Quando eu vir o oficial de justiça, entregarei o mandado.','Quando os peritos reverem o laudo, avisaremos.'],3,'Futuro do subjuntivo: ver → quando eu vir; propor → propuser; manter → mantiver; rever → revirem.'],
+['por','Onde / aonde','Assinale a alternativa correta.',['Aonde fica o cartório distribuidor?','Onde você vai depois da audiência?','Aonde você vai depois da audiência?','Não sei aonde guardei os autos.','O fórum aonde trabalho é antigo.'],2,'“Aonde” só com verbos de movimento que pedem “a” (ir a). Com ficar, guardar, trabalhar usa-se “onde”.'],
+['por','Pronomes oblíquos','Substituindo-se “o réu” por pronome em “Notificaram o réu”, obtém-se, conforme a norma-padrão:',['Notificaram-lhe.','Notificaram-o.','Notificaram-no.','Notificaram ele.','Lhe notificaram.'],2,'Notificar é transitivo direto (pede o/a). Após verbo terminado em som nasal (-am, -em, -ão), o pronome “o” vira “no”.'],
+['por','Conectivos','Em “O requerente juntou os documentos; outrossim, requereu a gratuidade”, a palavra “outrossim” equivale a:',['contudo','portanto','além disso','embora','por isso'],2,'Outrossim = além disso, igualmente, também. É comum em textos jurídicos.'],
+['por','Figuras de linguagem','Na frase “Li Machado de Assis nas férias”, há:',['metáfora','metonímia','hipérbole','eufemismo','antítese'],1,'Metonímia: o autor pelo conjunto de sua obra.'],
+['por','Vírgula','Assinale a alternativa corretamente pontuada.',['Senhor juiz peço a palavra.','Senhor juiz, peço a palavra.','Senhor, juiz peço a palavra.','Senhor juiz peço, a palavra.','Senhor juiz: peço, a palavra.'],1,'O vocativo é sempre isolado por vírgula.'],
+['por','Interpretação',TX+'De acordo com o texto:',['a digitalização resolveu definitivamente os atrasos.','os gargalos deixaram de existir com o processo eletrônico.','a tecnologia ajuda, mas o conhecimento do servidor segue decisivo.','os autos de papel eram mais rápidos que os eletrônicos.','a demora é um problema exclusivo das varas físicas.'],2,'O texto diz que a digitalização reduziu o tempo, mas “não eliminou os gargalos”, e que “quem continua a fazer a diferença é o servidor”. As demais extrapolam ou contradizem o texto.'],
+['por','Interpretação',TX+'No primeiro período, a conjunção “mas” estabelece relação de:',['adição','oposição','explicação','conclusão','alternância'],1,'“Mas” é conjunção adversativa: opõe a redução do tempo à permanência dos gargalos.'],
+
+['pen','Peculato culposo','Funcionário público que concorre culposamente para o crime de outrem (peculato culposo) e repara o dano antes da sentença irrecorrível:',['tem a pena reduzida de metade.','tem extinta a punibilidade.','tem a pena reduzida de um a dois terços.','responde por peculato doloso.','tem perdão judicial apenas se primário.'],1,'Art. 312, §3º, CP: reparação antes da sentença irrecorrível extingue a punibilidade; se posterior, reduz de metade a pena imposta. Só vale para o peculato culposo.'],
+['pen','Concussão','“Exigir, para si ou para outrem, direta ou indiretamente, ainda que fora da função ou antes de assumi-la, mas em razão dela, vantagem indevida.” Trata-se do crime de:',['corrupção passiva','prevaricação','concussão','excesso de exação','tráfico de influência'],2,'Art. 316, CP. O núcleo “exigir” caracteriza a concussão; pena de reclusão de 2 a 12 anos e multa (Lei 13.964/2019).'],
+['pen','Corrupção passiva','Os núcleos do tipo de corrupção passiva (art. 317 do CP) são:',['exigir e cobrar.','solicitar, receber ou aceitar promessa.','oferecer ou prometer.','patrocinar, direta ou indiretamente.','retardar ou deixar de praticar.'],1,'Art. 317: “Solicitar ou receber, para si ou para outrem... vantagem indevida, ou aceitar promessa de tal vantagem”. Oferecer/prometer é corrupção ativa (art. 333).'],
+['pen','Prevaricação','Escrevente que retarda, indevidamente, a expedição de um mandado para prejudicar um desafeto que é parte no processo comete:',['prevaricação','condescendência criminosa','corrupção passiva','advocacia administrativa','abandono de função'],0,'Art. 319, CP: retardar ou deixar de praticar ato de ofício para satisfazer interesse ou sentimento pessoal. Detenção de 3 meses a 1 ano, e multa.'],
+['pen','Condescendência criminosa','O chefe que, por indulgência, deixa de responsabilizar subordinado que cometeu infração no exercício do cargo comete:',['prevaricação','omissão de socorro','corrupção passiva privilegiada','favorecimento pessoal','condescendência criminosa'],4,'Art. 320, CP. A palavra-chave é “indulgência”. Detenção de 15 dias a 1 mês, ou multa.'],
+['pen','Funcionário público','A pena dos crimes praticados por funcionário público contra a Administração é aumentada ___ quando o autor ocupa cargo em comissão ou função de direção ou assessoramento.',['de metade','de um sexto','da terça parte','de dois terços','em dobro'],2,'Art. 327, §2º, CP: aumento da terça parte.'],
+['pen','Funcionário público','Nos termos do art. 327, §1º, do CP, equipara-se a funcionário público:',['apenas o servidor estatutário efetivo.','quem trabalha para empresa prestadora de serviço contratada ou conveniada para a execução de atividade típica da Administração Pública.','somente quem recebe remuneração dos cofres públicos.','apenas o ocupante de cargo em comissão.','o particular que contrata com a Administração, em qualquer hipótese.'],1,'O §1º equipara quem exerce cargo, emprego ou função em entidade paraestatal e quem trabalha para empresa contratada ou conveniada para atividade típica da Administração. O caput já alcança quem exerce função pública transitoriamente e sem remuneração.'],
+['pen','Corrupção ativa','Oferecer ou prometer vantagem indevida a funcionário público para determiná-lo a praticar, omitir ou retardar ato de ofício caracteriza:',['corrupção passiva','tráfico de influência','concussão','corrupção ativa','exploração de prestígio'],3,'Art. 333, CP. Reclusão de 2 a 12 anos e multa; pena aumentada de um terço se o funcionário efetivamente retarda ou omite o ato.'],
+['pen','Desacato','A pena para o crime de desacato (art. 331 do CP) é:',['detenção, de 15 dias a 6 meses, e multa.','detenção, de 6 meses a 2 anos, ou multa.','reclusão, de 1 a 4 anos.','reclusão, de 2 a 12 anos, e multa.','detenção, de 3 meses a 1 ano, e multa.'],1,'Desacato: detenção de 6 meses a 2 anos, ou multa. A alternativa A é a pena da desobediência (art. 330).'],
+['pen','Desobediência','Particular que, sem violência ou ameaça, deixa de cumprir ordem legal de funcionário público comete:',['resistência','desacato','desobediência','coação no curso do processo','exercício arbitrário das próprias razões'],2,'Art. 330, CP: desobedecer a ordem legal de funcionário público. Se houvesse violência ou ameaça para impedir o ato, seria resistência (art. 329).'],
+['pen','Resistência','“Opor-se à execução de ato legal, mediante violência ou ameaça a funcionário competente para executá-lo ou a quem lhe esteja prestando auxílio.” Trata-se de:',['resistência','desobediência','desacato','coação no curso do processo','motim'],0,'Art. 329, CP. Detenção de 2 meses a 2 anos; se o ato não se executa em razão da resistência, reclusão de 1 a 3 anos.'],
+['pen','Advocacia administrativa','O servidor que, valendo-se da qualidade de funcionário, patrocina perante a Administração interesse privado de um amigo comete:',['tráfico de influência','advocacia administrativa','corrupção passiva','prevaricação','patrocínio infiel'],1,'Art. 321, CP. Não precisa ser advogado; basta patrocinar interesse privado usando a condição de funcionário. Patrocínio infiel (art. 355) é do advogado que trai o dever profissional.'],
+['pen','Tráfico de influência','Obter, para si, vantagem a pretexto de influir em ato praticado por funcionário público no exercício da função configura:',['corrupção ativa','advocacia administrativa','exploração de prestígio','tráfico de influência','estelionato'],3,'Art. 332, CP. Se o pretexto for influir em juiz, jurado, órgão do MP, funcionário de justiça, perito, tradutor, intérprete ou testemunha, o crime é exploração de prestígio (art. 357).'],
+['pen','Peculato','O funcionário que se apropria de dinheiro que, no exercício do cargo, recebeu por erro de outrem comete:',['peculato-furto','peculato culposo','peculato mediante erro de outrem','apropriação indébita','estelionato'],2,'Art. 313, CP, também chamado de peculato-estelionato. Reclusão de 1 a 4 anos, e multa.'],
+['pen','Peculato','O funcionário que, embora não tendo a posse do bem, o subtrai valendo-se da facilidade que lhe proporciona a qualidade de funcionário comete:',['peculato-furto (art. 312, §1º)','furto qualificado','peculato-apropriação','peculato mediante erro de outrem','emprego irregular de verbas'],0,'Art. 312, §1º, CP: peculato impróprio ou peculato-furto. Mesma pena do caput: reclusão de 2 a 12 anos e multa.'],
+['pen','Emprego irregular de verbas','“Dar às verbas ou rendas públicas aplicação diversa da estabelecida em lei” é o crime de:',['peculato-desvio','emprego irregular de verbas ou rendas públicas','prevaricação','excesso de exação','concussão'],1,'Art. 315, CP. A verba continua sendo usada no interesse público, mas em finalidade diferente da prevista em lei. Detenção de 1 a 3 meses, ou multa.'],
+['pen','Excesso de exação','O funcionário que exige tributo ou contribuição social que sabe ou deveria saber indevido comete:',['concussão','corrupção passiva','extorsão','prevaricação','excesso de exação'],4,'Art. 316, §1º, CP. Também há excesso de exação quando, sendo devido o tributo, emprega na cobrança meio vexatório ou gravoso não autorizado em lei.'],
+['pen','Falso testemunho','No crime de falso testemunho, o fato deixa de ser punível se o agente se retrata ou declara a verdade:',['até o recebimento da denúncia.','antes da sentença no processo em que ocorreu o ilícito.','até o trânsito em julgado.','a qualquer tempo.','antes do oferecimento da denúncia contra ele.'],1,'Art. 342, §2º, CP.'],
+['pen','Corrupção passiva privilegiada','Se o funcionário pratica, deixa de praticar ou retarda ato de ofício, com infração de dever funcional, cedendo a pedido ou influência de outrem, a pena é de:',['reclusão, de 2 a 12 anos.','detenção, de 3 meses a 1 ano, ou multa.','reclusão, de 1 a 4 anos.','detenção, de 15 dias a 1 mês.','não há crime.'],1,'Art. 317, §2º, CP: corrupção passiva privilegiada. Não há vantagem indevida; o funcionário apenas cede ao pedido.'],
+['pen','Crimes funcionais','Inserir ou facilitar, o funcionário autorizado, a inserção de dados falsos nos sistemas informatizados da Administração, com o fim de obter vantagem indevida, é:',['falsidade ideológica','estelionato','peculato eletrônico','modificação ou alteração não autorizada de sistema','inserção de dados falsos em sistema de informações'],4,'Art. 313-A, CP (reclusão de 2 a 12 anos). O art. 313-B trata de modificar ou alterar sistema ou programa sem autorização.'],
+['pen','Abandono de função','Abandonar cargo público, fora dos casos permitidos em lei, configura:',['abandono de função','prevaricação','condescendência criminosa','desobediência','apenas infração administrativa, sem crime'],0,'Art. 323, CP: detenção de 15 dias a 1 mês, ou multa. Há forma qualificada se resulta prejuízo público ou se o fato ocorre em faixa de fronteira.'],
+
+['pp','Citação','Se o réu não for encontrado, será citado por edital, com o prazo de:',['10 dias','15 dias','20 dias','30 dias','60 dias'],1,'Art. 361, CPP. Atenção: no CPC o prazo do edital varia de 20 a 60 dias.'],
+['pp','Citação','Verificando o oficial de justiça que o réu se oculta para não ser citado, deverá:',['proceder à citação por edital.','expedir carta rogatória.','suspender o processo.','certificar a ocorrência e proceder à citação com hora certa.','requerer a condução coercitiva.'],3,'Art. 362, CPP: citação com hora certa, na forma dos arts. 252 a 254 do CPC.'],
+['pp','Revelia e suspensão','Se o acusado, citado por edital, não comparecer nem constituir advogado:',['o processo segue à revelia, com defensor dativo.','ficarão suspensos o processo e o curso do prazo prescricional.','o juiz decretará obrigatoriamente a prisão preventiva.','o processo será extinto sem julgamento do mérito.','será feita nova citação por hora certa.'],1,'Art. 366, CPP. O juiz pode determinar a produção antecipada de provas urgentes e, se for o caso, decretar a preventiva (não é obrigatória).'],
+['pp','Procedimento comum','Recebida a denúncia, o juiz ordenará a citação do acusado para responder à acusação, por escrito, no prazo de:',['5 dias','8 dias','10 dias','15 dias','20 dias'],2,'Art. 396, CPP. Na citação por edital, o prazo corre do comparecimento pessoal do acusado ou do defensor constituído.'],
+['pp','Procedimento comum','Não apresentada a resposta à acusação no prazo legal:',['decreta-se a revelia e o processo prossegue sem defesa.','o juiz absolverá sumariamente o réu.','o processo será suspenso.','presumem-se verdadeiros os fatos narrados.','o juiz nomeará defensor para oferecê-la, concedendo-lhe vista dos autos por 10 dias.'],4,'Art. 396-A, §2º, CPP. A defesa é obrigatória no processo penal.'],
+['pp','Absolvição sumária','NÃO é hipótese de absolvição sumária prevista no art. 397 do CPP:',['existência manifesta de causa excludente da ilicitude.','existência manifesta de causa excludente da culpabilidade, salvo inimputabilidade.','o fato narrado evidentemente não constitui crime.','extinção da punibilidade do agente.','inimputabilidade do agente por doença mental.'],4,'O art. 397, II, ressalva expressamente a inimputabilidade, porque o inimputável pode receber medida de segurança após a instrução.'],
+['pp','Procedimento ordinário','No procedimento ordinário, a audiência de instrução e julgamento deve ser realizada no prazo máximo de:',['30 dias','45 dias','60 dias','90 dias','120 dias'],2,'Art. 400, CPP: 60 dias. No sumário são 30 dias (art. 531).'],
+['pp','Procedimento sumário','No procedimento sumário, a audiência de instrução e julgamento será realizada no prazo máximo de:',['15 dias','30 dias','60 dias','90 dias','10 dias'],1,'Art. 531, CPP.'],
+['pp','Procedimentos','O procedimento comum ordinário é adotado quando o crime tiver sanção máxima cominada:',['igual ou superior a 4 anos de pena privativa de liberdade.','inferior a 4 anos.','superior a 2 anos e inferior a 8 anos.','superior a 2 anos.','de reclusão, qualquer que seja a quantidade.'],0,'Art. 394, §1º, CPP: ordinário, máxima igual ou superior a 4 anos; sumário, inferior a 4 anos; sumaríssimo, infrações de menor potencial ofensivo.'],
+['pp','Testemunhas','No procedimento ordinário podem ser inquiridas até ___ testemunhas arroladas pela acusação e ___ pela defesa; no sumário, até ___.',['5, 5 e 3','8, 8 e 5','8, 8 e 3','10, 10 e 5','3, 3 e 5'],1,'Arts. 401 e 532, CPP. Não se computam as que não prestem compromisso e as referidas.'],
+['pp','Alegações finais','Nas alegações finais orais do procedimento ordinário, cada parte terá:',['10 minutos, prorrogáveis por mais 5.','15 minutos, improrrogáveis.','20 minutos, prorrogáveis por mais 10.','30 minutos, prorrogáveis por mais 10.','1 hora.'],2,'Art. 403, CPP. Em caso complexo, o juiz pode conceder 5 dias sucessivos para memoriais e terá 10 dias para sentenciar.'],
+['pp','Defensor','Sobre o acusado e seu defensor, de acordo com o CPP:',['pode ser julgado sem defensor se estiver foragido.','se revel, dispensa-se o defensor.','o defensor só é obrigatório em crimes hediondos.','nenhum acusado, ainda que ausente ou foragido, será processado ou julgado sem defensor.','o defensor só é exigido na fase de recurso.'],3,'Art. 261, CPP. Se o acusado não tiver defensor, o juiz nomeará um, ressalvado o direito de nomear outro de sua confiança (art. 263).'],
+['pp','Impedimento','O juiz não poderá exercer jurisdição no processo em que tiver funcionado como advogado seu parente, consanguíneo ou afim, em linha colateral até o:',['segundo grau','quarto grau','terceiro grau, inclusive','quinto grau','primeiro grau apenas'],2,'Art. 252, I, CPP: cônjuge ou parente, em linha reta ou colateral, até o terceiro grau, inclusive.'],
+['pp','Suspeição','Ser o juiz amigo íntimo ou inimigo capital de qualquer das partes é causa de:',['impedimento','suspeição','incompatibilidade','nulidade absoluta automática','incompetência'],1,'Art. 254, I, CPP. Impedimento (art. 252) envolve fatos objetivos, como parentesco com quem atuou no processo.'],
+['pp','Citação do preso','O réu preso será citado:',['por edital.','por hora certa.','pessoalmente.','por carta precatória, obrigatoriamente.','apenas por intermédio do diretor do presídio.'],2,'Art. 360, CPP.'],
+['pp','Recursos','O prazo para interpor apelação no processo penal é de:',['15 dias','10 dias','8 dias','5 dias','2 dias'],3,'Art. 593, CPP. Depois, as razões são apresentadas em 8 dias (art. 600).'],
+['pp','Recursos','No CPP, os embargos de declaração devem ser opostos no prazo de:',['2 dias','5 dias','8 dias','10 dias','15 dias'],0,'Arts. 382 e 619, CPP. No CPC o prazo é de 5 dias.'],
+['pp','Recurso em sentido estrito','Cabe recurso em sentido estrito da decisão que:',['receber a denúncia.','não receber a denúncia ou a queixa.','condenar o réu.','absolver o réu após a instrução.','decretar a revelia.'],1,'Art. 581, I, CPP. Da condenação e da absolvição após instrução cabe apelação.'],
+['pp','Intimações','A intimação do Ministério Público e do defensor nomeado será:',['por publicação no órgão oficial.','por edital.','por telefone.','por carta com aviso de recebimento, apenas.','pessoal.'],4,'Art. 370, §4º, CPP. Já o defensor constituído, o advogado do querelante e o do assistente são intimados pela publicação oficial (§1º).'],
+['pp','Nulidades','Segundo o art. 563 do CPP, nenhum ato será declarado nulo se da nulidade não resultar:',['prejuízo para a acusação ou para a defesa.','demora no processo.','despesa às partes.','recurso.','nova citação.'],0,'Princípio “pas de nullité sans grief”.'],
+['pp','Citação','Estando o acusado no estrangeiro, em lugar sabido, ele será:',['citado por edital.','citado mediante carta rogatória, suspendendo-se o curso do prazo prescricional até o seu cumprimento.','citado por hora certa.','citado por correio eletrônico.','dispensado da citação.'],1,'Art. 368, CPP.'],
+
+['pc','Prazos','Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, computar-se-ão:',['os dias corridos.','somente os dias úteis.','os dias úteis, exceto em processos eletrônicos.','os dias corridos, excluídos os sábados.','as horas úteis.'],1,'Art. 219, CPC. A regra vale só para prazos processuais.'],
+['pc','Prazos','Excetuados os embargos de declaração, o prazo para interpor os recursos e para responder-lhes é de:',['5 dias','8 dias','10 dias','15 dias','30 dias'],3,'Art. 1.003, §5º, CPC.'],
+['pc','Embargos de declaração','No CPC, os embargos de declaração são opostos no prazo de:',['5 dias','2 dias','10 dias','15 dias','3 dias'],0,'Art. 1.023, CPC. Não estão sujeitos a preparo.'],
+['pc','Prazos','Suspende-se o curso do prazo processual nos dias compreendidos entre:',['1º e 31 de janeiro.','20 de dezembro e 20 de janeiro, inclusive.','20 de dezembro e 6 de janeiro.','15 de dezembro e 15 de janeiro.','não há suspensão de prazos no CPC.'],1,'Art. 220, CPC. Juízes, MP, Defensoria e auxiliares continuam trabalhando, salvo férias individuais e feriados.'],
+['pc','Prazos','Salvo disposição em contrário, os prazos serão contados:',['incluindo o dia do começo e excluindo o do vencimento.','incluindo ambos.','excluindo o dia do começo e incluindo o do vencimento.','excluindo ambos.','em horas.'],2,'Art. 224, CPC.'],
+['pc','Prazos','Litisconsortes com procuradores diferentes, de escritórios de advocacia distintos, em processo de autos eletrônicos:',['têm prazo em dobro sempre.','têm prazo em dobro apenas para recorrer.','não têm prazo em dobro.','têm prazo em triplo.','têm prazo em dobro apenas se pedirem.'],2,'Art. 229, §2º, CPC: o prazo em dobro não se aplica aos processos em autos eletrônicos.'],
+['pc','Prazos','A Fazenda Pública (União, Estados, DF, Municípios, autarquias e fundações de direito público):',['tem prazo simples, como o particular.','tem prazo em quádruplo para contestar.','tem prazo em dobro apenas para recorrer.','tem prazo em dobro para todas as suas manifestações processuais, contado da intimação pessoal.','tem prazo em triplo.'],3,'Art. 183, CPC. A mesma regra do prazo em dobro vale para o MP (art. 180) e a Defensoria (art. 186), salvo quando a lei fixar prazo próprio.'],
+['pc','Citação','Segundo a redação atual do CPC, a citação será feita:',['preferencialmente por meio eletrônico, em até 2 dias úteis da decisão que a determinar.','preferencialmente por oficial de justiça.','preferencialmente por edital.','obrigatoriamente pelo correio.','preferencialmente por hora certa.'],0,'Art. 246, CPC (Lei 14.195/2021), pelos endereços cadastrados no banco de dados do Poder Judiciário.'],
+['pc','Citação com hora certa','Cabe citação com hora certa quando o oficial de justiça houver procurado o citando em seu domicílio, sem o encontrar, por:',['1 vez','2 vezes','3 vezes','4 vezes','5 vezes'],1,'Art. 252, CPC, desde que haja suspeita de ocultação.'],
+['pc','Citação por edital','Na citação por edital, o juiz fixará prazo que variará entre:',['10 e 30 dias','15 e 45 dias','20 e 60 dias','30 e 90 dias','5 e 15 dias'],2,'Art. 257, III, CPC. Fluirá da data da publicação única ou, havendo mais de uma, da primeira.'],
+['pc','Atos processuais','Os atos processuais serão realizados em dias úteis, das:',['6 às 20 horas','8 às 18 horas','6 às 18 horas','9 às 19 horas','7 às 22 horas'],0,'Art. 212, CPC. Podem ser concluídos depois das 20 horas os atos iniciados antes, se o adiamento prejudicar a diligência.'],
+['pc','Atos eletrônicos','A prática eletrônica de ato processual pode ocorrer em qualquer horário até:',['as 18 horas do último dia do prazo.','as 20 horas do último dia do prazo.','as 24 horas do último dia do prazo.','o fim do expediente forense.','as 12 horas do dia seguinte.'],2,'Art. 213, CPC. Considera-se o horário vigente no juízo perante o qual o ato deve ser praticado.'],
+['pc','Prazos do juiz','O juiz proferirá:',['despachos em 2 dias, decisões em 5 dias e sentenças em 10 dias.','despachos em 10 dias, decisões em 15 dias e sentenças em 60 dias.','despachos em 1 dia, decisões em 5 dias e sentenças em 30 dias.','despachos em 5 dias, decisões interlocutórias em 10 dias e sentenças em 30 dias.','despachos em 5 dias, decisões em 15 dias e sentenças em 30 dias.'],3,'Art. 226, CPC.'],
+['pc','Prazos do serventuário','Incumbirá ao serventuário remeter os autos conclusos e executar os atos processuais, respectivamente, no prazo de:',['2 dias e 10 dias','1 dia e 5 dias','5 dias e 5 dias','1 dia e 10 dias','24 horas e 48 horas'],1,'Art. 228, CPC. Questão clássica para escrevente.'],
+['pc','Atos ordinatórios','Os atos meramente ordinatórios, como a juntada e a vista obrigatória:',['dependem sempre de despacho do juiz.','independem de despacho, devendo ser praticados de ofício pelo servidor e revistos pelo juiz quando necessário.','são nulos se praticados pelo servidor.','dependem de requerimento da parte.','só podem ser praticados pelo diretor do fórum.'],1,'Art. 203, §4º, CPC.'],
+['pc','Contestação','O prazo para contestação no procedimento comum é de:',['10 dias','20 dias','30 dias','15 dias','5 dias'],3,'Art. 335, CPC, contado em regra da audiência de conciliação ou mediação.'],
+['pc','Audiência de conciliação','A audiência de conciliação ou mediação será designada com antecedência mínima de ___, devendo o réu ser citado com pelo menos ___ de antecedência.',['30 dias; 20 dias','15 dias; 10 dias','60 dias; 30 dias','20 dias; 15 dias','10 dias; 5 dias'],0,'Art. 334, CPC.'],
+['pc','Embargos de declaração','NÃO é hipótese de cabimento de embargos de declaração (art. 1.022 do CPC):',['obscuridade','contradição','omissão','erro material','injustiça da decisão'],4,'Embargos de declaração servem para esclarecer obscuridade, eliminar contradição, suprir omissão ou corrigir erro material; não para reformar decisão considerada injusta.'],
+['pc','Recursos','NÃO consta no rol de recursos do art. 994 do CPC:',['apelação','agravo de instrumento','agravo interno','agravo retido','embargos de divergência'],3,'O agravo retido foi extinto pelo CPC/2015.'],
+['pc','Segredo de justiça','NÃO é hipótese de tramitação em segredo de justiça prevista no art. 189 do CPC:',['casamento, divórcio e união estável.','alimentos e guarda de crianças e adolescentes.','dados protegidos pelo direito constitucional à intimidade.','arbitragem, com confidencialidade comprovada.','cobrança de dívida entre empresas.'],4,'Art. 189, CPC. A regra é a publicidade dos atos.'],
+['pc','Prazos','Inexistindo preceito legal ou prazo determinado pelo juiz, o prazo para a prática de ato processual a cargo da parte será de:',['2 dias','5 dias','10 dias','15 dias','48 horas'],1,'Art. 218, §3º, CPC.'],
+['pc','Agravo de instrumento','Cabe agravo de instrumento contra decisão interlocutória que versar sobre:',['tutelas provisórias.','sentença de mérito.','despacho de mero expediente.','acórdão de tribunal.','qualquer matéria, sem exceção.'],0,'Art. 1.015, I, CPC. Despachos são irrecorríveis (art. 1.001); de sentença cabe apelação.'],
+
+['con','Administração Pública','O prazo de validade do concurso público será de:',['até 1 ano, prorrogável uma vez.','até 2 anos, prorrogável uma vez, por igual período.','2 anos, improrrogável.','até 4 anos, prorrogável uma vez.','5 anos.'],1,'Art. 37, III, CF.'],
+['con','Servidores','São estáveis os servidores nomeados para cargo de provimento efetivo em virtude de concurso público após:',['2 anos de efetivo exercício','5 anos de efetivo exercício','3 anos de efetivo exercício','4 anos de efetivo exercício','1 ano de efetivo exercício'],2,'Art. 41, CF. É condição também a avaliação especial de desempenho por comissão (§4º).'],
+['con','Servidores','O servidor estável pode perder o cargo nas hipóteses abaixo, EXCETO:',['sentença judicial transitada em julgado.','processo administrativo com ampla defesa.','procedimento de avaliação periódica de desempenho, na forma de lei complementar.','excesso de despesa com pessoal, observados os requisitos do art. 169.','ato discricionário da autoridade, por conveniência administrativa.'],4,'Art. 41, §1º, e art. 169, §4º, CF.'],
+['con','Poder Judiciário','A vitaliciedade dos juízes, no primeiro grau, é adquirida:',['após 2 anos de exercício.','após 3 anos de estágio probatório.','imediatamente com a posse.','após 5 anos.','após aprovação do CNJ.'],0,'Art. 95, I, CF. Antes disso, a perda do cargo depende de deliberação do tribunal.'],
+['con','Poder Judiciário','NÃO é órgão do Poder Judiciário, nos termos do art. 92 da CF:',['Conselho Nacional de Justiça','Tribunal Superior do Trabalho','Tribunais de Contas','Tribunais Militares','Tribunais Regionais Eleitorais'],2,'Tribunais de Contas auxiliam o Poder Legislativo no controle externo (art. 71).'],
+['con','CNJ','O Conselho Nacional de Justiça compõe-se de:',['11 membros','13 membros','17 membros','15 membros','9 membros'],3,'Art. 103-B, CF, com mandato de 2 anos, admitida 1 recondução. É presidido pelo Presidente do STF.'],
+['con','Poder Judiciário','Ao Poder Judiciário é assegurada:',['autonomia administrativa e financeira.','autonomia apenas administrativa.','subordinação orçamentária ao Executivo.','autonomia legislativa.','independência tributária.'],0,'Art. 99, CF.'],
+['con','Justiça estadual','A lei estadual pode criar Tribunal de Justiça Militar nos Estados em que o efetivo militar seja superior a:',['10 mil integrantes','15 mil integrantes','20 mil integrantes','25 mil integrantes','50 mil integrantes'],2,'Art. 125, §3º, CF. São Paulo tem TJM.'],
+['con','Nacionalidade','NÃO é cargo privativo de brasileiro nato:',['Presidente da Câmara dos Deputados','Ministro do STF','Oficial das Forças Armadas','Ministro de Estado da Defesa','Senador da República'],4,'Art. 12, §3º, CF. É privativo o cargo de Presidente do Senado, não o de senador.'],
+['con','Direitos políticos','O voto é facultativo para:',['maiores de 65 anos.','analfabetos, maiores de 70 anos e maiores de 16 e menores de 18 anos.','servidores públicos.','militares conscritos.','estrangeiros residentes.'],1,'Art. 14, §1º, II, CF. Conscritos, durante o serviço militar obrigatório, e estrangeiros não podem se alistar (§2º).'],
+['con','Direitos fundamentais','A casa é asilo inviolável do indivíduo; nela se pode penetrar, sem consentimento do morador:',['a qualquer hora, por determinação judicial.','durante o dia, por determinação judicial, além dos casos de flagrante, desastre ou para prestar socorro.','durante a noite, por determinação policial.','em nenhuma hipótese.','a qualquer hora, por ordem do Ministério Público.'],1,'Art. 5º, XI, CF.'],
+['con','Remédios constitucionais','Para assegurar o conhecimento de informações relativas à pessoa do impetrante, constantes de registros de entidades governamentais, cabe:',['habeas corpus','mandado de segurança','habeas data','mandado de injunção','ação popular'],2,'Art. 5º, LXXII, CF. Também serve para retificar dados.'],
+['con','Remédios constitucionais','Sempre que a falta de norma regulamentadora tornar inviável o exercício dos direitos e liberdades constitucionais, cabe:',['habeas data','ação popular','mandado de segurança','mandado de injunção','ação civil pública'],3,'Art. 5º, LXXI, CF.'],
+['con','Remédios constitucionais','São gratuitas, nos termos da CF, as ações de:',['ação popular e ação civil pública.','habeas corpus e habeas data.','mandado de segurança e mandado de injunção.','todas as ações constitucionais.','apenas o habeas corpus.'],1,'Art. 5º, LXXVII, CF. A ação popular é isenta de custas salvo comprovada má-fé (LXXIII), mas não está nesse inciso.'],
+['con','Princípios fundamentais','NÃO é fundamento da República Federativa do Brasil (art. 1º da CF):',['soberania','cidadania','dignidade da pessoa humana','pluralismo político','erradicar a pobreza e a marginalização'],4,'Erradicar a pobreza é objetivo fundamental (art. 3º, III). Fundamentos: soberania, cidadania, dignidade, valores sociais do trabalho e da livre iniciativa, pluralismo político.'],
+['con','Administração Pública','Os princípios expressos no caput do art. 37 da CF são:',['legalidade, isonomia, moralidade, probidade e eficiência.','legalidade, impessoalidade, motivação, publicidade e economicidade.','legalidade, impessoalidade, moralidade, publicidade e eficiência.','razoabilidade, proporcionalidade, moralidade, publicidade e eficiência.','legalidade, impessoalidade, moralidade, publicidade e economicidade.'],2,'LIMPE. A eficiência foi incluída pela EC 19/1998.'],
+['con','Acumulação de cargos','Havendo compatibilidade de horários, é permitida a acumulação remunerada de:',['dois cargos técnicos.','um cargo de professor com outro técnico ou científico.','dois cargos de escrevente.','um cargo em comissão com qualquer emprego público.','três cargos de professor.'],1,'Art. 37, XVI, CF: dois de professor; um de professor com outro técnico ou científico; dois de profissionais de saúde com profissões regulamentadas.'],
+['con','Poder Judiciário','Segundo o art. 93, IX, da CF:',['todos os julgamentos dos órgãos do Judiciário serão públicos, e fundamentadas todas as decisões, sob pena de nulidade.','os julgamentos são sigilosos como regra.','apenas as sentenças precisam ser fundamentadas.','decisões administrativas dos tribunais dispensam motivação.','a publicidade depende de autorização das partes.'],0,'A lei pode limitar a presença às partes e advogados em casos de preservação da intimidade, sem prejuízo do interesse público à informação.'],
+
+['adm','Improbidade (Lei 8.429/92)','Após a Lei 14.230/2021, os atos de improbidade administrativa exigem:',['culpa ou dolo, indistintamente.','somente dolo.','responsabilidade objetiva.','culpa grave.','dolo ou culpa, apenas no dano ao erário.'],1,'Art. 1º, §§1º e 2º: consideram-se atos de improbidade as condutas dolosas. A modalidade culposa foi extinta.'],
+['adm','Improbidade (Lei 8.429/92)','No ato de improbidade que importa enriquecimento ilícito, a suspensão dos direitos políticos pode chegar a:',['8 anos','10 anos','12 anos','14 anos','5 anos'],3,'Art. 12, I. No dano ao erário, até 12 anos (II). Na violação de princípios (III) não há suspensão de direitos políticos.'],
+['adm','Improbidade (Lei 8.429/92)','Para o ato de improbidade que atenta contra os princípios da Administração (art. 11), a lei prevê:',['suspensão dos direitos políticos de até 4 anos.','multa civil de até 24 vezes a remuneração do agente e proibição de contratar com o poder público por até 4 anos.','perda dos bens acrescidos ilicitamente.','perda da função e suspensão dos direitos políticos por até 14 anos.','apenas advertência.'],1,'Art. 12, III, da Lei 8.429/92, com redação da Lei 14.230/2021.'],
+['adm','Improbidade (Lei 8.429/92)','A ação para aplicação das sanções por improbidade prescreve em:',['5 anos','10 anos','8 anos, contados da ocorrência do fato ou, nas infrações permanentes, do dia em que cessou a permanência','é imprescritível','3 anos'],2,'Art. 23 da Lei 8.429/92 (redação da Lei 14.230/2021). A ação de ressarcimento por ato doloso é imprescritível conforme o STF, mas não as sanções.'],
+['adm','Improbidade (Lei 8.429/92)','A ação ou omissão decorrente de divergência interpretativa da lei, baseada em jurisprudência, ainda que não pacificada:',['configura improbidade culposa.','não configura improbidade.','configura improbidade se causar dano.','configura improbidade por violação a princípios.','gera apenas multa.'],1,'Art. 1º, §8º, da Lei 8.429/92.'],
+['adm','Estatuto SP (Lei 10.261/68)','NÃO é pena disciplinar prevista no art. 251 do Estatuto dos Servidores Públicos Civis do Estado de São Paulo:',['repreensão','suspensão','multa','advertência verbal','cassação de aposentadoria ou disponibilidade'],3,'São penas: repreensão, suspensão, multa, demissão, demissão a bem do serviço público e cassação de aposentadoria ou disponibilidade.'],
+['adm','Estatuto SP (Lei 10.261/68)','No Estatuto paulista, a pena de suspensão não excederá:',['30 dias','60 dias','90 dias','120 dias','180 dias'],2,'Art. 254 da Lei 10.261/68. Pode ser convertida em multa de 50% por dia de vencimento, permanecendo o servidor em serviço.'],
+['adm','Estatuto SP (Lei 10.261/68)','No Estatuto paulista, a pena de repreensão será aplicada:',['verbalmente, em caso de reincidência.','por escrito, nos casos de indisciplina ou falta de cumprimento dos deveres.','somente após processo judicial.','por escrito, apenas para faltas graves com dano ao erário.','oralmente, perante os colegas.'],1,'Art. 253 da Lei 10.261/68.'],
+['adm','Juizados (Lei 9.099/95)','O Juizado Especial Cível tem competência para causas cujo valor não exceda:',['20 salários mínimos','40 salários mínimos','60 salários mínimos','30 salários mínimos','10 salários mínimos'],1,'Art. 3º, I, Lei 9.099/95. O Juizado Especial Federal vai até 60 salários mínimos (Lei 10.259/01).'],
+['adm','Juizados (Lei 9.099/95)','Consideram-se infrações penais de menor potencial ofensivo:',['as contravenções penais e os crimes com pena máxima não superior a 2 anos, cumulada ou não com multa.','os crimes com pena máxima não superior a 4 anos.','os crimes com pena mínima de até 1 ano.','apenas as contravenções penais.','todos os crimes culposos.'],0,'Art. 61, Lei 9.099/95. Pena mínima de até 1 ano é critério da suspensão condicional do processo (art. 89).'],
+['adm','Juizados (Lei 9.099/95)','No Juizado Especial Cível, as partes podem comparecer sem advogado nas causas de valor até:',['10 salários mínimos','20 salários mínimos','30 salários mínimos','40 salários mínimos','60 salários mínimos'],1,'Art. 9º, Lei 9.099/95. Acima disso, a assistência é obrigatória.'],
+['adm','Juizados (Lei 9.099/95)','O recurso contra a sentença no Juizado Especial Cível deve ser interposto no prazo de:',['5 dias','8 dias','10 dias','15 dias','30 dias'],2,'Art. 42, Lei 9.099/95, por petição escrita com razões e pedido.'],
+
+['mat','Porcentagem','Um produto teve aumento de 20% e, em seguida, desconto de 20% sobre o novo preço. Em relação ao preço inicial, o preço final:',['permaneceu igual.','diminuiu 4%.','aumentou 4%.','diminuiu 2%.','aumentou 2%.'],1,'1,20 × 0,80 = 0,96, ou seja, 96% do preço inicial: queda de 4%.'],
+['mat','Regra de três composta','6 escreventes analisam 240 processos em 8 dias. Mantido o ritmo, 4 escreventes, em 12 dias, analisarão:',['160 processos','200 processos','240 processos','300 processos','360 processos'],2,'Processos são proporcionais a escreventes × dias: 240 × (4 × 12)/(6 × 8) = 240 × 48/48 = 240.'],
+['mat','Razão e proporção','Num cartório, a razão entre processos cíveis e criminais é de 5 para 3. Se há 640 processos no total, os cíveis são:',['240','320','360','400','420'],3,'5 + 3 = 8 partes; 640/8 = 80; cíveis = 5 × 80 = 400.'],
+['mat','Média','A média de 5 números é 18. Retirando-se um deles, a média dos 4 restantes passa a ser 16. O número retirado é:',['18','20','22','24','26'],4,'Soma inicial 5 × 18 = 90; soma final 4 × 16 = 64; retirado = 90 − 64 = 26.'],
+['mat','Juros simples','Um capital de R$ 2.000,00 aplicado a juros simples de 1,5% ao mês, durante 8 meses, rende juros de:',['R$ 120,00','R$ 160,00','R$ 200,00','R$ 240,00','R$ 300,00'],3,'J = C × i × t = 2.000 × 0,015 × 8 = 240.'],
+['mat','MMC','Dois alarmes tocam, um a cada 12 minutos e outro a cada 18 minutos. Se tocaram juntos às 8h, voltarão a tocar juntos às:',['8h24','8h30','8h36','8h48','9h12'],2,'MMC(12, 18) = 36 minutos.'],
+['mat','Lógica: negação','A negação de “Todo escrevente é organizado” é:',['Nenhum escrevente é organizado.','Algum escrevente não é organizado.','Todo escrevente é desorganizado.','Algum escrevente é organizado.','Nenhum organizado é escrevente.'],1,'A negação de “todo A é B” é “algum A não é B”.'],
+['mat','Lógica: negação','A negação de “Se chove, então levo guarda-chuva” é:',['Se não chove, não levo guarda-chuva.','Não chove e levo guarda-chuva.','Chove e não levo guarda-chuva.','Se não levo guarda-chuva, não chove.','Não chove ou levo guarda-chuva.'],2,'¬(p → q) ≡ p ∧ ¬q: mantém a primeira e nega a segunda, com “e”.'],
+['mat','Lógica: equivalência','É equivalente a “Se estudo, então passo”:',['Se passo, então estudo.','Se não estudo, então não passo.','Estudo e passo.','Estudo ou não passo.','Se não passo, então não estudo.'],4,'Contrapositiva: p → q ≡ ¬q → ¬p. Também equivale a “Não estudo ou passo”.'],
+['mat','Sequências','O próximo termo da sequência 2, 5, 11, 23, 47, ... é:',['93','94','95','96','99'],2,'Cada termo é o anterior × 2 + 1: 47 × 2 + 1 = 95.'],
+['mat','Frações','Um escrevente analisou 1/3 dos processos de manhã e 2/5 do restante à tarde. Sobraram 36 processos. O total era:',['75','90','105','60','120'],1,'Depois da manhã sobram 2/3; à tarde analisa 2/5 disso, sobrando 3/5 × 2/3 = 2/5 do total. 2/5 de x = 36, logo x = 90.'],
+['mat','Geometria','Um terreno retangular tem perímetro de 60 m e comprimento igual ao dobro da largura. Sua área é:',['200 m²','150 m²','180 m²','225 m²','250 m²'],0,'2(2L + L) = 60, então L = 10 e C = 20. Área = 200 m².'],
+['mat','Probabilidade','Uma urna tem 4 bolas brancas e 6 pretas. Retiram-se 2 bolas, sem reposição. A probabilidade de ambas serem brancas é:',['2/5','4/25','2/15','1/5','3/10'],2,'4/10 × 3/9 = 12/90 = 2/15.'],
+['mat','Porcentagem','Dos 80 servidores de uma vara, 35% são homens. O número de mulheres é:',['28','45','48','52','56'],3,'Mulheres = 65% de 80 = 52.'],
+
+['inf','Excel','A célula C1 contém =A1+$B$1. Copiando-a para C2, a fórmula em C2 será:',['=A2+$B$2','=A2+$B$1','=A1+$B$2','=B2+$B$1','=A1+$B$1'],1,'A referência relativa (A1) se ajusta para A2; a absoluta ($B$1) não muda.'],
+['inf','Excel','Se A1 contém 7, a fórmula =SE(A1>=7;"Aprovado";"Reprovado") retorna:',['Reprovado','#VALOR!','VERDADEIRO','Aprovado','7'],3,'7 >= 7 é verdadeiro, então retorna o segundo argumento.'],
+['inf','Excel','A fórmula =CONT.SE(A1:A10;">5"):',['soma os valores maiores que 5.','conta quantas células do intervalo têm valor maior que 5.','retorna a média dos valores maiores que 5.','conta as células vazias.','retorna o maior valor.'],1,'CONT.SE conta células que atendem ao critério. Para somar: SOMASE.'],
+['inf','Word','No Microsoft Word em português, o atalho para aplicar negrito é:',['Ctrl+B','Ctrl+G','Ctrl+N','Ctrl+S','Ctrl+I'],2,'Word em português: Ctrl+N negrito, Ctrl+I itálico, Ctrl+S sublinhado, Ctrl+B salvar.'],
+['inf','Word','No Microsoft Word em português, o atalho Ctrl+S:',['salva o documento.','aplica sublinhado.','abre a caixa Localizar.','seleciona tudo.','abre um novo documento.'],1,'No Word em português, Ctrl+S sublinha; salvar é Ctrl+B; selecionar tudo é Ctrl+T.'],
+['inf','Windows','No Windows, o atalho tecla do Windows + L:',['bloqueia o computador.','abre o Explorador de Arquivos.','minimiza todas as janelas.','abre as Configurações.','abre a pesquisa.'],0,'Win+E abre o Explorador; Win+D mostra a área de trabalho; Win+I abre as Configurações.'],
+['inf','Correio eletrônico','Ao enviar um e-mail com destinatários no campo Cco (cópia oculta):',['todos os destinatários veem quem está em Cco.','os destinatários em Cco não são vistos pelos demais destinatários.','a mensagem é criptografada.','há confirmação de leitura obrigatória.','apenas o primeiro destinatário recebe.'],1,'Cco (Bcc) esconde esses endereços dos demais destinatários.'],
+['inf','Segurança','Phishing é:',['vírus que se espalha por pen drive.','programa que exibe propaganda.','ataque que sobrecarrega servidores.','fraude que tenta obter dados pessoais por mensagens que imitam instituições confiáveis.','cópia de segurança automática.'],3,'Adware exibe propaganda; negação de serviço (DoS) sobrecarrega servidores.'],
+['inf','Excel','A fórmula =ARRED(2,567;2) retorna:',['2,56','2,57','2,6','3','2,567'],1,'ARRED arredonda para o número de casas decimais indicado.'],
+['inf','Excel','Na função PROCV, informar FALSO no último argumento indica:',['correspondência exata.','correspondência aproximada.','pesquisa na horizontal.','retorno da coluna inteira.','diferenciação de maiúsculas.'],0,'PROCV(valor; matriz; nº da coluna; [procurar_intervalo]). FALSO = exata; VERDADEIRO ou omitido = aproximada.'],
+['inf','Navegadores','A navegação anônima (privativa) de um navegador:',['impede que o provedor de internet veja os sites acessados.','não salva localmente histórico, cookies e dados de formulários após fechar a janela.','torna o computador imune a vírus.','oculta o endereço IP de todos os sites.','impede downloads.'],1,'Ela só evita registros no próprio computador; provedor, empregador e sites continuam vendo o acesso.'],
+['inf','Word','No Word, o atalho Ctrl+Enter insere:',['uma nova página em branco no fim do documento.','uma quebra de linha sem novo parágrafo.','centralização do texto.','salvamento do documento.','uma quebra de página.'],4,'Shift+Enter insere quebra de linha manual.'],
+['inf','Excel','A1 = 4, A2 = 6, A3 = 8 e A4 está vazia. A fórmula =MÉDIA(A1:A4) retorna:',['4,5','#DIV/0!','6','18','4'],2,'MÉDIA ignora células vazias: (4 + 6 + 8)/3 = 6.']
+];
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+Q.forEach(q=>q.id=q[0]+'-'+hash(q[2]+q[3][0]));
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+let YEARS=[];const TXT={};
+const L='ABCDE';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let st=ld('tjsp-stats-v1',{});
+let sel=ld('tjsp-subj-v1',Object.keys(S));
+for(const k of ['nsc','atu'])if(!ld('tjsp-subj-seen-'+k,false)){if(!sel.includes(k))sel.push(k);sv('tjsp-subj-seen-'+k,true)}
+let src=Object.assign({of:true,app:true,ed:true,years:null},ld('tjsp-src-v1',{}));
+const inSrc=q=>q.m?(src.of&&(!src.years||src.years.includes(q.m.y))):q.e?src.ed:src.app;
+const mk=(ids)=>({ids,pos:0,ans:{},t0:Date.now(),done:false});
+let ses={treino:ld('tjsp-s-treino',null),sim:ld('tjsp-s-sim',null),erros:null};
+const hot=window.claude?.hot;
+const save=()=>{sv('tjsp-stats-v1',st);sv('tjsp-subj-v1',sel);sv('tjsp-src-v1',src);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim)};
+const rec=(id,ok)=>{const r=st[id]||{n:0,c:0,last:0};r.n++;if(ok)r.c++;r.last=ok?1:0;st[id]=r};
+const valid=s=>s&&Array.isArray(s.ids)&&s.ids.every(i=>byId[i]);
+let view='treino';
+const $=id=>document.getElementById(id);
+
+function newTreino(){const ids=Q.filter(q=>sel.includes(q[0])&&inSrc(q)).map(q=>q.id);ses.treino=mk(shuf(ids));save()}
+const pad=n=>String(n).padStart(2,'0');
+function crops(c){return c.map(f=>`<img loading="lazy" src="c/${f}" alt="Trecho da prova">`).join('')}
+function imgs(q){return q.m.pg.map(p=>`<img loading="lazy" src="pg/${q.m.y}-${pad(p)}.webp" alt="Página ${p} do caderno de ${q.m.y}">`).join('')}
+function newErros(){const ids=Q.filter(q=>st[q.id]&&st[q.id].last===0).map(q=>q.id);ses.erros=mk(shuf(ids))}
+
+function cardHTML(s,kind){
+  if(!s.ids.length)return `<div class="empty">${kind==='erros'?'Nenhum erro pendente. As questões que você errar aparecem aqui até você acertá-las.':'Selecione ao menos uma matéria.'}</div>`;
+  const id=s.ids[s.pos],q=byId[id],a=s.ans[id],rev=kind!=='sim'?a!==undefined:s.done;
+  const alts=q[3].map((t,i)=>{let c='';if(rev){if(i===q[4])c='ok';else if(i===a)c='bad'}else if(i===a)c='sel';
+    return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${esc(t)}</span>`}</button></li>`}).join('');
+  let fb='',pre='',post='';
+  const m=q.m;
+  if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.</b> ${esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
+  if(m){
+    if(m.tx!=null&&TXT[m.y]&&TXT[m.y][m.tx]){const t=TXT[m.y][m.tx];pre+=`<details class="tx" ${q[0]==='por'||t.c?'open':''}><summary>Texto-base: ${esc(t.h)}</summary>${t.c?`<div class="crop">${crops(t.c)}</div>`:`<div class="txt">${esc(t.t)}</div>`}</details>`}
+    if(m.c)pre+=`<div class="crop">${crops(m.c)}</div>`;
+    else if(m.fig)pre+=`<div class="figbox"><p>Esta questão tem figura, tabela, tirinha ou fórmula. Leia na página original:</p><div class="pgs">${imgs(q)}</div></div>`;
+    else post=`<details class="orig"><summary>Ver página original da prova</summary><div class="pgs">${imgs(q)}</div></details>`;
+  }
+  const last=s.pos===s.ids.length-1;
+  let btns=`<button class="btn" data-act="prev" ${s.pos?'':'disabled'}>Anterior</button><button class="btn pri" data-act="next" ${last?'disabled':''}>Próxima</button>`;
+  if(kind==='sim'&&!s.done)btns+=`<button class="btn pen" data-act="finish">Entregar prova</button>`;
+  return `<article class="card"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span>${esc(S[q[0]])}</span>${m?'':`<span>· ${esc(q[1])}</span>`}</div>
+  ${pre}${m&&m.c?'':`<p class="enun">${esc(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${fb}<div class="nav2">${btns}</div>${post}
+  </article>`;
+}
+function sheetHTML(s,kind){
+  const cells=s.ids.map((id,i)=>{const a=s.ans[id],q=byId[id];let c=i===s.pos?' on':'';
+    const rev=kind!=='sim'?a!==undefined:s.done;
+    if(rev&&a!==undefined)c+=a===q[4]?' r':' w';else if(a!==undefined)c+=' m';
+    return `<button class="cell${c}" data-go="${i}" aria-label="Questão ${i+1}">${i+1}<i>${a!==undefined?L[a]:''}</i></button>`}).join('');
+  return `<div class="sheet"><h2>Folha de respostas</h2><div class="cells">${cells}</div></div>`;
+}
+function scoreOf(s){let c=0,n=0;const per={};for(const id of s.ids){const q=byId[id],a=s.ans[id];const p=per[q[0]]||(per[q[0]]={c:0,n:0});p.n++;n++;if(a===q[4]){c++;p.c++}}return{c,n,per}}
+const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+
+function rTreino(){
+  $('src').innerHTML=`<span class="lbl">Fonte</span><button class="chip" data-src="of" aria-pressed="${src.of}">Provas anteriores</button><button class="chip" data-src="ed" aria-pressed="${src.ed}">Novas do edital 2026</button><button class="chip" data-src="app" aria-pressed="${src.app}">Outras inéditas</button>`+
+    (YEARS.length?`<details class="yrs"${src.years?' open':''}><summary>Escolher anos</summary>`+YEARS.map(y=>`<button class="chip" data-yr="${y}" aria-pressed="${!src.years||src.years.includes(y)}">${y}</button>`).join('')+`</details>`:'');
+  $('chips').innerHTML=`<span class="lbl">Matéria</span>`+Object.entries(S).map(([k,v])=>Q.some(q=>q[0]===k&&inSrc(q))?`<button class="chip" data-sub="${k}" aria-pressed="${sel.includes(k)}">${esc(v)}</button>`:'').join('')+`<button class="chip" data-act="allsub">Todas</button>`;
+  if(!ses.treino)newTreino();
+  const s=ses.treino;$('t-card').innerHTML=cardHTML(s,'treino');
+  const done=s.ids.filter(i=>s.ans[i]!==undefined),ok=done.filter(i=>s.ans[i]===byId[i][4]).length;
+  $('t-side').innerHTML=`${done.length?`<span>${ok}/${done.length} · <b>${Math.round(ok/done.length*100)}%</b></span>`:''}<button class="lnk" data-act="restart">Embaralhar</button>`;
+}
+let tick=null;
+function rSim(){
+  const s=ses.sim;clearInterval(tick);
+  if(!s){
+    $('s-card').innerHTML=`<div class="hero"><h2>Simulado</h2><p>70 questões, na proporção da prova. Gabarito só ao entregar. Meta: 3h30.</p>
+    <div class="nav2"><button class="btn pri" data-sim="m70">Começar</button><button class="btn" data-sim="e70">Só questões novas</button></div></div>
+    <div class="hist"><h3>Anteriores</h3>${histHTML()}</div>`;
+    $('s-side').innerHTML='';return;
+  }
+  $('s-card').innerHTML=(s.done?resHTML(s):'')+cardHTML(s,'sim');
+  const n=Object.keys(s.ans).length;
+  $('s-side').innerHTML=`<div class="sheet" style="margin-bottom:12px"><h2>${s.done?'Entregue':'Tempo'}</h2><div class="timer" id="tm">${fmt((s.end||Date.now())-s.t0)}</div><p class="hint">${n} de ${s.ids.length} marcadas · meta 3:30:00</p>${s.done?'<button class="btn pri" data-act="newsim">Novo simulado</button>':'<button class="btn" data-act="quitsim">Abandonar</button>'}</div>${sheetHTML(s,'sim')}`;
+  if(!s.done)tick=setInterval(()=>{const t=$('tm');if(t)t.textContent=fmt(Date.now()-s.t0)},1000);
+}
+function resHTML(s){const r=scoreOf(s);
+  return `<div class="card" style="margin-bottom:20px"><div class="stats" style="margin:0 0 16px"><div class="stat"><div class="big">${Math.round(r.c/r.n*100)}%</div><span>${r.c} acertos em ${r.n}</span></div><div class="stat"><div class="big">${fmt(s.end-s.t0)}</div><span>tempo total</span></div></div>
+  ${(()=>{const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);const ok=po>=8&&di>=15&&r.c>=35;return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n)).join('')}</div></div>`}
+function rowHTML(name,c,n){const p=n?Math.round(c/n*100):0;return `<div class="row"><span>${esc(name)}</span><span class="tr"><span class="${p<60?'lo':''}" style="width:${p}%"></span></span><b>${c}/${n} · ${p}%</b></div>`}
+function histHTML(){const h=ld('tjsp-hist-v1',[]);if(!h.length)return '<p class="hint">Nenhum ainda.</p>';
+  return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%</b></div>`).join('')+'</div>'}
+function rErros(){
+  if(!ses.erros)newErros();const s=ses.erros;
+  $('e-card').innerHTML=cardHTML(s,'erros');
+  const pend=Q.filter(q=>st[q.id]&&st[q.id].last===0).length;
+  $('e-side').innerHTML=`<span><b>${pend}</b> ${pend===1?'pendente':'pendentes'}</span><button class="lnk" data-act="reerr">Recarregar</button>`;
+}
+function rPainel(){
+  const ids=Object.keys(st).filter(i=>byId[i]);const n=ids.reduce((a,i)=>a+st[i].n,0),c=ids.reduce((a,i)=>a+st[i].c,0);
+  const rows=Object.entries(S).map(([k,v])=>{const qs=Q.filter(q=>q[0]===k);const seen=qs.filter(q=>st[q.id]);const nn=seen.reduce((a,q)=>a+st[q.id].n,0),cc=seen.reduce((a,q)=>a+st[q.id].c,0);return{v,seen:seen.length,tot:qs.length,nn,cc,p:nn?cc/nn:0}});
+  const weak=rows.filter(r=>r.nn>=3).sort((a,b)=>a.p-b.p)[0];
+  $('v-painel').innerHTML=`<div class="sec">
+  <div class="stats"><div class="stat"><div class="big">${n?Math.round(c/n*100):0}%</div><span>acerto geral</span></div><div class="stat"><div class="big">${ids.length}/${Q.length}</div><span>questões já vistas</span></div><div class="stat"><div class="big">${n}</div><span>respostas dadas</span></div><div class="stat"><div class="big">${Q.filter(q=>st[q.id]&&st[q.id].last===0).length}</div><span>erros pendentes</span></div></div>
+  ${weak?`<p class="weak">Ponto fraco: <b>${esc(weak.v)}</b> · ${Math.round(weak.p*100)}%</p>`:''}
+  <div class="rows">${rows.map(r=>`<div class="row"><span>${esc(r.v)}</span><span class="tr"><span class="${r.p<.6?'lo':''}" style="width:${Math.round(r.p*100)}%"></span></span><b>${r.cc}/${r.nn}</b></div>`).join('')}</div>
+  <div class="nav2"><button class="lnk" data-act="reset">Zerar histórico</button></div></div>`;
+}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
+  if(view!=='sim')clearInterval(tick);
+  ({treino:rTreino,sim:rSim,erros:rErros,painel:rPainel,plano:()=>{}})[view]();
+}
+const cur=()=>view==='treino'?ses.treino:view==='sim'?ses.sim:view==='erros'?ses.erros:null;
+function pick(i){const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos],q=byId[id];
+  if(view==='sim'){if(s.done)return;s.ans[id]=i}
+  else{if(s.ans[id]!==undefined)return;s.ans[id]=i;rec(id,i===q[4])}
+  save();render()}
+function go(d){const s=cur();if(!s)return;const p=s.pos+d;if(p<0||p>=s.ids.length)return;s.pos=p;save();render();window.scrollTo({top:0})}
+function ask(t,fn){$('dlg-t').textContent=t;$('dlg').hidden=false;$('dlg-y').onclick=()=>{$('dlg').hidden=true;fn()};$('dlg-n').onclick=()=>{$('dlg').hidden=true}}
+const ED={por:16,pen:5,pp:5,pc:6,con:5,adm:4,nsc:5,atu:4,mat:4,rl:7,inf:9};
+const isRL=q=>q[0]==='mat'&&/^Raciocínio|lógic|sequênc|negaç|proposi/i.test(q[1]+' '+q[2]);
+function startSim(n){
+  const w={por:.23,pen:.07,pp:.07,pc:.09,con:.07,adm:.06,nsc:.07,atu:.06,mat:.16,inf:.12};
+  let ids;if(typeof n==='string'&&(n[0]==='e'||n[0]==='m')){const onlyEd=n[0]==='e';ids=[];
+    const ok=q=>(onlyEd?q.e:!(q.m&&q[0]==='pc'&&q.m.y<=2015));
+    for(const k in ED){const pool=shuf(Q.filter(q=>ok(q)&&(k==='rl'?isRL(q):k==='mat'?q[0]==='mat'&&!isRL(q):q[0]===k)).map(q=>q.id));ids.push(...pool.slice(0,ED[k]))}
+    const order=Object.keys(S);ids.sort((a,b)=>order.indexOf(byId[a][0])-order.indexOf(byId[b][0]))}
+  else if(typeof n==='string'&&n[0]==='p'){const y=+n.slice(1);ids=Q.filter(q=>q.m&&q.m.y===y).sort((a,b)=>a.m.n-b.m.n).map(q=>q.id)}
+  else{ids=[];const pools={};for(const k in S)pools[k]=shuf(Q.filter(q=>q[0]===k&&!(q.m&&q[0]==='pc'&&q.m.y<=2015)).map(q=>q.id));
+    for(const k in w){ids.push(...pools[k].splice(0,Math.round(n*w[k])))}
+    const rest=shuf(Object.values(pools).flat());while(ids.length<n&&rest.length)ids.push(rest.pop());ids=ids.slice(0,n);
+    const order=Object.keys(S);ids.sort((a,b)=>order.indexOf(byId[a][0])-order.indexOf(byId[b][0]))}
+  ses.sim=mk(ids);save();render()}
+function finish(){const s=ses.sim;s.done=true;s.end=Date.now();s.pos=0;
+  for(const id of s.ids)if(s.ans[id]!==undefined)rec(id,s.ans[id]===byId[id][4]);else rec(id,false);
+  const r=scoreOf(s);const h=ld('tjsp-hist-v1',[]);const d=new Date();h.push({d:d.toLocaleDateString('pt-BR'),n:r.n,p:Math.round(r.c/r.n*100),t:fmt(s.end-s.t0)});sv('tjsp-hist-v1',h.slice(-30));
+  save();render();window.scrollTo({top:0})}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){view=b.dataset.v;if(view==='erros')newErros();render();return}
+  if(b.dataset.i!==undefined&&b.classList.contains('alt')){pick(+b.dataset.i);return}
+  if(b.dataset.go!==undefined){const s=cur();s.pos=+b.dataset.go;save();render();return}
+  if(b.dataset.sub){const k=b.dataset.sub;sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];newTreino();render();return}
+  if(b.dataset.sim){const v=b.dataset.sim;startSim(/^[pem]/.test(v)?v:+v);return}
+  if(b.dataset.src){const k=b.dataset.src;src[k]=!src[k];newTreino();render();return}
+  if(b.dataset.yr){const y=+b.dataset.yr;let ys=src.years||YEARS.slice();ys=ys.includes(y)?ys.filter(x=>x!==y):[...ys,y];src.years=ys.length===YEARS.length?null:ys;newTreino();render();return}
+  const a=b.dataset.act;
+  if(a==='prev')go(-1);else if(a==='next')go(1);
+  else if(a==='allsub'){sel=Object.keys(S);newTreino();render()}
+  else if(a==='restart'){newTreino();render()}
+  else if(a==='finish'){const s=ses.sim,left=s.ids.length-Object.keys(s.ans).length;ask(left?`Ainda há ${left} questões em branco. Entregar mesmo assim?`:'Entregar a prova e ver o resultado?',finish)}
+  else if(a==='newsim'){ses.sim=null;save();render()}
+  else if(a==='quitsim')ask('Abandonar este simulado? As marcações serão perdidas.',()=>{ses.sim=null;save();render()});
+  else if(a==='reerr'){newErros();render()}
+  else if(a==='reset')ask('Apagar todo o seu histórico de respostas e simulados?',()=>{st={};sv('tjsp-hist-v1',[]);ses.treino=null;ses.sim=null;save();render()});
+});
+document.addEventListener('keydown',e=>{
+  if(!$('dlg').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const k=e.key.toUpperCase();
+  if(['treino','sim','erros'].includes(view)){
+    if(L.includes(k)&&k.length===1){pick(L.indexOf(k));e.preventDefault()}
+    else if(e.key==='ArrowRight'){go(1)}else if(e.key==='ArrowLeft'){go(-1)}
+  }
+});
+hot?.snapshot?.(()=>({view}));
+const boot=()=>{if(!valid(ses.treino))ses.treino=null;if(!valid(ses.sim))ses.sim=null;render()};
+const start=d=>{if(d&&d.view&&['treino','sim','erros','painel','plano'].includes(d.view))view=d.view;
+  $('t-card').innerHTML='<div class="empty">Carregando as provas oficiais…</div>';
+  fetch('provas.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(P=>{
+    for(const p of P){YEARS.push(p.y);TXT[p.y]=p.texts;
+      for(const x of p.qs){const q=[x.s,'Prova '+p.y,x.en,x.a,x.g,'Gabarito oficial da prova de '+p.y+' (versão '+p.v+' do caderno).'];
+        q.id='of'+p.y+'-'+x.n;q.m={y:p.y,n:x.n,tx:x.tx,fig:x.fig,pg:x.pg,nt:x.nt,c:x.c};Q.push(q);byId[q.id]=q}}
+    YEARS.sort((a,b)=>b-a);
+    return fetch('edital2026.json').then(r=>r.ok?r.json():[]).catch(()=>[])}).then(E=>{
+    for(const x of E||[]){const q=x.slice(0,6);q.e=1;q.id='ed-'+q[0]+'-'+hash(q[2]+q[3][q[4]]);Q.push(q);byId[q.id]=q}
+    if(ses.treino&&(!ses.treino.ids.some(i=>byId[i]&&byId[i].m)||(src.ed&&!ses.treino.ids.some(i=>byId[i]&&byId[i].e))))ses.treino=null;
+    boot()}).catch(()=>{$('sub').textContent='Não foi possível carregar as provas oficiais; mostrando só as inéditas.';boot()})};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<script>
+(()=>{let dl=null;const ready=(window.claude&&window.claude.use)?window.claude.use("downloads").then(d=>dl=d).catch(()=>null):Promise.resolve(null);
+const msg=(a,t)=>{let m=a.nextElementSibling;if(!m||!m.classList.contains('dlmsg')){m=document.createElement('p');m.className='dlmsg';a.after(m)}m.textContent=t};
+document.addEventListener('click',async e=>{const a=e.target.closest('a.dl');if(!a)return;
+ if(!dl&&!(window.claude&&window.claude.use))return;
+ e.preventDefault();msg(a,'Preparando o arquivo…');
+ try{await ready;if(!dl){msg(a,'Para baixar, abra o app no navegador.');return}
+  const r=await fetch(a.getAttribute('href'));if(!r.ok)throw{code:'fetch'};
+  await dl.save({filename:a.dataset.f,data:await r.blob()});msg(a,'PDF salvo.')}
+ catch(err){const c=err&&err.code;msg(a,c==='declined'?'Download cancelado.':c==='rate_limited'?'Aguarde um instante e tente de novo.':c==='host_unavailable'?'Este app não salva arquivos. Abra no navegador ou no computador.':'Não foi possível baixar agora. Tente de novo.')}
+});})();
+</script>
+</body>
+</html>

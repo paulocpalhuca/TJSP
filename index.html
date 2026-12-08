@@ -736,11 +736,12 @@ function applySnap(o){st=o.st||{};sv('tjsp-hist-v1',o.hist||[]);if(o.prog)PG=Obj
   if(valid(o.treino))ses.treino=o.treino;if(valid(o.sim))ses.sim=o.sim;if(Array.isArray(o.sel))sel=o.sel;if(o.src)src=Object.assign(src,o.src);sv('tjsp-reset',o.resetAt||0)}
 const SYNC={cfg:null,user:null,f:null,t:null,last:0,err:'',busy:false,
   async init(){if(IN_ART)return;try{const r=await fetch('firebase.json',{cache:'no-store'});if(!r.ok)return;this.cfg=await r.json()}catch(e){return}
-    try{const V='https://www.gstatic.com/firebasejs/10.12.2/';const [A,U,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+    await this.load()},
+  async load(){if(this.f)return true;try{const V='https://www.gstatic.com/firebasejs/10.12.2/';const [A,U,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
       const app=A.initializeApp(this.cfg);const auth=U.getAuth(app);const db=F.getFirestore(app);this.f={U,F,auth,db};
       U.getRedirectResult(auth).catch(e=>{this.err=e.code||e.message});
-      U.onAuthStateChanged(auth,u=>{this.user=u;if(u)this.pull();else if(view==='painel')render()})}catch(e){this.err='Sem conexão para o login.';this.cfg=this.cfg}},
-  login(){if(!this.f)return;const {U,auth}=this.f,p=new U.GoogleAuthProvider();
+      U.onAuthStateChanged(auth,u=>{this.user=u;if(u)this.pull();else if(view==='painel')render()});this.err='';return true}catch(e){this.err='Não foi possível carregar o login agora (sem internet?). Toque em Entrar para tentar de novo.';if(view==='painel')render();return false}},
+  async login(){if(!this.f&&!(await this.load()))return;const {U,auth}=this.f,p=new U.GoogleAuthProvider();
     U.signInWithPopup(auth,p).catch(e=>{if(/popup|environment|cancelled-popup/.test(e.code||''))U.signInWithRedirect(auth,p);else{this.err=e.code||e.message;render()}})},
   logout(){if(this.f)this.f.U.signOut(this.f.auth)},
   ref(){return this.f.F.doc(this.f.db,'users',this.user.uid)},

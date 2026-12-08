@@ -309,16 +309,13 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 .accb img{width:100%;height:100%;object-fit:cover}.accb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .accb.in{box-shadow:0 0 0 2px var(--card),0 0 0 4px #7c4dff}.accb b{font-size:15px;color:#fff;background:var(--grad);width:100%;height:100%;display:grid;place-items:center}
 @media(max-width:430px){.brand h1{font-size:0}.brand h1 b{font-size:16px}.accb{width:32px;height:32px}}
-/* Treinar: botão principal no centro */
-nav button[data-v=treino] svg{color:#0f1c3f}
-nav button[data-v=treino]{color:var(--ink)}
-nav button[data-v=treino][aria-current=true]{background:linear-gradient(135deg,#f3c25e,#e3a83b);color:#0f1c3f;box-shadow:0 6px 16px -4px rgb(227 168 59/.6)}
+/* Treinar: botão principal no centro, com contorno vivo */
+nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:inset 0 0 0 2px var(--pen)}
 @media(max-width:700px){
- nav{overflow:visible}
- nav button[data-v=treino],nav button[data-v=treino][aria-current=true]{background:none;box-shadow:none;color:var(--ink);font-weight:800;justify-content:flex-end}
- nav button[data-v=treino] svg{width:30px;height:30px;padding:15px;margin-top:-34px;border-radius:50%;background:linear-gradient(135deg,#f3c25e,#e3a83b);color:#0f1c3f;stroke-width:2.2;box-shadow:0 10px 22px -6px rgb(227 168 59/.75),0 0 0 5px var(--card);box-sizing:content-box;transition:transform .15s}
- nav button[data-v=treino][aria-current=true] svg{box-shadow:0 10px 22px -6px rgb(227 168 59/.75),0 0 0 5px var(--card),0 0 0 8px #e3a83b}
- nav button[data-v=treino]:active svg{transform:scale(.94)}
+ nav button[data-v=treino],nav button[data-v=treino][aria-current=true],nav button[data-v=treino]:not([aria-current=true]){background:none;box-shadow:none;color:var(--pen);font-weight:800}
+ nav button[data-v=treino] svg{width:18px;height:18px;padding:6px;margin-top:-12px;border-radius:50%;box-sizing:content-box;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#3d5afe,#b14dff) border-box;color:var(--pen);transition:transform .15s}
+ nav button[data-v=treino][aria-current=true] svg{background:var(--grad) border-box;color:#fff;box-shadow:0 6px 14px -4px rgb(61 90 254/.6)}
+ nav button[data-v=treino]:active svg{transform:scale(.93)}
 }
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}

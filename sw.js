@@ -1,5 +1,5 @@
-const V='tjsp-shell-v2',M='tjsp-media-v1';
-const SHELL=['./','index.html','manifest.webmanifest','provas.json','coment.json','edital2026.json','icons/logo-192.png','icons/logo-512.png','icons/logo-apple.png','icons/logo-32.png'];
+const V='tjsp-shell-v3',M='tjsp-media-v1';
+const SHELL=['./','index.html','manifest.webmanifest','provas.json','coment.json','edital2026.json','icons/pena-192.png','icons/pena-512.png','icons/pena-apple.png','icons/pena-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('tjsp-shell-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

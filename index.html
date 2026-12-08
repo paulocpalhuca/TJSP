@@ -344,6 +344,15 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
 .fcbox+.spk{margin-left:8px}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.seg .chip{min-height:34px;padding:4px 14px;font-size:13.5px}
 .setg h4{margin:4px 0 0;font-size:14px}
+.inst{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto 16px;padding:12px 14px 12px 16px;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+.inst[hidden]{display:none}
+.inst img{width:42px;height:42px;border-radius:12px;flex:none}
+.inst div{flex:1;min-width:0;font-size:14px;line-height:1.35}.inst div b{display:block;font-size:15px}
+.inst .btn{min-height:40px;padding:8px 18px;font-size:14px}
+.inst .x{border:0;background:none;color:var(--mute);font-size:22px;width:32px;height:32px;cursor:pointer;flex:none}
+.ios ol{margin:12px 0 4px;padding-left:22px;line-height:1.7;font-size:15.5px}
+.ios svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:var(--pen);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ios h3{margin:0 0 4px;font-size:19px}
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -402,6 +411,7 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
   <button class="stm" id="stm" data-act="sheet" hidden aria-label="Tempo restante do simulado"></button><button class="xpc" id="xpc" data-v="painel" title="Seu nível e pontos (XP)"></button><span class="cd" id="cd"></span><button class="accb" id="accb" data-act="accb" hidden aria-label="Conta"></button>
 </header>
 <main>
+  <div class="inst" id="inst" hidden></div>
   <section class="view" id="v-treino">
     <div class="col"><div class="tmode" id="tmode" role="group" aria-label="Modo de treino"></div><div class="tbar"><details class="filt" id="filt"><summary id="filt-s">Filtros</summary>
     <div class="bar" id="src" role="group" aria-label="Fonte e ano"></div>
@@ -445,6 +455,7 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
 <button class="lnk" data-act="skiplogin">Continuar sem entrar</button>
 <p class="hint">Dá para entrar depois pelo ícone de conta no topo.</p><p class="hint err" id="wl-e"></p></div></div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div><input type="file" id="impf" accept="application/json,.json" hidden>
+<div class="dlg ios" id="iosd" hidden><div><h3>Instalar no iPhone</h3><p class="hint">Leva 10 segundos:</p><ol id="iosl"></ol><div class="nav2"><button class="btn pri" data-act="iosx">Entendi</button></div></div></div>
 <div class="dlg" id="dlg" hidden><div><p id="dlg-t"></p><div class="nav2"><button class="btn pri" id="dlg-y">Confirmar</button><button class="btn" id="dlg-n">Cancelar</button></div></div></div>
 <script>
 {
@@ -876,6 +887,7 @@ function acctHTML(){const u=SYNC.user,off=ld('tjsp-offline',null);
     :`<p class="hint">Entre para salvar seu progresso na nuvem e continuar em qualquer aparelho.</p><div class="row2"><button class="gbtn" data-act="glogin">${GSVG}Entrar com Google</button></div>`;
   else if(!IN_ART)acc=`<p class="hint">O login com Google ainda não foi ativado neste site. Enquanto isso, use o backup abaixo.</p>`;
   return `<div class="acct">${acc||SYNC.err?`<div class="pcard"><h3>Conta</h3>${acc}${SYNC.err?`<p class="hint" style="color:var(--red)">${esc(SYNC.err)}</p>`:''}</div>`:''}
+  <div class="pcard"><h3>Chame seus amigos</h3><p class="hint">Mande o link do app. Cada pessoa entra com a própria conta e tem o seu progresso.</p><div class="row2"><button class="btn pri" data-act="invite">Convidar amigos</button>${!IN_ART&&!isApp()&&(instEv||isIOS)?'<button class="btn" data-act="install">Instalar o app</button>':''}</div></div>
   <div class="pcard"><h3>Backup do progresso</h3><p class="hint">Salve um arquivo com suas respostas, simulados, nível e conquistas, e restaure em outro aparelho. Ao importar, os dados são somados aos atuais.</p><div class="row2"><button class="btn" data-act="exp">Exportar backup</button><button class="btn" data-act="imp">Importar backup</button></div></div>
   ${canOff?`<div class="pcard"><h3>Usar sem internet</h3><p class="hint">As questões, os comentários e o app já funcionam offline depois da primeira visita. Para ter também todos os recortes, páginas das provas e apostilas sem internet, baixe tudo de uma vez (cerca de 36 MB).</p><p class="hint" id="offst">${off?`Baixado em ${esc(off.d)} · ${off.n} arquivos.`:''}</p><div class="row2"><button class="btn${off?'':' pri'}" data-act="offline">${off?'Atualizar arquivos offline':'Baixar tudo para usar offline'}</button></div></div>`:''}
   </div>`}
@@ -884,7 +896,28 @@ function accUI(){const b=$('accb'),u=SYNC.user;if(!SYNC.cfg){b.hidden=true;retur
   if(u){b.title='Conectado como '+(u.displayName||u.email||'');b.setAttribute('aria-label',b.title+'. Abrir conta');
     b.innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0].toUpperCase())}</b>`}
   else{b.title='Entrar com Google';b.setAttribute('aria-label','Entrar com Google');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'}}
+/* ===== instalar app e convidar ===== */
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
+window.addEventListener('appinstalled',()=>{instEv=null;sv('tjsp-installed',1);instUI();toast('<b>App instalado!</b> Ele já está na sua tela inicial.')});
+function instUI(){const el=$('inst');if(!el)return;const x=ld('tjsp-inst-x',0);
+  const show=!IN_ART&&!isApp()&&(instEv||isIOS)&&Date.now()-x>5*864e5&&!(view==='sim'&&ses.sim&&!ses.sim.done);el.hidden=!show;if(!show)return;
+  el.innerHTML=`<img src="icons/azul-192.png" alt=""><div><b>Instale o app</b>Um toque e ele fica na sua tela inicial.</div><button class="btn pri" data-act="install">Instalar</button><button class="x" data-act="instx" aria-label="Agora não">×</button>`}
+const SHR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+async function install(){if(instEv){instEv.prompt();const r=await instEv.userChoice.catch(()=>null);instEv=null;instUI();return}
+  if(isIOS){$('iosl').innerHTML=`<li>Abra este site no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> ${SHR} na barra de baixo.</li><li>Role e toque em <b>Adicionar à Tela de Início</b> ${ADD}.</li><li>Toque em <b>Adicionar</b>. Pronto: o ícone da caneta aparece na tela.</li>`;$('iosd').hidden=false;return}
+  toast('<b>Para instalar</b> abra o menu do navegador e toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.')}
+async function invite(){const url='https://paulocpalhuca.github.io/TJSP/',text='Estou estudando para o Escrevente do TJSP com este app: questões das provas anteriores comentadas, simulados e flashcards. É grátis:';
+  if(navigator.share){try{await navigator.share({title:'Escrevente TJSP',text,url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('<b>Link copiado!</b> Cole no WhatsApp para mandar aos seus amigos.')}catch(e){window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank')}}
+function autoOffline(){if(!canOff||!isApp()||ld('tjsp-offline',null))return;const c=navigator.connection;
+  const wifi=c&&c.type?/wifi|ethernet/.test(c.type):!/Mobi|Android|iPhone|iPad/.test(navigator.userAgent);if(!wifi||(c&&c.saveData))return;
+  setTimeout(()=>dlAll(null,true),8000)}
 const ACT={
+  install:()=>install(),instx:()=>{sv('tjsp-inst-x',Date.now());instUI()},iosx:()=>{$('iosd').hidden=true},invite:()=>invite(),
   speak:b=>speakCur(b),
   cfg:b=>{const k=b.dataset.k,v=b.dataset.val;CFG[k]=k==='theme'?v:+v;applyCfg();save();render()},
   tmode:b=>{tmode=b.dataset.m;sv('tjsp-tmode',tmode);render()},
@@ -898,19 +931,20 @@ const ACT={
     try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');await dl.save({filename:fn,data:blob});toast('<b>Backup salvo</b>');return}}catch(e){}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('<b>Backup salvo</b> '+esc(fn))},
   imp:()=>{const f=$('impf');f.value='';f.click()},
-  offline:async b=>{const el=$('offst');b.disabled=true;try{const L=await (await fetch('files.json',{cache:'no-store'})).json();const c=await caches.open('tjsp-media-v1');let i=0,fail=0;
-      const one=async p=>{try{const r=await fetch(p,{cache:'reload'});if(r.ok)await c.put(p,r);else fail++}catch(e){fail++}i++;if(i%5===0||i===L.length)el.textContent=`Baixando… ${i}/${L.length}`};
+  offline:b=>dlAll(b)};
+async function dlAll(b,quiet){if(dlAll.on)return;dlAll.on=true;const el=$('offst')||{};if(b)b.disabled=true;try{const L=await (await fetch('files.json',{cache:'no-store'})).json();const c=await caches.open('tjsp-media-v1');let i=0,fail=0;
+      const one=async p=>{try{const r=await fetch(p,{cache:'reload'});if(r.ok)await c.put(p,r);else fail++}catch(e){fail++}i++;if(i%5===0||i===L.length)if(!quiet||$('offst'))($('offst')||el).textContent=`Baixando… ${i}/${L.length}`};
       const q=L.slice();await Promise.all([...Array(6)].map(async()=>{while(q.length)await one(q.shift())}));
-      if(fail)el.textContent=`${L.length-fail} de ${L.length} arquivos baixados. Tente de novo com uma conexão melhor.`;else{sv('tjsp-offline',{d:new Date().toLocaleDateString('pt-BR'),n:L.length});toast('<b>Pronto!</b> Tudo disponível sem internet.');render()}}
-    catch(e){el.textContent='Não foi possível baixar agora. Verifique a conexão.'}b.disabled=false}};
+      if(fail)el.textContent=`${L.length-fail} de ${L.length} arquivos baixados. Tente de novo com uma conexão melhor.`;else{sv('tjsp-offline',{d:new Date().toLocaleDateString('pt-BR'),n:L.length});if(!quiet)toast('<b>Pronto!</b> Tudo disponível sem internet.');if(view==='painel')render()}}
+    catch(e){el.textContent='Não foi possível baixar agora. Verifique a conexão.'}if(b)b.disabled=false;dlAll.on=false}
 $('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.st)throw 0;o.resetAt=0;const cur=snap();cur.resetAt=0;applySnap(mergeSnap(cur,o));save();checkAch();toast('<b>Backup importado</b>');render()}catch(_){toast('<b>Arquivo inválido</b> Escolha um backup exportado por este app.')}});
 if(canOff)navigator.serviceWorker.register('sw.js').catch(()=>{});
-SYNC.init();
+SYNC.init();instUI();autoOffline();
 let xpPop=false;
 function xpChip(){const b=$('xpc'),l=lvOf(PG.xp);b.innerHTML=`<span class="st">★</span> <span class="lv">Nível ${l.n} · </span>${PG.xp.toLocaleString('pt-BR')} XP`;b.setAttribute('aria-label',`Nível ${l.n}, ${PG.xp} XP. Abrir metas`);
   b.hidden=view==='sim'&&ses.sim&&!ses.sim.done;if(xpPop){xpPop=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 function render(){
-  TTS.stop();xpChip();
+  TTS.stop();xpChip();instUI();
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   if(view!=='sim'){clearInterval(tick);tickSim()}

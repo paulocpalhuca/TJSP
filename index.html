@@ -296,6 +296,19 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 @media(max-width:700px){.xpc{margin-left:auto}.cd,.stm{margin-left:0}.xpc .lv{display:none}}
 @media(max-width:430px){header{flex-wrap:nowrap;gap:8px}h1{font-size:15px;white-space:nowrap}.brand{gap:8px;min-width:0}.cd,.xpc,.stm{padding:6px 10px;font-size:12.5px}}
 @media(max-width:350px){h1{display:none}}
+.welcome[hidden],.accb[hidden]{display:none!important}
+.welcome{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:var(--grad)}
+.welcome::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgb(255 255 255/.10);right:-140px;top:-160px}
+.welcome::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgb(255 61 113/.35);left:-90px;bottom:-110px}
+.wbox{position:relative;z-index:1;background:var(--card);border-radius:32px;padding:36px 28px 26px;max-width:400px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgb(0 0 0/.45);display:flex;flex-direction:column;align-items:center;gap:14px}
+.wbox img{border-radius:22px;box-shadow:0 10px 24px -8px rgb(61 90 254/.6)}
+.wbox h2{margin:4px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em}.wbox h2 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wbox>p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.5}.wbox .hint{font-size:12.5px}.wbox .err{color:var(--red)}.wbox .err:empty{display:none}
+.gbtn.big{border:1.5px solid #dadce0;box-shadow:0 2px 6px rgb(0 0 0/.08);width:100%;justify-content:center;font-size:16px;min-height:52px;margin-top:6px}
+.accb{width:36px;height:36px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden;color:var(--mute)}
+.accb img{width:100%;height:100%;object-fit:cover}.accb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.accb.in{box-shadow:0 0 0 2px var(--card),0 0 0 4px #7c4dff}.accb b{font-size:15px;color:#fff;background:var(--grad);width:100%;height:100%;display:grid;place-items:center}
+@media(max-width:430px){.brand h1{font-size:0}.brand h1 b{font-size:16px}.accb{width:32px;height:32px}}
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -351,7 +364,7 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
     <button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progresso</span></button>
     <button data-v="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Apostilas</span></button>
   </nav>
-  <button class="stm" id="stm" data-act="sheet" hidden aria-label="Tempo restante do simulado"></button><button class="xpc" id="xpc" data-v="painel" title="Seu nível e pontos (XP)"></button><span class="cd" id="cd"></span>
+  <button class="stm" id="stm" data-act="sheet" hidden aria-label="Tempo restante do simulado"></button><button class="xpc" id="xpc" data-v="painel" title="Seu nível e pontos (XP)"></button><span class="cd" id="cd"></span><button class="accb" id="accb" data-act="accb" hidden aria-label="Conta"></button>
 </header>
 <main>
   <section class="view" id="v-treino">
@@ -390,6 +403,12 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
     </ul></div>
   </section>
 </main>
+<div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wl-t"><div class="wbox">
+<img src="icons/icon-192.png" alt="" width="84" height="84"><h2 id="wl-t">Escrevente <b>TJSP</b></h2>
+<p>Entre com sua conta Google para salvar seu progresso, nível e conquistas, e continuar de onde parou em qualquer aparelho.</p>
+<button class="gbtn big" data-act="glogin" id="wl-g"></button>
+<button class="lnk" data-act="skiplogin">Continuar sem entrar</button>
+<p class="hint">Dá para entrar depois pelo ícone de conta no topo.</p><p class="hint err" id="wl-e"></p></div></div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div><input type="file" id="impf" accept="application/json,.json" hidden>
 <div class="dlg" id="dlg" hidden><div><p id="dlg-t"></p><div class="nav2"><button class="btn pri" id="dlg-y">Confirmar</button><button class="btn" id="dlg-n">Cancelar</button></div></div></div>
 <script>
@@ -740,9 +759,9 @@ const SYNC={cfg:null,user:null,f:null,t:null,last:0,err:'',busy:false,
   async load(){if(this.f)return true;try{const V='https://www.gstatic.com/firebasejs/10.12.2/';const [A,U,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
       const app=A.initializeApp(this.cfg);const auth=U.getAuth(app);const db=F.getFirestore(app);this.f={U,F,auth,db};
       U.getRedirectResult(auth).catch(e=>{this.err=e.code||e.message});
-      U.onAuthStateChanged(auth,u=>{this.user=u;if(u)this.pull();else if(view==='painel')render()});this.err='';return true}catch(e){this.err='Não foi possível carregar o login agora (sem internet?). Toque em Entrar para tentar de novo.';if(view==='painel')render();return false}},
+      U.onAuthStateChanged(auth,u=>{this.user=u;this.ready=true;accUI();if(u){$('welcome').hidden=true;sv('tjsp-was-in',1);this.pull()}else{if(!ld('tjsp-skiplogin',false))showWelcome();if(view==='painel')render()}});this.err='';return true}catch(e){this.err='Não foi possível carregar o login agora (sem internet?). Toque em Entrar para tentar de novo.';if(view==='painel')render();return false}},
   async login(){if(!this.f&&!(await this.load()))return;const {U,auth}=this.f,p=new U.GoogleAuthProvider();
-    U.signInWithPopup(auth,p).catch(e=>{if(/popup|environment|cancelled-popup/.test(e.code||''))U.signInWithRedirect(auth,p);else{this.err=e.code||e.message;render()}})},
+    U.signInWithPopup(auth,p).catch(e=>{if(/popup-closed|cancelled-popup/.test(e.code||''))return;if(/popup|environment/.test(e.code||''))U.signInWithRedirect(auth,p);else{this.err=e.code||e.message;$('wl-e').textContent='Não foi possível entrar: '+this.err;render()}})},
   logout(){if(this.f)this.f.U.signOut(this.f.auth)},
   ref(){return this.f.F.doc(this.f.db,'users',this.user.uid)},
   async pull(){this.busy=true;if(view==='painel')render();try{const d=await this.f.F.getDoc(this.ref());
@@ -765,8 +784,15 @@ function acctHTML(){const u=SYNC.user,off=ld('tjsp-offline',null);
   <div class="pcard"><h3>Backup do progresso</h3><p class="hint">Salve um arquivo com suas respostas, simulados, nível e conquistas, e restaure em outro aparelho. Ao importar, os dados são somados aos atuais.</p><div class="row2"><button class="btn" data-act="exp">Exportar backup</button><button class="btn" data-act="imp">Importar backup</button></div></div>
   ${canOff?`<div class="pcard"><h3>Usar sem internet</h3><p class="hint">As questões, os comentários e o app já funcionam offline depois da primeira visita. Para ter também todos os recortes, páginas das provas e apostilas sem internet, baixe tudo de uma vez (cerca de 36 MB).</p><p class="hint" id="offst">${off?`Baixado em ${esc(off.d)} · ${off.n} arquivos.`:''}</p><div class="row2"><button class="btn${off?'':' pri'}" data-act="offline">${off?'Atualizar arquivos offline':'Baixar tudo para usar offline'}</button></div></div>`:''}
   </div>`}
+function showWelcome(){$('wl-g').innerHTML=GSVG+'Entrar com Google';$('welcome').hidden=false;$('wl-g').focus()}
+function accUI(){const b=$('accb'),u=SYNC.user;if(!SYNC.cfg){b.hidden=true;return}b.hidden=false;b.classList.toggle('in',!!u);
+  if(u){b.title='Conectado como '+(u.displayName||u.email||'');b.setAttribute('aria-label',b.title+'. Abrir conta');
+    b.innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0].toUpperCase())}</b>`}
+  else{b.title='Entrar com Google';b.setAttribute('aria-label','Entrar com Google');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'}}
 const ACT={
-  glogin:()=>SYNC.login(),glogout:()=>SYNC.logout(),gsync:()=>SYNC.pull(),
+  glogin:()=>SYNC.login(),
+  skiplogin:()=>{sv('tjsp-skiplogin',true);$('welcome').hidden=true},
+  accb:()=>{if(SYNC.user){view='painel';render();setTimeout(()=>{const a=document.querySelector('.acct');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},50)}else SYNC.login()},glogout:()=>SYNC.logout(),gsync:()=>SYNC.pull(),
   exp:async()=>{const data=JSON.stringify(snap()),fn='tjsp-progresso-'+dkey()+'.json',blob=new Blob([data],{type:'application/json'});
     try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');await dl.save({filename:fn,data:blob});toast('<b>Backup salvo</b>');return}}catch(e){}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('<b>Backup salvo</b> '+esc(fn))},

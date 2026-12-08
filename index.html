@@ -288,7 +288,15 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 .ring.big{width:76px;height:76px}.ring.big i{width:60px;height:60px;font-size:22px}
 .tside{gap:10px}
 @media(max-width:700px){.tside>span{display:none}.mp small{display:none}.mp{padding-right:12px}}
-@media(max-width:400px){.mp>span:last-child{display:none}.mp{padding:4px}}
+@media(max-width:400px){.mp i{display:none}.mp .hj{display:none}.mp{padding:4px 10px 4px 4px;gap:6px}.mp .ring{width:26px;height:26px}.mp .ring::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--card)}}
+.xpc{border:0;cursor:pointer;font-weight:800;font-size:13px;color:var(--pen);background:var(--card);box-shadow:var(--shadow);padding:7px 12px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xpc .st{color:#ff9100}.xpc.pop{animation:xpop .6s ease}
+@keyframes xpop{40%{transform:scale(1.18);background:var(--pen2)}}
+@media(max-width:860px){header .xpc{margin-left:auto}header .xpc~.cd,header .xpc~.stm{margin-left:0}}
+@media(max-width:700px){.xpc{margin-left:auto}.cd,.stm{margin-left:0}.xpc .lv{display:none}}
+@media(max-width:430px){header{flex-wrap:nowrap;gap:8px}h1{font-size:15px;white-space:nowrap}.brand{gap:8px;min-width:0}.cd,.xpc,.stm{padding:6px 10px;font-size:12.5px}}
+@media(max-width:350px){h1{display:none}}
+.gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
 .pcard.ach{grid-column:1/-1}
@@ -340,10 +348,10 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
     <button data-v="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Treinar</span></button>
     <button data-v="sim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Simulado</span></button>
     <button data-v="erros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Erros</span></button>
-    <button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Desempenho</span></button>
+    <button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progresso</span></button>
     <button data-v="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Apostilas</span></button>
   </nav>
-  <button class="stm" id="stm" data-act="sheet" hidden aria-label="Tempo restante do simulado"></button><span class="cd" id="cd"></span>
+  <button class="stm" id="stm" data-act="sheet" hidden aria-label="Tempo restante do simulado"></button><button class="xpc" id="xpc" data-v="painel" title="Seu nível e pontos (XP)"></button><span class="cd" id="cd"></span>
 </header>
 <main>
   <section class="view" id="v-treino">
@@ -596,8 +604,8 @@ function gain(x){const before=lvOf(PG.xp).n;PG.xp+=x;const l=lvOf(PG.xp);if(l.n>
 function checkAch(){const pend=Q.filter(q=>st[q.id]&&st[q.id].last===0).length;PG.maxErr=Math.max(PG.maxErr||0,pend);
   for(const [k,t,d,f] of ACH)if(!PG.ach[k]){let ok=false;try{ok=f()}catch(e){}if(ok){PG.ach[k]=dkey();gain(40);toast(`<b>Conquista: ${esc(t)}</b> ${esc(d)} · +40 XP`)}}}
 const rec=(id,ok,blank)=>{const r=st[id]||{n:0,c:0,last:0};const wasErr=r.last===0&&r.n>0;r.n++;if(ok)r.c++;r.last=ok?1:0;st[id]=r;
-  if(blank)return;const k=dkey();PG.days[k]=(PG.days[k]||0)+1;gain(ok?(wasErr?15:10):2);
-  if(!PG.met[k]&&PG.days[k]>=PG.goal){PG.met[k]=1;gain(25);toast(`<b>Meta do dia cumprida!</b> ${PG.goal} questões · +25 XP · sequência de ${streak()} ${streak()===1?'dia':'dias'}`)}};
+  if(blank)return 0;const k=dkey();PG.days[k]=(PG.days[k]||0)+1;const gx=ok?(wasErr?15:10):2;gain(gx);
+  if(!PG.met[k]&&PG.days[k]>=PG.goal){PG.met[k]=1;gain(25);toast(`<b>Meta do dia cumprida!</b> ${PG.goal} questões · +25 XP · sequência de ${streak()} ${streak()===1?'dia':'dias'}`)}return gx};
 const valid=s=>s&&Array.isArray(s.ids)&&s.ids.every(i=>byId[i]);
 let view='treino';
 const $=id=>document.getElementById(id);
@@ -616,7 +624,7 @@ function cardHTML(s,kind){
     return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}${xx?' (riscada)':''}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${rich(t)}</span>`}</button>${rev?'':`<button class="cut" data-x="${i}" aria-pressed="${xx}" aria-label="${xx?'Desfazer risco da':'Riscar'} alternativa ${L[i]}" title="${xx?'Desfazer risco':'Riscar (eliminar) alternativa'}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></button>`}</li>`}).join('');
   let fb='',pre='',post='';
   const m=q.m;
-  if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.</b>${m&&COM[m.y+'-'+m.n]?`<div class="exp">${rich(COM[m.y+'-'+m.n])}</div>`:' '+esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
+  if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.${s.gx&&s.gx[id]?`<span class="gx">+${s.gx[id]} XP</span>`:''}</b>${m&&COM[m.y+'-'+m.n]?`<div class="exp">${rich(COM[m.y+'-'+m.n])}</div>`:' '+esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
   if(m){
     if(m.tx!=null&&TXT[m.y]&&TXT[m.y][m.tx]){const t=TXT[m.y][m.tx];pre+=`<details class="tx" ${q[0]==='por'||t.c?'open':''}><summary>Texto-base: ${esc(t.h)}</summary>${t.c?`<div class="crop">${crops(t.c)}</div>`:`<div class="txt">${rich(t.t)}</div>`}</details>`}
     if(m.c)pre+=`<div class="crop">${crops(m.c)}</div>`;
@@ -687,7 +695,7 @@ function rErros(){
   $('e-side').innerHTML=`<span><b>${pend}</b> ${pend===1?'pendente':'pendentes'}</span><button class="lnk" data-act="reerr">Recarregar</button>`;
 }
 function miniProg(){const g=PG.goal,t=today(),sk=streak(),p=Math.min(1,t/g);
-  return `<button class="mp" data-v="painel" title="Meta do dia e nível"><span class="ring" style="--p:${p}"><i>${Math.min(t,999)}</i></span><span><b>${t}/${g} hoje</b><small>${sk?'🔥 '+sk+(sk===1?' dia':' dias'):'Nível '+lvOf(PG.xp).n}</small></span></button>`}
+  return `<button class="mp" data-v="painel" title="Meta do dia e nível"><span class="ring" style="--p:${p}"><i>${Math.min(t,999)}</i></span><span><b>${t}/${g}<span class="hj"> hoje</span></b><small>${sk?'🔥 '+sk+(sk===1?' dia':' dias'):'Nível '+lvOf(PG.xp).n}</small></span></button>`}
 function progHTML(){const l=lvOf(PG.xp),g=PG.goal,t=today(),sk=streak(),p=Math.min(1,t/g);
   const lp=l.next?(PG.xp-l.cur)/(l.next-l.cur):1;
   const wk=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=dkey(d),n=PG.days[k]||0;return `<span class="dd${PG.met[k]?' met':n?' some':''}${i===13?' td':''}" title="${d.toLocaleDateString('pt-BR')}: ${n} questões"></span>`}).join('');
@@ -770,7 +778,11 @@ const ACT={
 $('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.st)throw 0;o.resetAt=0;const cur=snap();cur.resetAt=0;applySnap(mergeSnap(cur,o));save();checkAch();toast('<b>Backup importado</b>');render()}catch(_){toast('<b>Arquivo inválido</b> Escolha um backup exportado por este app.')}});
 if(canOff)navigator.serviceWorker.register('sw.js').catch(()=>{});
 SYNC.init();
+let xpPop=false;
+function xpChip(){const b=$('xpc'),l=lvOf(PG.xp);b.innerHTML=`<span class="st">★</span> <span class="lv">Nível ${l.n} · </span>${PG.xp.toLocaleString('pt-BR')} XP`;b.setAttribute('aria-label',`Nível ${l.n}, ${PG.xp} XP. Abrir metas`);
+  b.hidden=view==='sim'&&ses.sim&&!ses.sim.done;if(xpPop){xpPop=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 function render(){
+  xpChip();
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   if(view!=='sim'){clearInterval(tick);tickSim()}
@@ -779,7 +791,7 @@ function render(){
 const cur=()=>view==='treino'?ses.treino:view==='sim'?ses.sim:view==='erros'?ses.erros:null;
 function pick(i){const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos],q=byId[id];
   if(view==='sim'){if(s.done)return;s.ans[id]=i}
-  else{if(s.ans[id]!==undefined)return;s.ans[id]=i;rec(id,i===q[4]);checkAch()}
+  else{if(s.ans[id]!==undefined)return;s.ans[id]=i;s.gx=s.gx||{};s.gx[id]=rec(id,i===q[4]);checkAch();xpPop=true}
   save();render()}
 function go(d){const s=cur();if(!s)return;const p=s.pos+d;if(p<0||p>=s.ids.length)return;s.pos=p;save();render();window.scrollTo({top:0})}
 function skip(){const s=cur();if(!s||!s.ids.length)return;

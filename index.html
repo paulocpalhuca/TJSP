@@ -309,6 +309,17 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 .accb img{width:100%;height:100%;object-fit:cover}.accb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .accb.in{box-shadow:0 0 0 2px var(--card),0 0 0 4px #7c4dff}.accb b{font-size:15px;color:#fff;background:var(--grad);width:100%;height:100%;display:grid;place-items:center}
 @media(max-width:430px){.brand h1{font-size:0}.brand h1 b{font-size:16px}.accb{width:32px;height:32px}}
+/* Treinar: botão principal no centro */
+nav button[data-v=treino] svg{color:#0f1c3f}
+nav button[data-v=treino]{color:var(--ink)}
+nav button[data-v=treino][aria-current=true]{background:linear-gradient(135deg,#f3c25e,#e3a83b);color:#0f1c3f;box-shadow:0 6px 16px -4px rgb(227 168 59/.6)}
+@media(max-width:700px){
+ nav{overflow:visible}
+ nav button[data-v=treino],nav button[data-v=treino][aria-current=true]{background:none;box-shadow:none;color:var(--ink);font-weight:800;justify-content:flex-end}
+ nav button[data-v=treino] svg{width:30px;height:30px;padding:15px;margin-top:-34px;border-radius:50%;background:linear-gradient(135deg,#f3c25e,#e3a83b);color:#0f1c3f;stroke-width:2.2;box-shadow:0 10px 22px -6px rgb(227 168 59/.75),0 0 0 5px var(--card);box-sizing:content-box;transition:transform .15s}
+ nav button[data-v=treino][aria-current=true] svg{box-shadow:0 10px 22px -6px rgb(227 168 59/.75),0 0 0 5px var(--card),0 0 0 8px #e3a83b}
+ nav button[data-v=treino]:active svg{transform:scale(.94)}
+}
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -358,9 +369,9 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 <header>
   <div class="brand"><img src="icons/pena-192.png" alt="" width="34" height="34"><h1>Escrevente <b>TJSP</b></h1></div><small id="sub" class="sub"></small>
   <nav aria-label="Seções">
-    <button data-v="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Treinar</span></button>
     <button data-v="sim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Simulado</span></button>
     <button data-v="erros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Erros</span></button>
+    <button data-v="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Treinar</span></button>
     <button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progresso</span></button>
     <button data-v="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Apostilas</span></button>
   </nav>

@@ -319,6 +319,34 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
 }
 .apo .ico{background:color-mix(in srgb,var(--sc) 12%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 35%,transparent);color:var(--sc)}
 .apo .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* aparência, flashcards, voz */
+#v-treino .card,#v-sim .card,#v-erros .card{zoom:var(--fz,1)}
+.tmode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin:0 0 14px}
+.tmode button{border:0;background:none;border-radius:999px;padding:7px 16px;min-height:36px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
+.tmode button[aria-pressed=true]{background:var(--grad);color:#fff}
+.tmode small{font-weight:800;margin-left:6px;font-size:11.5px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;vertical-align:1px}
+.tmode button[aria-pressed=true] small{background:rgb(255 255 255/.25)}
+.fcard{min-height:300px;display:flex;flex-direction:column}
+.fcard .front{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.35;margin:6px 0 18px;cursor:pointer}
+.fcard .back{font-size:17px;line-height:1.6;padding:16px 18px;border-radius:18px;background:var(--soft);white-space:pre-line}
+.fcard .nav2{margin-top:auto;padding-top:20px}
+.fcard .flip{width:100%;min-height:54px;font-size:16px}
+.fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.fcbtns .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;min-height:58px}
+.fcbtns .btn small{font-weight:600;font-size:12px;opacity:.85}
+.fcbtns .no{background:var(--red2);color:var(--red)}
+.fcbox{display:flex;gap:4px;margin-left:auto}.fcbox i{width:8px;height:8px;border-radius:50%;background:var(--line)}.fcbox i.on{background:var(--sc)}
+.fcsub{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.fcsub .chip{min-height:32px;padding:4px 12px;font-size:13px}
+.tbar[hidden]{display:none}.fcard .meta{flex-wrap:nowrap}.fcard .meta .subj{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spk{border:0;background:var(--soft);color:var(--mute);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;margin-left:auto;flex:none}
+.spk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spk.on{background:var(--grad);color:#fff}
+.fcbox+.spk{margin-left:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.seg .chip{min-height:34px;padding:4px 14px;font-size:13.5px}
+.setg h4{margin:4px 0 0;font-size:14px}
+.cutv{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.cutv b{font-size:26px;font-weight:800;min-width:70px;text-align:center}
+.cutv .btn{min-height:40px;width:44px;padding:0;font-size:20px}
+.hc{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px}.hc.y{background:var(--ok2);color:var(--ok)}.hc.n{background:var(--red2);color:var(--red)}
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -378,7 +406,7 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
 </header>
 <main>
   <section class="view" id="v-treino">
-    <div class="col"><div class="tbar"><details class="filt" id="filt"><summary id="filt-s">Filtros</summary>
+    <div class="col"><div class="tmode" id="tmode" role="group" aria-label="Modo de treino"></div><div class="tbar"><details class="filt" id="filt"><summary id="filt-s">Filtros</summary>
     <div class="bar" id="src" role="group" aria-label="Fonte e ano"></div>
     <div class="bar" id="chips" role="group" aria-label="Matérias"></div></details>
     <div class="tside" id="t-side"></div></div>
@@ -596,7 +624,7 @@ const inSrc=q=>q.m?(src.of&&(!src.years||src.years.includes(q.m.y))):q.e?src.ed:
 const mk=(ids)=>({ids,pos:0,ans:{},x:{},t0:Date.now(),done:false});
 let ses={treino:ld('tjsp-s-treino',null),sim:ld('tjsp-s-sim',null),erros:null};
 const hot=window.claude?.hot;
-const save=()=>{sv('tjsp-stats-v1',st);sv('tjsp-subj-v1',sel);sv('tjsp-src-v1',src);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim);sv('tjsp-prog-v1',PG);sv('tjsp-t',Date.now());SYNC.soon()};
+const save=()=>{sv('tjsp-stats-v1',st);sv('tjsp-subj-v1',sel);sv('tjsp-src-v1',src);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim);sv('tjsp-prog-v1',PG);sv('tjsp-fc-v1',FC);sv('tjsp-cfg-v1',CFG);sv('tjsp-t',Date.now());SYNC.soon()};
 /* ===== metas e progressão ===== */
 const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 let PG=ld('tjsp-prog-v1',null);
@@ -664,7 +692,7 @@ function cardHTML(s,kind){
   const canSkip=kind==='sim'?!s.done&&s.ids.length>1:a===undefined&&s.ids.length-s.pos>1;
   let btns=`<button class="btn" data-act="prev" ${s.pos?'':'disabled'}>Anterior</button>${canSkip?`<button class="btn" data-act="skip" title="${kind==='sim'?'Ir para a próxima questão em branco':'Deixar para depois: a questão volta no fim da fila'}">Pular</button>`:''}<button class="btn pri" data-act="next" ${last?'disabled':''}>Próxima</button>`;
   if(kind==='sim'&&!s.done)btns+=`<button class="btn pen" data-act="finish">Entregar prova</button>`;
-  return `<article class="card" style="--sc:${C[q[0]]||'#3d5afe'}"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span class="subj">${esc(S[q[0]])}</span>${m?'':`<span class="lawref">${esc(q[1])}</span>`}</div>
+  return `<article class="card" style="--sc:${C[q[0]]||'#3d5afe'}"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span class="subj">${esc(S[q[0]])}</span>${m?'':`<span class="lawref">${esc(q[1])}</span>`}${spkBtn()}</div>
   ${pre}${m&&m.c?'':`<p class="enun">${rich(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${!rev&&!ld('tjsp-xhint',false)?'<p class="xhint">Dica: toque na tesoura ou arraste uma alternativa para o lado para riscá-la.</p>':''}${fb}<div class="nav2">${btns}</div>${post}
   </article>`;
 }
@@ -678,10 +706,71 @@ function sheetHTML(s,kind){
 function scoreOf(s){let c=0,n=0;const per={};for(const id of s.ids){const q=byId[id],a=s.ans[id];const p=per[q[0]]||(per[q[0]]={c:0,n:0});p.n++;n++;if(a===q[4]){c++;p.c++}}return{c,n,per}}
 const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
 
+/* ===== ajustes: aparência, corte, voz ===== */
+let CFG=Object.assign({theme:'auto',fz:1,rate:1,corte:84},ld('tjsp-cfg-v1',{}));
+function applyCfg(){const r=document.documentElement;if(CFG.theme==='auto')delete r.dataset.theme;else r.dataset.theme=CFG.theme;r.style.setProperty('--fz',CFG.fz);
+  const dk=CFG.theme==='dark'||(CFG.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#0c0f1d':'#ffffff'}
+applyCfg();
+function cfgHTML(){const ch=(k,v,t)=>`<button class="chip" data-act="cfg" data-k="${k}" data-val="${v}" aria-pressed="${String(CFG[k])===String(v)}">${t}</button>`;
+  return `<div class="pcard setg"><h3>Aparência e leitura</h3>
+  <h4>Tema</h4><div class="seg">${ch('theme','auto','Automático')}${ch('theme','light','Claro')}${ch('theme','dark','Escuro')}</div>
+  <h4>Tamanho da letra nas questões</h4><div class="seg">${ch('fz',.9,'A−')}${ch('fz',1,'A')}${ch('fz',1.12,'A+')}${ch('fz',1.25,'A++')}</div>
+  ${TTS.ok?`<h4>Velocidade da leitura em voz alta</h4><div class="seg">${ch('rate',.85,'Devagar')}${ch('rate',1,'Normal')}${ch('rate',1.25,'1,25×')}${ch('rate',1.5,'1,5×')}</div><p class="hint">Toque no alto-falante de cada questão ou flashcard para ouvir. Depois de responder, ele também lê o gabarito e o comentário.</p>`:''}</div>
+  <div class="pcard"><h3>Nota de corte de referência</h3><p class="hint">Usada para comparar o resultado dos seus simulados.</p>
+  <div class="cutv"><button class="btn" data-act="cut" data-d="-1" aria-label="Diminuir">−</button><b>${CFG.corte}%</b><button class="btn" data-act="cut" data-d="1" aria-label="Aumentar">+</button></div>
+  <p class="hint">Referência não oficial: nos últimos concursos, sites de cursinho relatam cortes entre <b>82 e 86 pontos (em 100)</b> na Capital; no interior varia por região. Ajuste conforme a sua região, de preferência pelo resultado oficial publicado pela VUNESP. Lembre que também existe o corte mínimo do edital (Português ≥ 8, Direito ≥ 15 e total ≥ 35 de 70).</p></div>`}
+const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,on:false,
+  clean(t){return String(t).replace(/\[\/?(b|i|u)\]/g,'').replace(/_{3,}/g,' lacuna ').replace(/\barts\./gi,'artigos').replace(/\bart\./gi,'artigo').replace(/§§/g,'parágrafos').replace(/§/g,'parágrafo').replace(/\bp\. ?ú\./gi,'parágrafo único').replace(/\bCF\b/g,'Constituição Federal').replace(/\bCPP\b/g,'Código de Processo Penal').replace(/\bCPC\b/g,'Código de Processo Civil').replace(/\bCP\b/g,'Código Penal').replace(/≥/g,' maior ou igual a ').replace(/≤/g,' menor ou igual a ').replace(/→/g,' então ').replace(/¬/g,' não ').replace(/[•“”]/g,' ').replace(/\s+/g,' ').trim()},
+  chunks(t){const out=[];let cur='';for(const p of t.split(/(?<=[.!?;:])\s+/)){if((cur+' '+p).length>200&&cur){out.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out},
+  stop(){if(!this.ok)return;this.on=false;speechSynthesis.cancel();document.querySelectorAll('.spk.on').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')})},
+  say(parts,btn){if(!this.ok)return;if(this.on){this.stop();return}speechSynthesis.cancel();
+    const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^pt[-_]BR/i.test(x.lang))||vs.find(x=>/^pt/i.test(x.lang));
+    const cs=parts.filter(Boolean).flatMap(x=>this.chunks(this.clean(x)));if(!cs.length)return;
+    this.on=true;if(btn){btn.classList.add('on');btn.setAttribute('aria-pressed','true')}
+    cs.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang='pt-BR';if(v)u.voice=v;u.rate=CFG.rate;if(i===cs.length-1){u.onend=u.onerror=()=>{if(this.on)this.stop()}}speechSynthesis.speak(u)})}};
+if(TTS.ok)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+const SPK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+const spkBtn=()=>TTS.ok?`<button class="spk" data-act="speak" aria-pressed="false" aria-label="Ouvir em voz alta" title="Ouvir em voz alta">${SPK}</button>`:'';
+function speakCur(b){if(TTS.on){TTS.stop();return}
+  if(view==='treino'&&tmode==='fc'){const c=fcCur();if(c)TTS.say([c[1],FS.flip?'Resposta: '+c[2]:''],b);return}
+  const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos],q=byId[id],a=s.ans[id],rev=view!=='sim'?a!==undefined:s.done,m=q.m;
+  const parts=[q[2],...q[3].map((t,i)=>'Alternativa '+L[i]+': '+t+(/[.!?]$/.test(t.trim())?'':'.'))];
+  if(rev)parts.push((a===undefined?'Não respondida.':a===q[4]?'Você acertou.':'Você errou.')+' Gabarito: letra '+L[q[4]]+'.',m&&COM[m.y+'-'+m.n]?COM[m.y+'-'+m.n]:q[5]);
+  TTS.say(parts,b)}
+/* ===== flashcards de lei seca ===== */
+let FCD=[],FC=ld('tjsp-fc-v1',{}),tmode=ld('tjsp-tmode','q'),fsub=ld('tjsp-fcsub',null),FS=null;
+const FCI=[1,3,7,15,30],FCN={con:'Constitucional',pen:'Penal',pp:'Processo Penal',pc:'Processo Civil',adm:'Administrativo'};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d)};
+const fcDue=c=>{const r=FC[c.id];return !r||r.due<=dkey()};
+const fcPool=()=>FCD.filter(c=>!fsub||fsub.includes(c[0]));
+function fcNew(all){const pool=fcPool();const due=pool.filter(c=>FC[c.id]&&FC[c.id].due<=dkey()),nw=pool.filter(c=>!FC[c.id]);
+  const ids=all?shuf(pool).map(c=>c.id):[...shuf(due),...shuf(nw)].map(c=>c.id);FS={ids,pos:0,flip:false,ok:0,n:0,all:!!all}}
+const fcById=id=>FCD.find(c=>c.id===id);
+const fcCur=()=>FS&&FS.pos<FS.ids.length?fcById(FS.ids[FS.pos]):null;
+const fcCount=()=>fcPool().filter(fcDue).length;
+function fcAns(ok){const c=fcCur();if(!c||!FS.flip)return;const r=FC[c.id]||{b:0,n:0,c:0};r.n++;
+  if(ok){r.c++;r.b=Math.min(r.b+1,FCI.length);r.due=addDays(FCI[r.b-1]);FS.ok++;FS.pos++;gain(3)}
+  else{r.b=1;r.due=dkey();FS.ids.push(FS.ids.splice(FS.pos,1)[0]);gain(1)}
+  FS.n++;FC[c.id]=r;FS.flip=false;xpPop=true;save();render();window.scrollTo({top:0})}
+function fcHTML(){
+  const subs=[...new Set(FCD.map(c=>c[0]))];
+  const chips=`<div class="fcsub">${subs.map(k=>`<button class="chip" data-fsub="${k}" aria-pressed="${!fsub||fsub.includes(k)}">${FCN[k]||esc(S[k])}</button>`).join('')}</div>`;
+  if(!FCD.length)return chips+'<div class="empty">Carregando os flashcards…</div>';
+  if(!FS)fcNew();const c=fcCur();
+  if(!c){const left=fcCount();return chips+`<div class="card fcard"><div class="hero" style="margin:-4px 0 0;box-shadow:none"><h2>${FS.n?'Rodada concluída!':'Nada para revisar agora'}</h2><p>${FS.n?`Você revisou ${FS.n} ${FS.n===1?'cartão':'cartões'} e lembrou de ${FS.ok}. `:''}${left?`Ainda há ${left} para revisar.`:'Os cartões voltam no dia certo: 1, 3, 7, 15 e 30 dias depois de cada acerto.'}</p>
+    <div class="nav2">${left?'<button class="btn pri" data-act="fcnew">Continuar</button>':''}<button class="btn" data-act="fcall">Revisar todos mesmo assim</button></div></div></div>`}
+  const r=FC[c.id],bx=r?r.b:0,nx=FCI[Math.min(bx,FCI.length-1)];
+  return chips+`<article class="card fcard" style="--sc:${C[c[0]]}"><div class="meta"><span class="tag">${r?'Revisão':'Novo'}</span><span class="subj">${esc(S[c[0]])}</span><span class="fcbox" title="Caixa ${bx} de ${FCI.length}">${FCI.map((_,i)=>`<i class="${i<bx?'on':''}"></i>`).join('')}</span>${spkBtn()}</div>
+  <p class="front" data-act="fcflip">${rich(c[1])}</p>${FS.flip?`<div class="back">${rich(c[2])}</div>`:''}
+  <div class="nav2">${FS.flip?`<div class="fcbtns"><button class="btn no" data-act="fcno">Errei<small>volta hoje</small></button><button class="btn pri" data-act="fcok">Lembrei<small>volta em ${nx} ${nx===1?'dia':'dias'}</small></button></div>`:`<button class="btn pri flip" data-act="fcflip">Mostrar resposta</button>`}</div></article>`}
 function rTreino(){
   $('src').innerHTML=`<span class="lbl">Fonte</span><button class="chip" data-src="of" aria-pressed="${src.of}">Provas anteriores</button><button class="chip" data-src="ed" aria-pressed="${src.ed}">Novas do edital 2026</button><button class="chip" data-src="app" aria-pressed="${src.app}">Outras inéditas</button>`+
     (YEARS.length?`<details class="yrs"${src.years?' open':''}><summary>Escolher anos</summary>`+YEARS.map(y=>`<button class="chip" data-yr="${y}" aria-pressed="${!src.years||src.years.includes(y)}">${y}</button>`).join('')+`</details>`:'');
   $('chips').innerHTML=`<span class="lbl">Matéria</span>`+Object.entries(S).map(([k,v])=>Q.some(q=>q[0]===k&&inSrc(q))?`<button class="chip" data-sub="${k}" aria-pressed="${sel.includes(k)}">${esc(v)}</button>`:'').join('')+`<button class="chip" data-act="allsub">Todas</button>`;
+  const due=FCD.length?fcCount():0;
+  $('tmode').innerHTML=`<button data-act="tmode" data-m="q" aria-pressed="${tmode!=='fc'}">Questões</button><button data-act="tmode" data-m="fc" aria-pressed="${tmode==='fc'}">Flashcards${due?`<small>${due}</small>`:''}</button>`;
+  document.querySelector('#v-treino .tbar').hidden=tmode==='fc';
+  if(tmode==='fc'){$('t-card').innerHTML=fcHTML();return}
   if(!ses.treino)newTreino();
   const s=ses.treino;$('t-card').innerHTML=cardHTML(s,'treino');
   const done=s.ids.filter(i=>s.ans[i]!==undefined),ok=done.filter(i=>s.ans[i]===byId[i][4]).length;
@@ -713,10 +802,10 @@ function tickSim(){const s=ses.sim,b=$('stm');if(!s||s.done||view!=='sim'){b.hid
 function cutOf(r){const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);return{po,di,ok:po>=8&&di>=15&&r.c>=35}}
 function resHTML(s){const r=scoreOf(s);
   return `<div class="card" style="margin-bottom:20px"><div class="stats" style="margin:0 0 16px"><div class="stat"><div class="big">${Math.round(r.c/r.n*100)}%</div><span>${r.c} acertos em ${r.n}</span></div><div class="stat"><div class="big">${fmt(s.end-s.t0)}</div><span>tempo total</span></div></div>
-  ${(()=>{const {po,di,ok}=cutOf(r);return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
+  ${(()=>{const {po,di,ok}=cutOf(r);return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}${(()=>{const p=Math.round(r.c/r.n*100),ref=CFG.corte,need=Math.max(0,Math.ceil(ref/100*r.n)-r.c);return `<div class="fb ${p>=ref?'':'no'}" style="margin:0 0 16px"><b>${p>=ref?'Acima da nota de corte de referência':'Abaixo da nota de corte de referência'} (${ref}%).</b> ${p>=ref?`Você fez ${p}%, ${p-ref} ${p-ref===1?'ponto':'pontos'} acima.`:`Você fez ${p}%: faltaram ${need} ${need===1?'acerto':'acertos'} para chegar lá.`} <button class="lnk" data-v="painel" style="min-height:0;padding:0">Ajustar referência</button></div>`})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
 function rowHTML(name,c,n,k){const p=n?Math.round(c/n*100):0;return `<div class="row" style="--sc:${C[k]||'#3d5afe'}"><span>${esc(name)}</span><span class="tr"><span class="${p<60?'lo':''}" style="width:${p}%"></span></span><b>${c}/${n} · ${p}%</b></div>`}
 function histHTML(){const h=ld('tjsp-hist-v1',[]);if(!h.length)return '<p class="hint">Nenhum ainda.</p>';
-  return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%</b></div>`).join('')+'</div>'}
+  return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%<span class="hc ${x.p>=CFG.corte?'y':'n'}">${x.p>=CFG.corte?'acima':'abaixo'}</span></b></div>`).join('')+`</div><p class="hint">Comparação com a nota de corte de referência: <b>${CFG.corte}%</b> · <button class="lnk" data-v="painel" style="min-height:0;padding:0">ajustar</button></p>`}
 function rErros(){
   if(!ses.erros)newErros();const s=ses.erros;
   $('e-card').innerHTML=cardHTML(s,'erros');
@@ -747,12 +836,13 @@ function rPainel(){
   <div class="stats"><div class="stat"><div class="big">${n?Math.round(c/n*100):0}%</div><span>acerto geral</span></div><div class="stat"><div class="big">${ids.length}/${Q.length}</div><span>questões já vistas</span></div><div class="stat"><div class="big">${n}</div><span>respostas dadas</span></div><div class="stat"><div class="big">${Q.filter(q=>st[q.id]&&st[q.id].last===0).length}</div><span>erros pendentes</span></div></div>
   ${weak?`<p class="weak">Ponto fraco: <b>${esc(weak.v)}</b> · ${Math.round(weak.p*100)}%</p>`:''}
   <div class="rows">${rows.map(r=>`<div class="row" style="--sc:${r.sc}"><span>${esc(r.v)}</span><span class="tr"><span class="${r.p<.6?'lo':''}" style="width:${Math.round(r.p*100)}%"></span></span><b>${r.cc}/${r.nn}</b></div>`).join('')}</div>
+  <h2 class="h2s" style="margin-top:22px">Ajustes</h2><div class="acct" style="margin-top:0">${cfgHTML()}</div>
   ${acctHTML()}
   <div class="nav2"><button class="lnk" data-act="reset">Zerar histórico</button></div></div>`;
 }
 /* ===== conta, backup e offline ===== */
 const IN_ART=!!window.claude;
-const snap=()=>({v:1,st,hist:ld('tjsp-hist-v1',[]),prog:PG,treino:ses.treino,sim:ses.sim,sel,src,resetAt:ld('tjsp-reset',0),t:Date.now()});
+const snap=()=>({v:1,st,hist:ld('tjsp-hist-v1',[]),prog:PG,fc:FC,cfg:CFG,treino:ses.treino,sim:ses.sim,sel,src,resetAt:ld('tjsp-reset',0),t:Date.now()});
 function mergeSnap(a,b){if((b.resetAt||0)>(a.resetAt||0))return b;if((a.resetAt||0)>(b.resetAt||0))return a;
   const st2={...b.st};for(const [k,r] of Object.entries(a.st||{}))if(!st2[k]||r.n>=st2[k].n)st2[k]=r;
   const hk=h=>[h.d,h.n,h.p,h.t].join('|'),seen=new Set(),hist=[];for(const h of [...(b.hist||[]),...(a.hist||[])]){const k=hk(h);if(!seen.has(k)){seen.add(k);hist.push(h)}}
@@ -760,9 +850,10 @@ function mergeSnap(a,b){if((b.resetAt||0)>(a.resetAt||0))return b;if((a.resetAt|
   const pa=a.prog||{},pb=b.prog||{},days={...pb.days};for(const [k,n] of Object.entries(pa.days||{}))days[k]=Math.max(n,days[k]||0);
   const ach={...pb.ach};for(const [k,d] of Object.entries(pa.ach||{}))if(!ach[k]||d<ach[k])ach[k]=d;
   const prog={xp:Math.max(pa.xp||0,pb.xp||0),days,ach,met:{...pb.met,...pa.met},goal:pa.goal||pb.goal||30,corte:pa.corte||pb.corte,maxErr:Math.max(pa.maxErr||0,pb.maxErr||0)};
-  return{v:1,st:st2,hist:hist.slice(-30),prog,treino:a.treino||b.treino,sim:a.sim||b.sim,sel:a.sel||b.sel,src:a.src||b.src,resetAt:a.resetAt||0,t:Date.now()}}
+  const fc={...(b.fc||{})};for(const [k,r] of Object.entries(a.fc||{}))if(!fc[k]||r.n>=fc[k].n)fc[k]=r;
+  return{v:1,st:st2,hist:hist.slice(-30),prog,fc,cfg:a.cfg||b.cfg,treino:a.treino||b.treino,sim:a.sim||b.sim,sel:a.sel||b.sel,src:a.src||b.src,resetAt:a.resetAt||0,t:Date.now()}}
 function applySnap(o){st=o.st||{};sv('tjsp-hist-v1',o.hist||[]);if(o.prog)PG=Object.assign({xp:0,days:{},ach:{},goal:30,met:{}},o.prog);
-  if(valid(o.treino))ses.treino=o.treino;if(valid(o.sim))ses.sim=o.sim;if(Array.isArray(o.sel))sel=o.sel;if(o.src)src=Object.assign(src,o.src);sv('tjsp-reset',o.resetAt||0)}
+  if(valid(o.treino))ses.treino=o.treino;if(valid(o.sim))ses.sim=o.sim;if(Array.isArray(o.sel))sel=o.sel;if(o.src)src=Object.assign(src,o.src);if(o.fc)FC=o.fc;if(o.cfg){CFG=Object.assign(CFG,o.cfg);applyCfg()}sv('tjsp-reset',o.resetAt||0)}
 const SYNC={cfg:null,user:null,f:null,t:null,last:0,err:'',busy:false,
   async init(){if(IN_ART)return;try{const r=await fetch('firebase.json',{cache:'no-store'});if(!r.ok)return;this.cfg=await r.json()}catch(e){return}
     await this.load()},
@@ -775,7 +866,7 @@ const SYNC={cfg:null,user:null,f:null,t:null,last:0,err:'',busy:false,
   logout(){if(this.f)this.f.U.signOut(this.f.auth)},
   ref(){return this.f.F.doc(this.f.db,'users',this.user.uid)},
   async pull(){this.busy=true;if(view==='painel')render();try{const d=await this.f.F.getDoc(this.ref());
-      if(d.exists()){const rem=JSON.parse(d.data().data||'{}');applySnap(mergeSnap(snap(),rem));sv('tjsp-stats-v1',st);sv('tjsp-prog-v1',PG);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim)}
+      if(d.exists()){const rem=JSON.parse(d.data().data||'{}');applySnap(mergeSnap(snap(),rem));sv('tjsp-stats-v1',st);sv('tjsp-prog-v1',PG);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim);sv('tjsp-fc-v1',FC);sv('tjsp-cfg-v1',CFG)}
       await this.push();this.err='';toast('<b>Progresso sincronizado</b> com a sua conta Google')}catch(e){this.err='Falha ao sincronizar: '+(e.code||e.message)}
     this.busy=false;render()},
   soon(){if(!this.user)return;clearTimeout(this.t);this.t=setTimeout(()=>this.push(),2500)},
@@ -800,6 +891,13 @@ function accUI(){const b=$('accb'),u=SYNC.user;if(!SYNC.cfg){b.hidden=true;retur
     b.innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0].toUpperCase())}</b>`}
   else{b.title='Entrar com Google';b.setAttribute('aria-label','Entrar com Google');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'}}
 const ACT={
+  speak:b=>speakCur(b),
+  cfg:b=>{const k=b.dataset.k,v=b.dataset.val;CFG[k]=k==='theme'?v:+v;applyCfg();save();render()},
+  cut:b=>{CFG.corte=Math.max(40,Math.min(100,CFG.corte+ +b.dataset.d));save();render()},
+  tmode:b=>{tmode=b.dataset.m;sv('tjsp-tmode',tmode);render()},
+  fcflip:()=>{if(FS&&!FS.flip){FS.flip=true;render()}},
+  fcok:()=>fcAns(true),fcno:()=>fcAns(false),
+  fcnew:()=>{fcNew();render()},fcall:()=>{fcNew(true);render()},
   glogin:()=>SYNC.login(),
   skiplogin:()=>{sv('tjsp-skiplogin',true);$('welcome').hidden=true},
   accb:()=>{if(SYNC.user){view='painel';render();setTimeout(()=>{const a=document.querySelector('.acct');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},50)}else SYNC.login()},glogout:()=>SYNC.logout(),gsync:()=>SYNC.pull(),
@@ -819,7 +917,7 @@ let xpPop=false;
 function xpChip(){const b=$('xpc'),l=lvOf(PG.xp);b.innerHTML=`<span class="st">★</span> <span class="lv">Nível ${l.n} · </span>${PG.xp.toLocaleString('pt-BR')} XP`;b.setAttribute('aria-label',`Nível ${l.n}, ${PG.xp} XP. Abrir metas`);
   b.hidden=view==='sim'&&ses.sim&&!ses.sim.done;if(xpPop){xpPop=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 function render(){
-  xpChip();
+  TTS.stop();xpChip();
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   if(view!=='sim'){clearInterval(tick);tickSim()}
@@ -860,6 +958,7 @@ function finish(){const s=ses.sim;s.done=true;s.end=Date.now();s.pos=0;
   save();render();window.scrollTo({top:0})}
 
 document.addEventListener('click',e=>{
+  if(e.target.closest('.front[data-act=fcflip]')){ACT.fcflip();return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){view=b.dataset.v;if(view==='erros')newErros();render();return}
   if(b.dataset.i!==undefined&&b.classList.contains('alt')){if(swiped){swiped=false;return}const s=cur(),i=+b.dataset.i;if(b.classList.contains('x')){strike(i);return}pick(i);return}
@@ -867,6 +966,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.go!==undefined){const s=cur();s.pos=+b.dataset.go;save();render();return}
   if(b.dataset.sub){const k=b.dataset.sub;sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];newTreino();render();return}
   if(b.dataset.sim){const v=b.dataset.sim;startSim(/^[pem]/.test(v)?v:+v);return}
+  if(b.dataset.fsub){const k=b.dataset.fsub,all=[...new Set(FCD.map(c=>c[0]))];let f=fsub||all;f=f.includes(k)?f.filter(x=>x!==k):[...f,k];fsub=f.length&&f.length<all.length?f:null;sv('tjsp-fcsub',fsub);fcNew();render();return}
   if(b.dataset.src){const k=b.dataset.src;src[k]=!src[k];newTreino();render();return}
   if(b.dataset.yr){const y=+b.dataset.yr;let ys=src.years||YEARS.slice();ys=ys.includes(y)?ys.filter(x=>x!==y):[...ys,y];src.years=ys.length===YEARS.length?null:ys;newTreino();render();return}
   if(b.dataset.goal){PG.goal=+b.dataset.goal;const k=dkey();if(!PG.met[k]&&today()>=PG.goal){PG.met[k]=1;gain(25)}save();render();return}
@@ -880,7 +980,7 @@ document.addEventListener('click',e=>{
   else if(a==='newsim'){ses.sim=null;save();render()}
   else if(a==='quitsim')ask('Abandonar este simulado? As marcações serão perdidas.',()=>{ses.sim=null;save();render()});
   else if(a==='reerr'){newErros();render()}
-  else if(a==='reset')ask('Apagar todo o seu histórico de respostas, simulados, nível e conquistas?',()=>{st={};sv('tjsp-hist-v1',[]);PG={xp:0,days:{},ach:{},goal:PG.goal,met:{}};ses.treino=null;ses.sim=null;save();SYNC.wipe();render()});
+  else if(a==='reset')ask('Apagar todo o seu histórico de respostas, simulados, nível e conquistas?',()=>{st={};sv('tjsp-hist-v1',[]);PG={xp:0,days:{},ach:{},goal:PG.goal,met:{}};FC={};FS=null;ses.treino=null;ses.sim=null;save();SYNC.wipe();render()});
 });
 let swiped=false,drag=null;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.alt');if(!b||b.disabled||e.button>0)return;drag={b,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
@@ -893,6 +993,8 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 document.addEventListener('keydown',e=>{
   if(!$('dlg').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
   const k=e.key.toUpperCase();
+  if(view==='treino'&&tmode==='fc'){if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key===' '||e.key==='Enter'){ACT.fcflip();e.preventDefault()}else if(FS&&FS.flip&&(k==='1'||k==='E')){fcAns(false)}else if(FS&&FS.flip&&(k==='2'||k==='L')){fcAns(true)}return}
   if(['treino','sim','erros'].includes(view)){
     if(L.includes(k)&&k.length===1){e.shiftKey?strike(L.indexOf(k)):pick(L.indexOf(k));e.preventDefault()}
     else if(k==='P'){skip();e.preventDefault()}
@@ -908,6 +1010,7 @@ const start=d=>{if(d&&d.view&&['treino','sim','erros','painel','plano'].includes
       for(const x of p.qs){const q=[x.s,'Prova '+p.y,x.en,x.a,x.g,'Gabarito oficial da prova de '+p.y+' (versão '+p.v+' do caderno).'];
         q.id='of'+p.y+'-'+x.n;q.m={y:p.y,n:x.n,tx:x.tx,fig:x.fig,pg:x.pg,nt:x.nt,c:x.c};Q.push(q);byId[q.id]=q}}
     YEARS.sort((a,b)=>b-a);
+    fetch('flashcards.json').then(r=>r.ok?r.json():[]).then(F=>{FCD=F.map(c=>{c.id=c[0]+'-'+hash(c[1]);return c});if(view==='treino')render()}).catch(()=>{});
     fetch('coment.json').then(r=>r.ok?r.json():{}).then(o=>{Object.assign(COM,o)}).catch(()=>{});
     return fetch('edital2026.json').then(r=>r.ok?r.json():[]).catch(()=>[])}).then(E=>{
     for(const x of E||[]){const q=x.slice(0,6);q.e=1;q.id='ed-'+q[0]+'-'+hash(q[2]+q[3][q[4]]);Q.push(q);byId[q.id]=q}

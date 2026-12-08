@@ -689,7 +689,8 @@ function cardHTML(s,kind){
     return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}${xx?' (riscada)':''}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${rich(t)}</span>`}</button>${rev?'':`<button class="cut" data-x="${i}" aria-pressed="${xx}" aria-label="${xx?'Desfazer risco da':'Riscar'} alternativa ${L[i]}" title="${xx?'Desfazer risco':'Riscar (eliminar) alternativa'}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></button>`}</li>`}).join('');
   let fb='',pre='',post='';
   const m=q.m;
-  if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.${s.gx&&s.gx[id]?`<span class="gx">+${s.gx[id]} XP</span>`:''}</b>${m&&COM[m.y+'-'+m.n]?`<div class="exp">${rich(COM[m.y+'-'+m.n])}</div>`:' '+esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
+  const ck=m?m.y+'-'+m.n:q.id;
+  if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.${s.gx&&s.gx[id]?`<span class="gx">+${s.gx[id]} XP</span>`:''}</b>${COM[ck]?`<div class="exp">${rich(COM[ck])}</div>`:' '+esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
   if(m){
     if(m.tx!=null&&TXT[m.y]&&TXT[m.y][m.tx]){const t=TXT[m.y][m.tx];pre+=`<details class="tx" ${q[0]==='por'||t.c?'open':''}><summary>Texto-base: ${esc(t.h)}</summary>${t.c?`<div class="crop">${crops(t.c)}</div>`:`<div class="txt">${rich(t.t)}</div>`}</details>`}
     if(m.c)pre+=`<div class="crop">${crops(m.c)}</div>`;
@@ -740,7 +741,7 @@ function speakCur(b){if(TTS.on){TTS.stop();return}
   if(view==='treino'&&tmode==='fc'){const c=fcCur();if(c)TTS.say([c[1],FS.flip?'Resposta: '+c[2]:''],b);return}
   const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos],q=byId[id],a=s.ans[id],rev=view!=='sim'?a!==undefined:s.done,m=q.m;
   const parts=[q[2],...q[3].map((t,i)=>'Alternativa '+L[i]+': '+t+(/[.!?]$/.test(t.trim())?'':'.'))];
-  if(rev)parts.push((a===undefined?'Não respondida.':a===q[4]?'Você acertou.':'Você errou.')+' Gabarito: letra '+L[q[4]]+'.',m&&COM[m.y+'-'+m.n]?COM[m.y+'-'+m.n]:q[5]);
+  if(rev)parts.push((a===undefined?'Não respondida.':a===q[4]?'Você acertou.':'Você errou.')+' Gabarito: letra '+L[q[4]]+'.',COM[m?m.y+'-'+m.n:q.id]||q[5]);
   TTS.say(parts,b)}
 /* ===== flashcards de lei seca ===== */
 let FCD=[],FC=ld('tjsp-fc-v1',{}),tmode=ld('tjsp-tmode','q'),fsub=ld('tjsp-fcsub',null),FS=null;

@@ -344,9 +344,6 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
 .fcbox+.spk{margin-left:8px}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.seg .chip{min-height:34px;padding:4px 14px;font-size:13.5px}
 .setg h4{margin:4px 0 0;font-size:14px}
-.cutv{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.cutv b{font-size:26px;font-weight:800;min-width:70px;text-align:center}
-.cutv .btn{min-height:40px;width:44px;padding:0;font-size:20px}
-.hc{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px}.hc.y{background:var(--ok2);color:var(--ok)}.hc.n{background:var(--red2);color:var(--red)}
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -706,8 +703,8 @@ function sheetHTML(s,kind){
 function scoreOf(s){let c=0,n=0;const per={};for(const id of s.ids){const q=byId[id],a=s.ans[id];const p=per[q[0]]||(per[q[0]]={c:0,n:0});p.n++;n++;if(a===q[4]){c++;p.c++}}return{c,n,per}}
 const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
 
-/* ===== ajustes: aparência, corte, voz ===== */
-let CFG=Object.assign({theme:'auto',fz:1,rate:1,corte:84},ld('tjsp-cfg-v1',{}));
+/* ===== ajustes: aparência e voz ===== */
+let CFG=Object.assign({theme:'auto',fz:1,rate:1},ld('tjsp-cfg-v1',{}));
 function applyCfg(){const r=document.documentElement;if(CFG.theme==='auto')delete r.dataset.theme;else r.dataset.theme=CFG.theme;r.style.setProperty('--fz',CFG.fz);
   const dk=CFG.theme==='dark'||(CFG.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#0c0f1d':'#ffffff'}
 applyCfg();
@@ -715,10 +712,7 @@ function cfgHTML(){const ch=(k,v,t)=>`<button class="chip" data-act="cfg" data-k
   return `<div class="pcard setg"><h3>Aparência e leitura</h3>
   <h4>Tema</h4><div class="seg">${ch('theme','auto','Automático')}${ch('theme','light','Claro')}${ch('theme','dark','Escuro')}</div>
   <h4>Tamanho da letra nas questões</h4><div class="seg">${ch('fz',.9,'A−')}${ch('fz',1,'A')}${ch('fz',1.12,'A+')}${ch('fz',1.25,'A++')}</div>
-  ${TTS.ok?`<h4>Velocidade da leitura em voz alta</h4><div class="seg">${ch('rate',.85,'Devagar')}${ch('rate',1,'Normal')}${ch('rate',1.25,'1,25×')}${ch('rate',1.5,'1,5×')}</div><p class="hint">Toque no alto-falante de cada questão ou flashcard para ouvir. Depois de responder, ele também lê o gabarito e o comentário.</p>`:''}</div>
-  <div class="pcard"><h3>Nota de corte de referência</h3><p class="hint">Usada para comparar o resultado dos seus simulados.</p>
-  <div class="cutv"><button class="btn" data-act="cut" data-d="-1" aria-label="Diminuir">−</button><b>${CFG.corte}%</b><button class="btn" data-act="cut" data-d="1" aria-label="Aumentar">+</button></div>
-  <p class="hint">Referência não oficial: nos últimos concursos, sites de cursinho relatam cortes entre <b>82 e 86 pontos (em 100)</b> na Capital; no interior varia por região. Ajuste conforme a sua região, de preferência pelo resultado oficial publicado pela VUNESP. Lembre que também existe o corte mínimo do edital (Português ≥ 8, Direito ≥ 15 e total ≥ 35 de 70).</p></div>`}
+  ${TTS.ok?`<h4>Velocidade da leitura em voz alta</h4><div class="seg">${ch('rate',.85,'Devagar')}${ch('rate',1,'Normal')}${ch('rate',1.25,'1,25×')}${ch('rate',1.5,'1,5×')}</div><p class="hint">Toque no alto-falante de cada questão ou flashcard para ouvir. Depois de responder, ele também lê o gabarito e o comentário.</p>`:''}</div>`}
 const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,on:false,
   clean(t){return String(t).replace(/\[\/?(b|i|u)\]/g,'').replace(/_{3,}/g,' lacuna ').replace(/\barts\./gi,'artigos').replace(/\bart\./gi,'artigo').replace(/§§/g,'parágrafos').replace(/§/g,'parágrafo').replace(/\bp\. ?ú\./gi,'parágrafo único').replace(/\bCF\b/g,'Constituição Federal').replace(/\bCPP\b/g,'Código de Processo Penal').replace(/\bCPC\b/g,'Código de Processo Civil').replace(/\bCP\b/g,'Código Penal').replace(/≥/g,' maior ou igual a ').replace(/≤/g,' menor ou igual a ').replace(/→/g,' então ').replace(/¬/g,' não ').replace(/[•“”]/g,' ').replace(/\s+/g,' ').trim()},
   chunks(t){const out=[];let cur='';for(const p of t.split(/(?<=[.!?;:])\s+/)){if((cur+' '+p).length>200&&cur){out.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out},
@@ -802,10 +796,10 @@ function tickSim(){const s=ses.sim,b=$('stm');if(!s||s.done||view!=='sim'){b.hid
 function cutOf(r){const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);return{po,di,ok:po>=8&&di>=15&&r.c>=35}}
 function resHTML(s){const r=scoreOf(s);
   return `<div class="card" style="margin-bottom:20px"><div class="stats" style="margin:0 0 16px"><div class="stat"><div class="big">${Math.round(r.c/r.n*100)}%</div><span>${r.c} acertos em ${r.n}</span></div><div class="stat"><div class="big">${fmt(s.end-s.t0)}</div><span>tempo total</span></div></div>
-  ${(()=>{const {po,di,ok}=cutOf(r);return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}${(()=>{const p=Math.round(r.c/r.n*100),ref=CFG.corte,need=Math.max(0,Math.ceil(ref/100*r.n)-r.c);return `<div class="fb ${p>=ref?'':'no'}" style="margin:0 0 16px"><b>${p>=ref?'Acima da nota de corte de referência':'Abaixo da nota de corte de referência'} (${ref}%).</b> ${p>=ref?`Você fez ${p}%, ${p-ref} ${p-ref===1?'ponto':'pontos'} acima.`:`Você fez ${p}%: faltaram ${need} ${need===1?'acerto':'acertos'} para chegar lá.`} <button class="lnk" data-v="painel" style="min-height:0;padding:0">Ajustar referência</button></div>`})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
+  ${(()=>{const {po,di,ok}=cutOf(r);return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
 function rowHTML(name,c,n,k){const p=n?Math.round(c/n*100):0;return `<div class="row" style="--sc:${C[k]||'#3d5afe'}"><span>${esc(name)}</span><span class="tr"><span class="${p<60?'lo':''}" style="width:${p}%"></span></span><b>${c}/${n} · ${p}%</b></div>`}
 function histHTML(){const h=ld('tjsp-hist-v1',[]);if(!h.length)return '<p class="hint">Nenhum ainda.</p>';
-  return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%<span class="hc ${x.p>=CFG.corte?'y':'n'}">${x.p>=CFG.corte?'acima':'abaixo'}</span></b></div>`).join('')+`</div><p class="hint">Comparação com a nota de corte de referência: <b>${CFG.corte}%</b> · <button class="lnk" data-v="painel" style="min-height:0;padding:0">ajustar</button></p>`}
+  return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%</b></div>`).join('')+'</div>'}
 function rErros(){
   if(!ses.erros)newErros();const s=ses.erros;
   $('e-card').innerHTML=cardHTML(s,'erros');
@@ -893,7 +887,6 @@ function accUI(){const b=$('accb'),u=SYNC.user;if(!SYNC.cfg){b.hidden=true;retur
 const ACT={
   speak:b=>speakCur(b),
   cfg:b=>{const k=b.dataset.k,v=b.dataset.val;CFG[k]=k==='theme'?v:+v;applyCfg();save();render()},
-  cut:b=>{CFG.corte=Math.max(40,Math.min(100,CFG.corte+ +b.dataset.d));save();render()},
   tmode:b=>{tmode=b.dataset.m;sv('tjsp-tmode',tmode);render()},
   fcflip:()=>{if(FS&&!FS.flip){FS.flip=true;render()}},
   fcok:()=>fcAns(true),fcno:()=>fcAns(false),

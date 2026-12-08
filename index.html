@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="apple-touch-icon" href="icons/pena-apple.png">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/pena-32.png">
+<link rel="apple-touch-icon" href="icons/traco-apple.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/traco-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="TJSP">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -317,6 +317,8 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
  nav button[data-v=treino][aria-current=true] svg{background:var(--grad) border-box;color:#fff;box-shadow:0 6px 14px -4px rgb(61 90 254/.6)}
  nav button[data-v=treino]:active svg{transform:scale(.93)}
 }
+.apo .ico{background:color-mix(in srgb,var(--sc) 12%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 35%,transparent);color:var(--sc)}
+.apo .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gx{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:999px;vertical-align:1px}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
 .pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -364,7 +366,7 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
 </head>
 <body>
 <header>
-  <div class="brand"><img src="icons/pena-192.png" alt="" width="34" height="34"><h1>Escrevente <b>TJSP</b></h1></div><small id="sub" class="sub"></small>
+  <div class="brand"><img src="icons/traco-192.png" alt="" width="34" height="34"><h1>Escrevente <b>TJSP</b></h1></div><small id="sub" class="sub"></small>
   <nav aria-label="Seções">
     <button data-v="sim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Simulado</span></button>
     <button data-v="erros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Erros</span></button>
@@ -397,22 +399,22 @@ nav button[data-v=treino]:not([aria-current=true]){color:var(--pen);box-shadow:i
   <section class="view" id="v-painel" hidden></section>
   <section class="view" id="v-plano" hidden>
     <div class="col"><ul class="apos">
-      <li class="apo" style="--sc:#ff3d71"><i class="ico">Pt</i><div><b>Língua Portuguesa</b><span>16 questões · 17 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/portugues.pdf" data-f="portugues.pdf" aria-label="Baixar Língua Portuguesa em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#7c3aed"><i class="ico">DP</i><div><b>Direito Penal</b><span>Direito · 19 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/penal.pdf" data-f="penal.pdf" aria-label="Baixar Direito Penal em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#2f54eb"><i class="ico">PP</i><div><b>Processo Penal</b><span>Direito · 42 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-penal.pdf" data-f="processo-penal.pdf" aria-label="Baixar Processo Penal em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#0096f0"><i class="ico">PC</i><div><b>Processo Civil</b><span>Direito · 81 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-civil.pdf" data-f="processo-civil.pdf" aria-label="Baixar Processo Civil em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#00b37e"><i class="ico">CF</i><div><b>Direito Constitucional</b><span>Direito · 34 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/constitucional.pdf" data-f="constitucional.pdf" aria-label="Baixar Direito Constitucional em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#ff9100"><i class="ico">Ad</i><div><b>Direito Administrativo</b><span>Direito · 58 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/administrativo.pdf" data-f="administrativo.pdf" aria-label="Baixar Direito Administrativo em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#e83e8c"><i class="ico">TJ</i><div><b>Normas do TJSP</b><span>Direito · 126 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/legislacao-interna.pdf" data-f="legislacao-interna.pdf" aria-label="Baixar Normas do TJSP em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#ff6b35"><i class="ico">At</i><div><b>Atualidades</b><span>4 questões · 15 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/atualidades.pdf" data-f="atualidades.pdf" aria-label="Baixar Atualidades em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#00b8a3"><i class="ico">Mt</i><div><b>Matemática</b><span>4 questões · 10 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/matematica.pdf" data-f="matematica.pdf" aria-label="Baixar Matemática em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#ffb300"><i class="ico">RL</i><div><b>Raciocínio Lógico</b><span>7 questões · 9 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/raciocinio-logico.pdf" data-f="raciocinio-logico.pdf" aria-label="Baixar Raciocínio Lógico em PDF">PDF</a></li>
-      <li class="apo" style="--sc:#5b5bd6"><i class="ico">If</i><div><b>Informática</b><span>9 questões · 13 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/informatica.pdf" data-f="informatica.pdf" aria-label="Baixar Informática em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ff3d71"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i><div><b>Língua Portuguesa</b><span>16 questões · 17 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/portugues.pdf" data-f="portugues.pdf" aria-label="Baixar Língua Portuguesa em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#7c3aed"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M12 3v18M16 3v18M3 10h18"/></svg></i><div><b>Direito Penal</b><span>Direito · 19 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/penal.pdf" data-f="penal.pdf" aria-label="Baixar Direito Penal em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#2f54eb"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg></i><div><b>Processo Penal</b><span>Direito · 42 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-penal.pdf" data-f="processo-penal.pdf" aria-label="Baixar Processo Penal em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#0096f0"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></i><div><b>Processo Civil</b><span>Direito · 81 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/processo-civil.pdf" data-f="processo-civil.pdf" aria-label="Baixar Processo Civil em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#00b37e"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg></i><div><b>Direito Constitucional</b><span>Direito · 34 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/constitucional.pdf" data-f="constitucional.pdf" aria-label="Baixar Direito Constitucional em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ff9100"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></i><div><b>Direito Administrativo</b><span>Direito · 58 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/administrativo.pdf" data-f="administrativo.pdf" aria-label="Baixar Direito Administrativo em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#e83e8c"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></i><div><b>Normas do TJSP</b><span>Direito · 126 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/legislacao-interna.pdf" data-f="legislacao-interna.pdf" aria-label="Baixar Normas do TJSP em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ff6b35"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg></i><div><b>Atualidades</b><span>4 questões · 15 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/atualidades.pdf" data-f="atualidades.pdf" aria-label="Baixar Atualidades em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#00b8a3"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg></i><div><b>Matemática</b><span>4 questões · 10 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/matematica.pdf" data-f="matematica.pdf" aria-label="Baixar Matemática em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#ffb300"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.7 1.09.7 1.7s-.23 1.24-.7 1.71l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.22c.44.16.85.5.92.96a.98.98 0 0 1-.27.84l-1.61 1.61a2.4 2.4 0 0 1-1.71.7 2.4 2.4 0 0 1-1.7-.7l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.47-.18.9-.53.97-1.02a1.03 1.03 0 0 0-.29-.88l-1.57-1.57A2.4 2.4 0 0 1 2 12c0-.62.24-1.23.7-1.7l1.53-1.53c.24-.24.58-.35.92-.3.51.08.88.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92L10.3 2.7A2.4 2.4 0 0 1 12 2c.62 0 1.23.24 1.7.7l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.47.18-.9.53-.97 1.02z"/></svg></i><div><b>Raciocínio Lógico</b><span>7 questões · 9 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/raciocinio-logico.pdf" data-f="raciocinio-logico.pdf" aria-label="Baixar Raciocínio Lógico em PDF">PDF</a></li>
+      <li class="apo" style="--sc:#5b5bd6"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><div><b>Informática</b><span>9 questões · 13 págs.</span></div><a class="btn dl" target="_blank" rel="noopener" href="pdf/informatica.pdf" data-f="informatica.pdf" aria-label="Baixar Informática em PDF">PDF</a></li>
     </ul></div>
   </section>
 </main>
 <div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wl-t"><div class="wbox">
-<img src="icons/pena-192.png" alt="" width="84" height="84"><h2 id="wl-t">Escrevente <b>TJSP</b></h2>
+<img src="icons/traco-192.png" alt="" width="84" height="84"><h2 id="wl-t">Escrevente <b>TJSP</b></h2>
 <p>Entre com sua conta Google para salvar seu progresso, nível e conquistas, e continuar de onde parou em qualquer aparelho.</p>
 <button class="gbtn big" data-act="glogin" id="wl-g"></button>
 <button class="lnk" data-act="skiplogin">Continuar sem entrar</button>

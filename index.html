@@ -266,6 +266,30 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 .hero>*{position:relative;z-index:1}.hero::before,.hero::after{z-index:0}
 .lac{display:inline-block;width:4.2em;border-bottom:1.5px solid currentColor;margin:0 .15em;vertical-align:baseline;height:1em;opacity:.75}
 .enun b,.txt b,.alt b{font-weight:800}
+/* riscar alternativas */
+.alts li{display:flex;align-items:stretch;gap:6px}
+.alts li .alt{flex:1 1 auto;min-width:0;touch-action:pan-y}
+.cut{flex:none;width:44px;border:0;border-radius:14px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .15s,background .15s,color .15s}
+.cut:hover{opacity:1;background:var(--soft)}
+.cut[aria-pressed=true]{opacity:1;color:var(--red);background:var(--red2)}
+.cut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alt.x>span:last-child{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red);opacity:.45}
+.alt.x .bub{opacity:.45;background:repeating-linear-gradient(135deg,transparent 0 47%,var(--red) 47% 53%,transparent 53%)}
+.alt.x{border-style:dashed}
+.alt.drag{transition:none!important}
+.alts.row li{flex-direction:column;gap:2px}
+.alts.row .cut{width:auto;height:34px}
+.xhint{font-size:12.5px;color:var(--mute);margin:10px 2px 0}
+/* cronômetro do simulado no topo */
+.stm{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:var(--grad);padding:7px 14px;border-radius:999px;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 6px 16px -6px rgb(61 90 254/.6)}
+.stm small{font-weight:600;opacity:.85;margin-left:6px;font-size:12px}
+.stm.lo{background:linear-gradient(135deg,#ff3d71,#ff9100)}
+.stm.over{background:var(--red);animation:pul 1.2s ease-in-out infinite}
+@keyframes pul{50%{opacity:.7}}
+.timer.lo{background:linear-gradient(135deg,#ff3d71,#ff9100);-webkit-background-clip:text;background-clip:text}
+.timer.over{background:none;color:var(--red)}
+@media(max-width:860px){header .stm{margin-left:auto}}
+@media(max-width:700px){.stm{margin-left:auto}.cut{width:40px}}
 .exp{margin-top:10px;white-space:pre-line;line-height:1.6;color:var(--ink);font-weight:400}
 .fb .exp b{color:var(--ink);font-weight:800}
 .fb .exp i{font-style:italic}
@@ -281,7 +305,7 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
     <button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Desempenho</span></button>
     <button data-v="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Apostilas</span></button>
   </nav>
-  <span class="cd" id="cd"></span>
+  <button class="stm" id="stm" data-act="sheet" hidden aria-label="Tempo restante do simulado"></button><span class="cd" id="cd"></span>
 </header>
 <main>
   <section class="view" id="v-treino">
@@ -493,7 +517,7 @@ let sel=ld('tjsp-subj-v1',Object.keys(S));
 for(const k of ['nsc','atu'])if(!ld('tjsp-subj-seen-'+k,false)){if(!sel.includes(k))sel.push(k);sv('tjsp-subj-seen-'+k,true)}
 let src=Object.assign({of:true,app:true,ed:true,years:null},ld('tjsp-src-v1',{}));
 const inSrc=q=>q.m?(src.of&&(!src.years||src.years.includes(q.m.y))):q.e?src.ed:src.app;
-const mk=(ids)=>({ids,pos:0,ans:{},t0:Date.now(),done:false});
+const mk=(ids)=>({ids,pos:0,ans:{},x:{},t0:Date.now(),done:false});
 let ses={treino:ld('tjsp-s-treino',null),sim:ld('tjsp-s-sim',null),erros:null};
 const hot=window.claude?.hot;
 const save=()=>{sv('tjsp-stats-v1',st);sv('tjsp-subj-v1',sel);sv('tjsp-src-v1',src);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim)};
@@ -511,8 +535,9 @@ function newErros(){const ids=Q.filter(q=>st[q.id]&&st[q.id].last===0).map(q=>q.
 function cardHTML(s,kind){
   if(!s.ids.length)return `<div class="empty">${kind==='erros'?'Nenhum erro pendente. As questões que você errar aparecem aqui até você acertá-las.':'Selecione ao menos uma matéria.'}</div>`;
   const id=s.ids[s.pos],q=byId[id],a=s.ans[id],rev=kind!=='sim'?a!==undefined:s.done;
-  const alts=q[3].map((t,i)=>{let c='';if(rev){if(i===q[4])c='ok';else if(i===a)c='bad'}else if(i===a)c='sel';
-    return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${rich(t)}</span>`}</button></li>`}).join('');
+  const X=(s.x&&s.x[id])||[];const alts=q[3].map((t,i)=>{let c='';if(rev){if(i===q[4])c='ok';else if(i===a)c='bad'}else if(i===a)c='sel';
+    const xx=X.includes(i);if(xx&&!c)c='x';
+    return `<li><button class="alt ${c}" data-i="${i}" ${rev?'disabled':''} aria-label="Alternativa ${L[i]}${xx?' (riscada)':''}"><span class="bub">${L[i]}</span>${q.m&&q.m.c?'':`<span>${rich(t)}</span>`}</button>${rev?'':`<button class="cut" data-x="${i}" aria-pressed="${xx}" aria-label="${xx?'Desfazer risco da':'Riscar'} alternativa ${L[i]}" title="${xx?'Desfazer risco':'Riscar (eliminar) alternativa'}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></button>`}</li>`}).join('');
   let fb='',pre='',post='';
   const m=q.m;
   if(rev){const ok=a===q[4];fb=`<div class="fb ${ok?'':'no'}"><b>${a===undefined?'Não respondida.':ok?'Correta.':'Errada.'} Gabarito${m?' oficial':''}: ${L[q[4]]}.</b>${m&&COM[m.y+'-'+m.n]?`<div class="exp">${rich(COM[m.y+'-'+m.n])}</div>`:' '+esc(q[5])}</div>`+(m&&m.nt?`<div class="warn">${esc(m.nt)}</div>`:'')}
@@ -523,10 +548,11 @@ function cardHTML(s,kind){
     else post=`<details class="orig"><summary>Ver página original da prova</summary><div class="pgs">${imgs(q)}</div></details>`;
   }
   const last=s.pos===s.ids.length-1;
-  let btns=`<button class="btn" data-act="prev" ${s.pos?'':'disabled'}>Anterior</button><button class="btn pri" data-act="next" ${last?'disabled':''}>Próxima</button>`;
+  const canSkip=kind==='sim'?!s.done&&s.ids.length>1:a===undefined&&s.ids.length-s.pos>1;
+  let btns=`<button class="btn" data-act="prev" ${s.pos?'':'disabled'}>Anterior</button>${canSkip?`<button class="btn" data-act="skip" title="${kind==='sim'?'Ir para a próxima questão em branco':'Deixar para depois: a questão volta no fim da fila'}">Pular</button>`:''}<button class="btn pri" data-act="next" ${last?'disabled':''}>Próxima</button>`;
   if(kind==='sim'&&!s.done)btns+=`<button class="btn pen" data-act="finish">Entregar prova</button>`;
   return `<article class="card" style="--sc:${C[q[0]]||'#3d5afe'}"><div class="meta">${kind==="sim"?`<span class="num">${s.pos+1}</span><span>de ${s.ids.length}</span>`:""}<span class="tag ${m?'':q.e?'ed':'app'}">${m?'VUNESP '+m.y+' · questão '+m.n:q.e?'Nova · Edital 2026':'Inédita'}</span><span class="subj">${esc(S[q[0]])}</span>${m?'':`<span class="lawref">${esc(q[1])}</span>`}</div>
-  ${pre}${m&&m.c?'':`<p class="enun">${rich(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${fb}<div class="nav2">${btns}</div>${post}
+  ${pre}${m&&m.c?'':`<p class="enun">${rich(q[2])}</p>`}<ol class="alts${m&&m.c?' row':''}">${alts}</ol>${!rev&&!ld('tjsp-xhint',false)?'<p class="xhint">Dica: toque na tesoura ou arraste uma alternativa para o lado para riscá-la.</p>':''}${fb}<div class="nav2">${btns}</div>${post}
   </article>`;
 }
 function sheetHTML(s,kind){
@@ -551,17 +577,26 @@ function rTreino(){
 let tick=null;
 function rSim(){
   const s=ses.sim;clearInterval(tick);
+  if(!s||s.done)tickSim();
   if(!s){
-    $('s-card').innerHTML=`<div class="hero"><h2>Simulado</h2><p>70 questões, na proporção da prova. Gabarito só ao entregar. Meta: 3h30.</p>
+    $('s-card').innerHTML=`<div class="hero"><h2>Simulado</h2><p>70 questões, na proporção da prova. Gabarito só ao entregar. Tempo: 3h30, em contagem regressiva.</p>
     <div class="nav2"><button class="btn pri" data-sim="m70">Começar</button><button class="btn" data-sim="e70">Só questões novas</button></div></div>
     <div class="hist"><h3>Anteriores</h3>${histHTML()}</div>`;
     $('s-side').innerHTML='';return;
   }
   $('s-card').innerHTML=(s.done?resHTML(s):'')+cardHTML(s,'sim');
   const n=Object.keys(s.ans).length;
-  $('s-side').innerHTML=`<div class="sheet" style="margin-bottom:12px"><h2>${s.done?'Entregue':'Tempo'}</h2><div class="timer" id="tm">${fmt((s.end||Date.now())-s.t0)}</div><p class="hint">${n} de ${s.ids.length} marcadas · meta 3:30:00</p>${s.done?'<button class="btn pri" data-act="newsim">Novo simulado</button>':'<button class="btn" data-act="quitsim">Abandonar</button>'}</div>${sheetHTML(s,'sim')}`;
-  if(!s.done)tick=setInterval(()=>{const t=$('tm');if(t)t.textContent=fmt(Date.now()-s.t0)},1000);
+  $('s-side').innerHTML=`<div class="sheet" style="margin-bottom:12px"><h2>${s.done?'Entregue em':'Tempo restante'}</h2><div class="timer" id="tm">${s.done?fmt(s.end-s.t0):''}</div><p class="hint">${n} de ${s.ids.length} marcadas · tempo de prova ${fmt(limOf(s))}</p>${s.done?'<button class="btn pri" data-act="newsim">Novo simulado</button>':'<button class="btn" data-act="quitsim">Abandonar</button>'}</div>${sheetHTML(s,'sim')}`;
+  if(!s.done){tickSim();tick=setInterval(tickSim,1000)}
 }
+const limOf=s=>s.lim||(s.ids.length*3*60000);
+function tickSim(){const s=ses.sim,b=$('stm');if(!s||s.done||view!=='sim'){b.hidden=true;$('cd').hidden=false;return}
+  const left=limOf(s)-(Date.now()-s.t0),over=left<0,lo=!over&&left<15*60000,txt=over?'+'+fmt(-left):fmt(left);
+  const n=Object.keys(s.ans).length;
+  b.hidden=false;$('cd').hidden=true;b.className='stm'+(over?' over':lo?' lo':'');b.innerHTML=`${over?'Esgotado ':''}${txt}<small>${n}/${s.ids.length}</small>`;
+  b.title=over?'Tempo esgotado':'Tempo restante · toque para ver a folha de respostas';
+  const t=$('tm');if(t){t.textContent=txt;t.className='timer'+(over?' over':lo?' lo':'')}
+  if(over&&!s.warned){s.warned=true;save();ask('O tempo da prova acabou. Entregar agora? (Se continuar, o tempo extra fica registrado.)',finish)}}
 function resHTML(s){const r=scoreOf(s);
   return `<div class="card" style="margin-bottom:20px"><div class="stats" style="margin:0 0 16px"><div class="stat"><div class="big">${Math.round(r.c/r.n*100)}%</div><span>${r.c} acertos em ${r.n}</span></div><div class="stat"><div class="big">${fmt(s.end-s.t0)}</div><span>tempo total</span></div></div>
   ${(()=>{const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);const ok=po>=8&&di>=15&&r.c>=35;return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
@@ -587,7 +622,7 @@ function rPainel(){
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
-  if(view!=='sim')clearInterval(tick);
+  if(view!=='sim'){clearInterval(tick);tickSim()}
   ({treino:rTreino,sim:rSim,erros:rErros,painel:rPainel,plano:()=>{}})[view]();
 }
 const cur=()=>view==='treino'?ses.treino:view==='sim'?ses.sim:view==='erros'?ses.erros:null;
@@ -596,6 +631,13 @@ function pick(i){const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos]
   else{if(s.ans[id]!==undefined)return;s.ans[id]=i;rec(id,i===q[4])}
   save();render()}
 function go(d){const s=cur();if(!s)return;const p=s.pos+d;if(p<0||p>=s.ids.length)return;s.pos=p;save();render();window.scrollTo({top:0})}
+function skip(){const s=cur();if(!s||!s.ids.length)return;
+  if(view==='sim'){const N=s.ids.length;for(let k=1;k<N;k++){const p=(s.pos+k)%N;if(s.ans[s.ids[p]]===undefined){s.pos=p;save();render();window.scrollTo({top:0});return}}go(1);return}
+  const id=s.ids[s.pos];if(s.ans[id]!==undefined||s.pos>=s.ids.length-1)return;s.ids.splice(s.pos,1);s.ids.push(id);save();render();window.scrollTo({top:0})}
+function strike(i){const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos];
+  if(view==='sim'?s.done:s.ans[id]!==undefined)return;
+  s.x=s.x||{};const a=s.x[id]||[];s.x[id]=a.includes(i)?a.filter(v=>v!==i):[...a,i];if(!s.x[id].length)delete s.x[id];
+  sv('tjsp-xhint',true);save();render()}
 function ask(t,fn){$('dlg-t').textContent=t;$('dlg').hidden=false;$('dlg-y').onclick=()=>{$('dlg').hidden=true;fn()};$('dlg-n').onclick=()=>{$('dlg').hidden=true}}
 const ED={por:16,pen:5,pp:5,pc:6,con:5,adm:4,nsc:5,atu:4,mat:4,rl:7,inf:9};
 const isRL=q=>q[0]==='mat'&&/^Raciocínio|lógic|sequênc|negaç|proposi/i.test(q[1]+' '+q[2]);
@@ -619,14 +661,16 @@ function finish(){const s=ses.sim;s.done=true;s.end=Date.now();s.pos=0;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){view=b.dataset.v;if(view==='erros')newErros();render();return}
-  if(b.dataset.i!==undefined&&b.classList.contains('alt')){pick(+b.dataset.i);return}
+  if(b.dataset.i!==undefined&&b.classList.contains('alt')){if(swiped){swiped=false;return}const s=cur(),i=+b.dataset.i;if(b.classList.contains('x')){strike(i);return}pick(i);return}
+  if(b.dataset.x!==undefined){strike(+b.dataset.x);return}
   if(b.dataset.go!==undefined){const s=cur();s.pos=+b.dataset.go;save();render();return}
   if(b.dataset.sub){const k=b.dataset.sub;sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];newTreino();render();return}
   if(b.dataset.sim){const v=b.dataset.sim;startSim(/^[pem]/.test(v)?v:+v);return}
   if(b.dataset.src){const k=b.dataset.src;src[k]=!src[k];newTreino();render();return}
   if(b.dataset.yr){const y=+b.dataset.yr;let ys=src.years||YEARS.slice();ys=ys.includes(y)?ys.filter(x=>x!==y):[...ys,y];src.years=ys.length===YEARS.length?null:ys;newTreino();render();return}
   const a=b.dataset.act;
-  if(a==='prev')go(-1);else if(a==='next')go(1);
+  if(a==='prev')go(-1);else if(a==='next')go(1);else if(a==='skip')skip();
+  else if(a==='sheet'){view='sim';render();const sh=document.querySelector('#s-side .cells');if(sh)sh.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(a==='allsub'){sel=Object.keys(S);newTreino();render()}
   else if(a==='restart'){newTreino();render()}
   else if(a==='finish'){const s=ses.sim,left=s.ids.length-Object.keys(s.ans).length;ask(left?`Ainda há ${left} questões em branco. Entregar mesmo assim?`:'Entregar a prova e ver o resultado?',finish)}
@@ -635,11 +679,20 @@ document.addEventListener('click',e=>{
   else if(a==='reerr'){newErros();render()}
   else if(a==='reset')ask('Apagar todo o seu histórico de respostas e simulados?',()=>{st={};sv('tjsp-hist-v1',[]);ses.treino=null;ses.sim=null;save();render()});
 });
+let swiped=false,drag=null;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.alt');if(!b||b.disabled||e.button>0)return;drag={b,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){drag=null;return}if(Math.abs(dx)>12){drag.on=true;drag.b.classList.add('drag');try{drag.b.setPointerCapture(e.pointerId)}catch(_){}}}
+  if(drag&&drag.on){drag.b.style.transform=`translateX(${Math.max(-90,Math.min(90,dx))}px)`;drag.b.style.opacity=Math.abs(dx)>55?.6:1}});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;d.b.style.transform='';d.b.style.opacity='';d.b.classList.remove('drag');
+  if(d.on&&e.type==='pointerup'&&Math.abs(e.clientX-d.x)>55){swiped=true;setTimeout(()=>swiped=false,60);strike(+d.b.dataset.i)}else if(d.on){swiped=true;setTimeout(()=>swiped=false,60)}};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 document.addEventListener('keydown',e=>{
   if(!$('dlg').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
   const k=e.key.toUpperCase();
   if(['treino','sim','erros'].includes(view)){
-    if(L.includes(k)&&k.length===1){pick(L.indexOf(k));e.preventDefault()}
+    if(L.includes(k)&&k.length===1){e.shiftKey?strike(L.indexOf(k)):pick(L.indexOf(k));e.preventDefault()}
+    else if(k==='P'){skip();e.preventDefault()}
     else if(e.key==='ArrowRight'){go(1)}else if(e.key==='ArrowLeft'){go(-1)}
   }
 });

@@ -280,6 +280,44 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
 .alts.row li{flex-direction:column;gap:2px}
 .alts.row .cut{width:auto;height:34px}
 .xhint{font-size:12.5px;color:var(--mute);margin:10px 2px 0}
+/* metas */
+.mp{display:flex;align-items:center;gap:9px;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;color:var(--ink);text-align:left}
+.mp b{display:block;font-size:13px;line-height:1.2}.mp small{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.ring{--p:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7c4dff calc(var(--p)*360deg),var(--soft) 0);flex:none}
+.ring i{font-style:normal;font-size:11px;font-weight:800;width:26px;height:26px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.ring.big{width:76px;height:76px}.ring.big i{width:60px;height:60px;font-size:22px}
+.tside{gap:10px}
+@media(max-width:700px){.tside>span{display:none}.mp small{display:none}.mp{padding-right:12px}}
+@media(max-width:400px){.mp>span:last-child{display:none}.mp{padding:4px}}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:26px}
+.pcard{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
+.pcard.ach{grid-column:1/-1}
+.lvtop{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.lvn{width:54px;height:54px;border-radius:18px;background:var(--grad);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgb(61 90 254/.6)}
+.lvtop small{display:block;font-size:12px;color:var(--mute);font-weight:600}.lvtop b{font-size:19px;font-weight:800}
+.xp{margin-left:auto;font-weight:800;color:var(--pen);font-size:14px;white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;background:var(--grad);border-radius:99px}
+.pcard .hint{margin:8px 0 0}
+.goal{display:flex;gap:16px;align-items:center}.goal b{font-size:16px}
+.gopts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.gopts .chip{min-height:32px;padding:4px 12px;font-size:13px}
+.streak{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.dd{aspect-ratio:1;border-radius:6px;background:var(--soft)}.dd.some{background:color-mix(in srgb,#7c4dff 35%,var(--soft))}.dd.met{background:linear-gradient(135deg,#ff3d71,#ff9100)}.dd.td{outline:2px solid var(--pen);outline-offset:1px}
+.pcard h3{font-size:15px;font-weight:800;margin:0 0 12px}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.achs .a{border-radius:14px;padding:10px 12px;background:var(--soft);opacity:.55;display:flex;flex-direction:column;gap:2px}
+.achs .a span{font-size:18px;color:var(--mute)}.achs .a b{font-size:13px}.achs .a small{font-size:11.5px;color:var(--mute);line-height:1.35}
+.achs .a.on{opacity:1;background:linear-gradient(135deg,color-mix(in srgb,#ff9100 16%,var(--card)),color-mix(in srgb,#ff3d71 12%,var(--card)))}.achs .a.on span{color:#ff9100}
+.h2s{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10px}
+.acct{margin-top:22px;display:grid;gap:14px}
+.acct .pcard p{margin:4px 0 0}
+.acct .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.gbtn svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;box-shadow:0 14px 30px -8px rgb(0 0 0/.4);font-size:14px;max-width:min(92vw,440px);text-align:center}
+.toast b{display:block;font-size:15px}
+.toast.go{animation:tin 3.2s ease both}
+@keyframes tin{0%{opacity:0;transform:translate(-50%,-12px)}8%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
 /* cronômetro do simulado no topo */
 .stm{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:var(--grad);padding:7px 14px;border-radius:999px;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 6px 16px -6px rgb(61 90 254/.6)}
 .stm small{font-weight:600;opacity:.85;margin-left:6px;font-size:12px}
@@ -344,6 +382,7 @@ aside h2,.sec h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10p
     </ul></div>
   </section>
 </main>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div><input type="file" id="impf" accept="application/json,.json" hidden>
 <div class="dlg" id="dlg" hidden><div><p id="dlg-t"></p><div class="nav2"><button class="btn pri" id="dlg-y">Confirmar</button><button class="btn" id="dlg-n">Cancelar</button></div></div></div>
 <script>
 {
@@ -520,8 +559,45 @@ const inSrc=q=>q.m?(src.of&&(!src.years||src.years.includes(q.m.y))):q.e?src.ed:
 const mk=(ids)=>({ids,pos:0,ans:{},x:{},t0:Date.now(),done:false});
 let ses={treino:ld('tjsp-s-treino',null),sim:ld('tjsp-s-sim',null),erros:null};
 const hot=window.claude?.hot;
-const save=()=>{sv('tjsp-stats-v1',st);sv('tjsp-subj-v1',sel);sv('tjsp-src-v1',src);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim)};
-const rec=(id,ok)=>{const r=st[id]||{n:0,c:0,last:0};r.n++;if(ok)r.c++;r.last=ok?1:0;st[id]=r};
+const save=()=>{sv('tjsp-stats-v1',st);sv('tjsp-subj-v1',sel);sv('tjsp-src-v1',src);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim);sv('tjsp-prog-v1',PG);sv('tjsp-t',Date.now());SYNC.soon()};
+/* ===== metas e progressão ===== */
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let PG=ld('tjsp-prog-v1',null);
+if(!PG){PG={xp:0,days:{},ach:{},goal:30,met:{}};for(const r of Object.values(st))PG.xp+=r.c*10+(r.n-r.c)*2}
+const LV=[[0,'Inscrito'],[150,'Estudante'],[400,'Dedicado'],[750,'Concurseiro'],[1200,'Focado'],[1750,'Persistente'],[2400,'Afiado'],[3150,'Veterano'],[4000,'Especialista'],[5000,'Classificável'],[6200,'Aprovável'],[7600,'Escrevente'],[9200,'Lenda do TJSP']];
+const lvOf=xp=>{let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;return{i,n:i+1,name:LV[i][1],cur:LV[i][0],next:LV[i+1]?LV[i+1][0]:null}};
+const today=()=>PG.days[dkey()]||0;
+function streak(){let n=0;const d=new Date();if(!(PG.met[dkey(d)]))d.setDate(d.getDate()-1);while(PG.met[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const ACH=[
+ ['q1','Primeiro passo','Responder a primeira questão',()=>tot()>=1],
+ ['q100','Centena','100 respostas',()=>tot()>=100],
+ ['q500','Maratonista','500 respostas',()=>tot()>=500],
+ ['q1000','Mil questões','1.000 respostas',()=>tot()>=1000],
+ ['q3000','Máquina de questões','3.000 respostas',()=>tot()>=3000],
+ ['meta1','Meta cumprida','Bater a meta diária pela primeira vez',()=>Object.keys(PG.met).length>=1],
+ ['s3','Embalado','3 dias seguidos batendo a meta',()=>streak()>=3],
+ ['s7','Uma semana firme','7 dias seguidos batendo a meta',()=>streak()>=7],
+ ['s30','Disciplina de aprovado','30 dias seguidos batendo a meta',()=>streak()>=30],
+ ['m20','Constância','Bater a meta em 20 dias (não precisam ser seguidos)',()=>Object.keys(PG.met).length>=20],
+ ['sim1','Primeiro simulado','Entregar um simulado',()=>ld('tjsp-hist-v1',[]).length>=1],
+ ['sim5','Ritmo de prova','Entregar 5 simulados',()=>ld('tjsp-hist-v1',[]).length>=5],
+ ['corte','Passaria no corte','Atingir o corte mínimo num simulado de 70',()=>!!PG.corte],
+ ['ano','Prova inteira','Responder todas as questões de uma prova anterior',()=>YEARS.some(y=>Q.every(q=>!(q.m&&q.m.y===y)||st[q.id]))],
+ ['of','Todas as oficiais','Responder as 770 questões oficiais',()=>Q.some(q=>q.m)&&Q.every(q=>!q.m||st[q.id])],
+ ['mestre','Domínio','80% de acerto numa matéria (mín. 40 respostas)',()=>Object.keys(S).some(k=>{let n=0,c=0;for(const q of Q)if(q[0]===k&&st[q.id]){n+=st[q.id].n;c+=st[q.id].c}return n>=40&&c/n>=.8})],
+ ['faxina','Faxina','Zerar os erros pendentes depois de ter 10 ou mais',()=>PG.maxErr>=10&&!Q.some(q=>st[q.id]&&st[q.id].last===0)],
+ ['n5','Metade do caminho','Chegar ao nível 7',()=>lvOf(PG.xp).n>=7],
+ ['n12','Escrevente','Chegar ao nível 12',()=>lvOf(PG.xp).n>=12]];
+const tot=()=>Object.values(st).reduce((a,r)=>a+r.n,0);
+let toastQ=[];
+function toast(h){toastQ.push(h);if(toastQ.length===1)showToast()}
+function showToast(){const h=toastQ[0];if(!h)return;let t=$('toast');t.innerHTML=h;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');setTimeout(()=>{t.hidden=true;toastQ.shift();showToast()},3200)}
+function gain(x){const before=lvOf(PG.xp).n;PG.xp+=x;const l=lvOf(PG.xp);if(l.n>before)toast(`<b>Subiu de nível!</b> Nível ${l.n} · ${esc(l.name)}`)}
+function checkAch(){const pend=Q.filter(q=>st[q.id]&&st[q.id].last===0).length;PG.maxErr=Math.max(PG.maxErr||0,pend);
+  for(const [k,t,d,f] of ACH)if(!PG.ach[k]){let ok=false;try{ok=f()}catch(e){}if(ok){PG.ach[k]=dkey();gain(40);toast(`<b>Conquista: ${esc(t)}</b> ${esc(d)} · +40 XP`)}}}
+const rec=(id,ok,blank)=>{const r=st[id]||{n:0,c:0,last:0};const wasErr=r.last===0&&r.n>0;r.n++;if(ok)r.c++;r.last=ok?1:0;st[id]=r;
+  if(blank)return;const k=dkey();PG.days[k]=(PG.days[k]||0)+1;gain(ok?(wasErr?15:10):2);
+  if(!PG.met[k]&&PG.days[k]>=PG.goal){PG.met[k]=1;gain(25);toast(`<b>Meta do dia cumprida!</b> ${PG.goal} questões · +25 XP · sequência de ${streak()} ${streak()===1?'dia':'dias'}`)}};
 const valid=s=>s&&Array.isArray(s.ids)&&s.ids.every(i=>byId[i]);
 let view='treino';
 const $=id=>document.getElementById(id);
@@ -572,7 +648,7 @@ function rTreino(){
   if(!ses.treino)newTreino();
   const s=ses.treino;$('t-card').innerHTML=cardHTML(s,'treino');
   const done=s.ids.filter(i=>s.ans[i]!==undefined),ok=done.filter(i=>s.ans[i]===byId[i][4]).length;
-  $('t-side').innerHTML=`${done.length?`<span>${ok}/${done.length} · <b>${Math.round(ok/done.length*100)}%</b></span>`:''}<button class="lnk" data-act="restart">Embaralhar</button>`;
+  $('t-side').innerHTML=`${miniProg()}${done.length?`<span>${ok}/${done.length} · <b>${Math.round(ok/done.length*100)}%</b></span>`:''}<button class="lnk" data-act="restart">Embaralhar</button>`;
 }
 let tick=null;
 function rSim(){
@@ -597,9 +673,10 @@ function tickSim(){const s=ses.sim,b=$('stm');if(!s||s.done||view!=='sim'){b.hid
   b.title=over?'Tempo esgotado':'Tempo restante · toque para ver a folha de respostas';
   const t=$('tm');if(t){t.textContent=txt;t.className='timer'+(over?' over':lo?' lo':'')}
   if(over&&!s.warned){s.warned=true;save();ask('O tempo da prova acabou. Entregar agora? (Se continuar, o tempo extra fica registrado.)',finish)}}
+function cutOf(r){const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);return{po,di,ok:po>=8&&di>=15&&r.c>=35}}
 function resHTML(s){const r=scoreOf(s);
   return `<div class="card" style="margin-bottom:20px"><div class="stats" style="margin:0 0 16px"><div class="stat"><div class="big">${Math.round(r.c/r.n*100)}%</div><span>${r.c} acertos em ${r.n}</span></div><div class="stat"><div class="big">${fmt(s.end-s.t0)}</div><span>tempo total</span></div></div>
-  ${(()=>{const g=ks=>ks.reduce((a,k)=>a+(r.per[k]?r.per[k].c:0),0),po=g(['por']),di=g(['pen','pp','pc','con','adm','nsc']);const ok=po>=8&&di>=15&&r.c>=35;return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
+  ${(()=>{const {po,di,ok}=cutOf(r);return r.n===70?`<div class="fb ${ok?'':'no'}" style="margin:0 0 16px"><b>${ok?'Você passaria no corte mínimo.':'Abaixo do corte mínimo.'}</b> Português ${po}/16 (mín. 8) · Direito ${di}/30 (mín. 15) · Total ${r.c}/70 (mín. 35)</div>`:''})()}<div class="rows">${Object.entries(r.per).map(([k,p])=>rowHTML(S[k],p.c,p.n,k)).join('')}</div></div>`}
 function rowHTML(name,c,n,k){const p=n?Math.round(c/n*100):0;return `<div class="row" style="--sc:${C[k]||'#3d5afe'}"><span>${esc(name)}</span><span class="tr"><span class="${p<60?'lo':''}" style="width:${p}%"></span></span><b>${c}/${n} · ${p}%</b></div>`}
 function histHTML(){const h=ld('tjsp-hist-v1',[]);if(!h.length)return '<p class="hint">Nenhum ainda.</p>';
   return '<div class="rows">'+h.slice(-8).reverse().map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.d)} · ${x.n} questões · ${esc(x.t)}</span><b>${x.p}%</b></div>`).join('')+'</div>'}
@@ -609,16 +686,90 @@ function rErros(){
   const pend=Q.filter(q=>st[q.id]&&st[q.id].last===0).length;
   $('e-side').innerHTML=`<span><b>${pend}</b> ${pend===1?'pendente':'pendentes'}</span><button class="lnk" data-act="reerr">Recarregar</button>`;
 }
+function miniProg(){const g=PG.goal,t=today(),sk=streak(),p=Math.min(1,t/g);
+  return `<button class="mp" data-v="painel" title="Meta do dia e nível"><span class="ring" style="--p:${p}"><i>${Math.min(t,999)}</i></span><span><b>${t}/${g} hoje</b><small>${sk?'🔥 '+sk+(sk===1?' dia':' dias'):'Nível '+lvOf(PG.xp).n}</small></span></button>`}
+function progHTML(){const l=lvOf(PG.xp),g=PG.goal,t=today(),sk=streak(),p=Math.min(1,t/g);
+  const lp=l.next?(PG.xp-l.cur)/(l.next-l.cur):1;
+  const wk=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=dkey(d),n=PG.days[k]||0;return `<span class="dd${PG.met[k]?' met':n?' some':''}${i===13?' td':''}" title="${d.toLocaleDateString('pt-BR')}: ${n} questões"></span>`}).join('');
+  const got=ACH.filter(a=>PG.ach[a[0]]).length;
+  return `<div class="prog">
+  <div class="pcard lvl"><div class="lvtop"><span class="lvn">${l.n}</span><div><small>Nível</small><b>${esc(l.name)}</b></div><span class="xp">${PG.xp.toLocaleString('pt-BR')} XP</span></div>
+   <div class="bar"><span style="width:${Math.round(lp*100)}%"></span></div><p class="hint">${l.next?`Faltam ${(l.next-PG.xp).toLocaleString('pt-BR')} XP para o nível ${l.n+1} · ${esc(LV[l.i+1][1])}`:'Nível máximo!'}</p>
+   <p class="hint">Acerto +10 · acerto de questão que você tinha errado +15 · erro +2 · meta do dia +25 · simulado entregue +50 · passar no corte +100</p></div>
+  <div class="pcard"><div class="goal"><span class="ring big" style="--p:${p}"><i>${t}</i></span><div><b>${t>=g?'Meta de hoje cumprida!':`Faltam ${g-t} questões hoje`}</b><p class="hint">Meta diária: ${g} questões</p>
+   <div class="gopts">${[10,20,30,50,70].map(v=>`<button class="chip" data-goal="${v}" aria-pressed="${v===g}">${v}</button>`).join('')}</div></div></div>
+   <div class="streak"><b>🔥 ${sk} ${sk===1?'dia seguido':'dias seguidos'}</b><span class="hint">batendo a meta · últimos 14 dias:</span><div class="days">${wk}</div></div></div>
+  <div class="pcard ach"><h3>Conquistas <span class="hint">${got}/${ACH.length}</span></h3><div class="achs">${ACH.map(([k,t,d])=>`<div class="a${PG.ach[k]?' on':''}" title="${esc(d)}"><span>${PG.ach[k]?'★':'☆'}</span><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join('')}</div></div>
+  </div>`}
 function rPainel(){
   const ids=Object.keys(st).filter(i=>byId[i]);const n=ids.reduce((a,i)=>a+st[i].n,0),c=ids.reduce((a,i)=>a+st[i].c,0);
   const rows=Object.entries(S).map(([k,v])=>{const sc=C[k];const qs=Q.filter(q=>q[0]===k);const seen=qs.filter(q=>st[q.id]);const nn=seen.reduce((a,q)=>a+st[q.id].n,0),cc=seen.reduce((a,q)=>a+st[q.id].c,0);return{v,sc,seen:seen.length,tot:qs.length,nn,cc,p:nn?cc/nn:0}});
   const weak=rows.filter(r=>r.nn>=3).sort((a,b)=>a.p-b.p)[0];
-  $('v-painel').innerHTML=`<div class="sec">
+  checkAch();
+  $('v-painel').innerHTML=`<div class="sec">${progHTML()}<h2 class="h2s">Desempenho</h2>
   <div class="stats"><div class="stat"><div class="big">${n?Math.round(c/n*100):0}%</div><span>acerto geral</span></div><div class="stat"><div class="big">${ids.length}/${Q.length}</div><span>questões já vistas</span></div><div class="stat"><div class="big">${n}</div><span>respostas dadas</span></div><div class="stat"><div class="big">${Q.filter(q=>st[q.id]&&st[q.id].last===0).length}</div><span>erros pendentes</span></div></div>
   ${weak?`<p class="weak">Ponto fraco: <b>${esc(weak.v)}</b> · ${Math.round(weak.p*100)}%</p>`:''}
   <div class="rows">${rows.map(r=>`<div class="row" style="--sc:${r.sc}"><span>${esc(r.v)}</span><span class="tr"><span class="${r.p<.6?'lo':''}" style="width:${Math.round(r.p*100)}%"></span></span><b>${r.cc}/${r.nn}</b></div>`).join('')}</div>
+  ${acctHTML()}
   <div class="nav2"><button class="lnk" data-act="reset">Zerar histórico</button></div></div>`;
 }
+/* ===== conta, backup e offline ===== */
+const IN_ART=!!window.claude;
+const snap=()=>({v:1,st,hist:ld('tjsp-hist-v1',[]),prog:PG,treino:ses.treino,sim:ses.sim,sel,src,resetAt:ld('tjsp-reset',0),t:Date.now()});
+function mergeSnap(a,b){if((b.resetAt||0)>(a.resetAt||0))return b;if((a.resetAt||0)>(b.resetAt||0))return a;
+  const st2={...b.st};for(const [k,r] of Object.entries(a.st||{}))if(!st2[k]||r.n>=st2[k].n)st2[k]=r;
+  const hk=h=>[h.d,h.n,h.p,h.t].join('|'),seen=new Set(),hist=[];for(const h of [...(b.hist||[]),...(a.hist||[])]){const k=hk(h);if(!seen.has(k)){seen.add(k);hist.push(h)}}
+  hist.sort((x,y)=>(x.ts||0)-(y.ts||0));
+  const pa=a.prog||{},pb=b.prog||{},days={...pb.days};for(const [k,n] of Object.entries(pa.days||{}))days[k]=Math.max(n,days[k]||0);
+  const ach={...pb.ach};for(const [k,d] of Object.entries(pa.ach||{}))if(!ach[k]||d<ach[k])ach[k]=d;
+  const prog={xp:Math.max(pa.xp||0,pb.xp||0),days,ach,met:{...pb.met,...pa.met},goal:pa.goal||pb.goal||30,corte:pa.corte||pb.corte,maxErr:Math.max(pa.maxErr||0,pb.maxErr||0)};
+  return{v:1,st:st2,hist:hist.slice(-30),prog,treino:a.treino||b.treino,sim:a.sim||b.sim,sel:a.sel||b.sel,src:a.src||b.src,resetAt:a.resetAt||0,t:Date.now()}}
+function applySnap(o){st=o.st||{};sv('tjsp-hist-v1',o.hist||[]);if(o.prog)PG=Object.assign({xp:0,days:{},ach:{},goal:30,met:{}},o.prog);
+  if(valid(o.treino))ses.treino=o.treino;if(valid(o.sim))ses.sim=o.sim;if(Array.isArray(o.sel))sel=o.sel;if(o.src)src=Object.assign(src,o.src);sv('tjsp-reset',o.resetAt||0)}
+const SYNC={cfg:null,user:null,f:null,t:null,last:0,err:'',busy:false,
+  async init(){if(IN_ART)return;try{const r=await fetch('firebase.json',{cache:'no-store'});if(!r.ok)return;this.cfg=await r.json()}catch(e){return}
+    try{const V='https://www.gstatic.com/firebasejs/10.12.2/';const [A,U,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+      const app=A.initializeApp(this.cfg);const auth=U.getAuth(app);const db=F.getFirestore(app);this.f={U,F,auth,db};
+      U.getRedirectResult(auth).catch(e=>{this.err=e.code||e.message});
+      U.onAuthStateChanged(auth,u=>{this.user=u;if(u)this.pull();else if(view==='painel')render()})}catch(e){this.err='Sem conexão para o login.';this.cfg=this.cfg}},
+  login(){if(!this.f)return;const {U,auth}=this.f,p=new U.GoogleAuthProvider();
+    U.signInWithPopup(auth,p).catch(e=>{if(/popup|environment|cancelled-popup/.test(e.code||''))U.signInWithRedirect(auth,p);else{this.err=e.code||e.message;render()}})},
+  logout(){if(this.f)this.f.U.signOut(this.f.auth)},
+  ref(){return this.f.F.doc(this.f.db,'users',this.user.uid)},
+  async pull(){this.busy=true;if(view==='painel')render();try{const d=await this.f.F.getDoc(this.ref());
+      if(d.exists()){const rem=JSON.parse(d.data().data||'{}');applySnap(mergeSnap(snap(),rem));sv('tjsp-stats-v1',st);sv('tjsp-prog-v1',PG);sv('tjsp-s-treino',ses.treino);sv('tjsp-s-sim',ses.sim)}
+      await this.push();this.err='';toast('<b>Progresso sincronizado</b> com a sua conta Google')}catch(e){this.err='Falha ao sincronizar: '+(e.code||e.message)}
+    this.busy=false;render()},
+  soon(){if(!this.user)return;clearTimeout(this.t);this.t=setTimeout(()=>this.push(),2500)},
+  async push(){if(!this.user||!this.f)return;try{await this.f.F.setDoc(this.ref(),{data:JSON.stringify(snap()),updated:this.f.F.serverTimestamp()});this.last=Date.now();this.err='';const e=$('synct');if(e)e.textContent=syncTxt()}catch(e){this.err='Falha ao salvar na nuvem: '+(e.code||e.message)}},
+  wipe(){sv('tjsp-reset',Date.now());this.push()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SYNC.user){clearTimeout(SYNC.t);SYNC.push()}});
+const syncTxt=()=>SYNC.busy?'Sincronizando…':SYNC.last?'Salvo na nuvem às '+new Date(SYNC.last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const canOff=!IN_ART&&'serviceWorker' in navigator&&'caches' in window;
+function acctHTML(){const u=SYNC.user,off=ld('tjsp-offline',null);
+  let acc='';
+  if(SYNC.cfg)acc=u?`<p>Conectado como <b>${esc(u.displayName||u.email||'')}</b>${u.email&&u.displayName?' · '+esc(u.email):''}</p><p class="hint" id="synct">${syncTxt()}</p><div class="row2"><button class="btn" data-act="gsync">Sincronizar agora</button><button class="lnk" data-act="glogout">Sair</button></div>`
+    :`<p class="hint">Entre para salvar seu progresso na nuvem e continuar em qualquer aparelho.</p><div class="row2"><button class="gbtn" data-act="glogin">${GSVG}Entrar com Google</button></div>`;
+  else if(!IN_ART)acc=`<p class="hint">O login com Google ainda não foi ativado neste site. Enquanto isso, use o backup abaixo.</p>`;
+  return `<div class="acct">${acc||SYNC.err?`<div class="pcard"><h3>Conta</h3>${acc}${SYNC.err?`<p class="hint" style="color:var(--red)">${esc(SYNC.err)}</p>`:''}</div>`:''}
+  <div class="pcard"><h3>Backup do progresso</h3><p class="hint">Salve um arquivo com suas respostas, simulados, nível e conquistas, e restaure em outro aparelho. Ao importar, os dados são somados aos atuais.</p><div class="row2"><button class="btn" data-act="exp">Exportar backup</button><button class="btn" data-act="imp">Importar backup</button></div></div>
+  ${canOff?`<div class="pcard"><h3>Usar sem internet</h3><p class="hint">As questões, os comentários e o app já funcionam offline depois da primeira visita. Para ter também todos os recortes, páginas das provas e apostilas sem internet, baixe tudo de uma vez (cerca de 36 MB).</p><p class="hint" id="offst">${off?`Baixado em ${esc(off.d)} · ${off.n} arquivos.`:''}</p><div class="row2"><button class="btn${off?'':' pri'}" data-act="offline">${off?'Atualizar arquivos offline':'Baixar tudo para usar offline'}</button></div></div>`:''}
+  </div>`}
+const ACT={
+  glogin:()=>SYNC.login(),glogout:()=>SYNC.logout(),gsync:()=>SYNC.pull(),
+  exp:async()=>{const data=JSON.stringify(snap()),fn='tjsp-progresso-'+dkey()+'.json',blob=new Blob([data],{type:'application/json'});
+    try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');await dl.save({filename:fn,data:blob});toast('<b>Backup salvo</b>');return}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('<b>Backup salvo</b> '+esc(fn))},
+  imp:()=>{const f=$('impf');f.value='';f.click()},
+  offline:async b=>{const el=$('offst');b.disabled=true;try{const L=await (await fetch('files.json',{cache:'no-store'})).json();const c=await caches.open('tjsp-media-v1');let i=0,fail=0;
+      const one=async p=>{try{const r=await fetch(p,{cache:'reload'});if(r.ok)await c.put(p,r);else fail++}catch(e){fail++}i++;if(i%5===0||i===L.length)el.textContent=`Baixando… ${i}/${L.length}`};
+      const q=L.slice();await Promise.all([...Array(6)].map(async()=>{while(q.length)await one(q.shift())}));
+      if(fail)el.textContent=`${L.length-fail} de ${L.length} arquivos baixados. Tente de novo com uma conexão melhor.`;else{sv('tjsp-offline',{d:new Date().toLocaleDateString('pt-BR'),n:L.length});toast('<b>Pronto!</b> Tudo disponível sem internet.');render()}}
+    catch(e){el.textContent='Não foi possível baixar agora. Verifique a conexão.'}b.disabled=false}};
+$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.st)throw 0;o.resetAt=0;const cur=snap();cur.resetAt=0;applySnap(mergeSnap(cur,o));save();checkAch();toast('<b>Backup importado</b>');render()}catch(_){toast('<b>Arquivo inválido</b> Escolha um backup exportado por este app.')}});
+if(canOff)navigator.serviceWorker.register('sw.js').catch(()=>{});
+SYNC.init();
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
@@ -628,7 +779,7 @@ function render(){
 const cur=()=>view==='treino'?ses.treino:view==='sim'?ses.sim:view==='erros'?ses.erros:null;
 function pick(i){const s=cur();if(!s||!s.ids.length)return;const id=s.ids[s.pos],q=byId[id];
   if(view==='sim'){if(s.done)return;s.ans[id]=i}
-  else{if(s.ans[id]!==undefined)return;s.ans[id]=i;rec(id,i===q[4])}
+  else{if(s.ans[id]!==undefined)return;s.ans[id]=i;rec(id,i===q[4]);checkAch()}
   save();render()}
 function go(d){const s=cur();if(!s)return;const p=s.pos+d;if(p<0||p>=s.ids.length)return;s.pos=p;save();render();window.scrollTo({top:0})}
 function skip(){const s=cur();if(!s||!s.ids.length)return;
@@ -654,8 +805,9 @@ function startSim(n){
     const order=Object.keys(S);ids.sort((a,b)=>order.indexOf(byId[a][0])-order.indexOf(byId[b][0]))}
   ses.sim=mk(ids);save();render()}
 function finish(){const s=ses.sim;s.done=true;s.end=Date.now();s.pos=0;
-  for(const id of s.ids)if(s.ans[id]!==undefined)rec(id,s.ans[id]===byId[id][4]);else rec(id,false);
-  const r=scoreOf(s);const h=ld('tjsp-hist-v1',[]);const d=new Date();h.push({d:d.toLocaleDateString('pt-BR'),n:r.n,p:Math.round(r.c/r.n*100),t:fmt(s.end-s.t0)});sv('tjsp-hist-v1',h.slice(-30));
+  for(const id of s.ids)if(s.ans[id]!==undefined)rec(id,s.ans[id]===byId[id][4]);else rec(id,false,true);
+  const r=scoreOf(s);const h=ld('tjsp-hist-v1',[]);const d=new Date();h.push({d:d.toLocaleDateString('pt-BR'),n:r.n,p:Math.round(r.c/r.n*100),t:fmt(s.end-s.t0),ts:Date.now()});sv('tjsp-hist-v1',h.slice(-30));
+  gain(50);if(cutOf(r).ok&&r.n===70){PG.corte=1;gain(100)}checkAch();
   save();render();window.scrollTo({top:0})}
 
 document.addEventListener('click',e=>{
@@ -668,7 +820,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.sim){const v=b.dataset.sim;startSim(/^[pem]/.test(v)?v:+v);return}
   if(b.dataset.src){const k=b.dataset.src;src[k]=!src[k];newTreino();render();return}
   if(b.dataset.yr){const y=+b.dataset.yr;let ys=src.years||YEARS.slice();ys=ys.includes(y)?ys.filter(x=>x!==y):[...ys,y];src.years=ys.length===YEARS.length?null:ys;newTreino();render();return}
+  if(b.dataset.goal){PG.goal=+b.dataset.goal;const k=dkey();if(!PG.met[k]&&today()>=PG.goal){PG.met[k]=1;gain(25)}save();render();return}
   const a=b.dataset.act;
+  if(a&&ACT[a]){ACT[a](b);return}
   if(a==='prev')go(-1);else if(a==='next')go(1);else if(a==='skip')skip();
   else if(a==='sheet'){view='sim';render();const sh=document.querySelector('#s-side .cells');if(sh)sh.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(a==='allsub'){sel=Object.keys(S);newTreino();render()}
@@ -677,7 +831,7 @@ document.addEventListener('click',e=>{
   else if(a==='newsim'){ses.sim=null;save();render()}
   else if(a==='quitsim')ask('Abandonar este simulado? As marcações serão perdidas.',()=>{ses.sim=null;save();render()});
   else if(a==='reerr'){newErros();render()}
-  else if(a==='reset')ask('Apagar todo o seu histórico de respostas e simulados?',()=>{st={};sv('tjsp-hist-v1',[]);ses.treino=null;ses.sim=null;save();render()});
+  else if(a==='reset')ask('Apagar todo o seu histórico de respostas, simulados, nível e conquistas?',()=>{st={};sv('tjsp-hist-v1',[]);PG={xp:0,days:{},ach:{},goal:PG.goal,met:{}};ses.treino=null;ses.sim=null;save();SYNC.wipe();render()});
 });
 let swiped=false,drag=null;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.alt');if(!b||b.disabled||e.button>0)return;drag={b,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
